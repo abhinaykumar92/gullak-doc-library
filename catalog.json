@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T01:05:00+05:30",
+  "updated_at": "2026-12-13T01:13:24+05:30",
   "repo": "abhinaykumar92/gullak-doc-library",
   "categories": [
     {
@@ -27,6 +27,16 @@
       "id": "policy-frameworks",
       "label": "National Policy & Cyber Frameworks",
       "description": "Reference frameworks and technical papers from NITI Aayog, DST, DSCI, and IDRBT."
+    },
+    {
+      "id": "statutes-and-judgments",
+      "label": "Statutes & Landmark Judgments",
+      "description": "Core Indian banking statutes and landmark Supreme Court judgments governing RBI powers, Urban Co-operative Banks, SARFAESI recovery, fraud classification, privacy, and insolvency."
+    },
+    {
+      "id": "global-standards",
+      "label": "Global Standards & Ecosystem",
+      "description": "International supervisory standards, cyber and AI frameworks, and India financial ecosystem releases from BCBS, BIS, FSB, FATF, IMF, NIST, UK NCSC, US NSA, and NPCI."
     }
   ],
   "documents": [
@@ -1123,6 +1133,622 @@
       "official_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
       "mirror_pdf_url": null,
       "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-vishwanathan-committee-2021",
+      "title": "Report of the Expert Committee on Primary (Urban) Co-operative Banks (N. S. Vishwanathan Committee)",
+      "reference_no": "RBI Press Release (Aug 23, 2021)",
+      "date": "2021-08-23",
+      "category": "rbi-committee-reports",
+      "issuer": "Reserve Bank of India (Expert Committee on Primary UCBs)",
+      "status": "Landmark Committee Report",
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "Tier 1 to Tier 4 UCBs",
+        "NUCFDC Umbrella Organisation"
+      ],
+      "summary": "Foundational roadmap for the UCB sector introducing the four-tier regulatory framework, differentiated CRAR and net worth norms, Board of Management governance, and the Umbrella Organisation architecture.",
+      "official_url": "https://m.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=52094",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-gandhi-hpc-2015",
+      "title": "Report of the High Powered Committee on Urban Co-operative Banks (R. Gandhi Committee)",
+      "reference_no": "RBI Publication Report ID 822 (Aug 20, 2015)",
+      "date": "2015-08-20",
+      "category": "rbi-committee-reports",
+      "issuer": "Reserve Bank of India (High Powered Committee on UCBs)",
+      "status": "Landmark Committee Report",
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "Multi-State UCBs",
+        "Small Finance Bank Conversion"
+      ],
+      "summary": "Recommended introducing a Board of Management alongside the Board of Directors for UCBs, voluntary conversion thresholds into commercial or Small Finance Banks, and licensing norms for co-operative credit societies.",
+      "official_url": "https://m.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=822",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "certin-directions-70b-2022",
+      "title": "CERT-In Cyber Security Directions under Section 70B(6) of the Information Technology Act, 2000",
+      "reference_no": "No. 20(3)/2022-CERT-In (Apr 28, 2022)",
+      "date": "2022-04-28",
+      "category": "certin-advisories",
+      "issuer": "Indian Computer Emergency Response Team (CERT-In, MeitY)",
+      "status": "Binding Statutory Direction",
+      "applies_to": [
+        "All Banks & UCBs",
+        "Service Providers",
+        "Data Centres",
+        "Body Corporates"
+      ],
+      "summary": "Mandatory 6-hour cyber incident reporting to CERT-In, NTP clock synchronization with NIC/NPL servers, 180-day rolling ICT log retention within Indian jurisdiction, and designation of a Point of Contact.",
+      "official_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "certin-cyber-audit-policy-guidelines-2025",
+      "title": "CERT-In Comprehensive Cyber Security Audit Policy Guidelines",
+      "reference_no": "CISG-2025-02 (Jul 25, 2025)",
+      "date": "2025-07-25",
+      "category": "certin-advisories",
+      "issuer": "Indian Computer Emergency Response Team (CERT-In, MeitY)",
+      "status": "Official Audit Guidelines",
+      "applies_to": [
+        "All Banks & UCBs",
+        "CERT-In Empanelled Auditors",
+        "CISOs"
+      ],
+      "summary": "Standardizes cyber security audit scope, empanelled auditor independence, vulnerability assessment, and compliance reporting obligations across regulated Indian organizations.",
+      "official_url": "https://cert-in.org.in/s2cMainServlet?pageid=GUIDLNVIEW02&refcode=CISG-2025-02",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "statute-banking-regulation-act-1949",
+      "title": "The Banking Regulation Act, 1949 (Including Section 56 as Applicable to Co-operative Societies)",
+      "reference_no": "Act No. 10 of 1949",
+      "date": "1949-03-10",
+      "category": "statutes-and-judgments",
+      "issuer": "Parliament of India (Published by RBI)",
+      "status": "Primary Banking Statute",
+      "applies_to": [
+        "All Banks",
+        "Urban Co-operative Banks",
+        "Co-operative Banks"
+      ],
+      "summary": "Core statutory framework governing bank licensing, management, capital, CRR/SLR, inspection, supersession, amalgamation, and RBI regulatory powers over commercial and co-operative banks.",
+      "official_url": "https://m.rbi.org.in/scripts/PublicationsView.aspx?id=16143",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "statute-rbi-act-1934",
+      "title": "The Reserve Bank of India Act, 1934",
+      "reference_no": "Act No. 2 of 1934",
+      "date": "1934-03-06",
+      "category": "statutes-and-judgments",
+      "issuer": "Parliament of India (Published by RBI)",
+      "status": "Primary Banking Statute",
+      "applies_to": [
+        "Scheduled Banks",
+        "Scheduled UCBs",
+        "NBFCs",
+        "RBI"
+      ],
+      "summary": "Establishes the Reserve Bank of India, monetary policy framework, Second Schedule bank inclusion, Cash Reserve Ratio (Section 42), lender of last resort facilities, and NBFC regulation.",
+      "official_url": "https://m.rbi.org.in/scripts/OccasionalPublications.aspx?head=Reserve%20Bank%20of%20India%20Act",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "statute-banking-laws-amendment-act-2025",
+      "title": "The Banking Laws (Amendment) Act, 2025",
+      "reference_no": "Effective Aug 1, 2025 (PIB PRID 2150371)",
+      "date": "2025-08-01",
+      "category": "statutes-and-judgments",
+      "issuer": "Parliament of India / Ministry of Finance",
+      "status": "Active Amending Statute",
+      "applies_to": [
+        "All Banks",
+        "Urban Co-operative Banks",
+        "Co-operative Banks"
+      ],
+      "summary": "Amends the RBI Act and Banking Regulation Act: extends UCB director tenure from 8 to 10 years, raises the substantial interest threshold from Rs 5 lakh to Rs 2 crore, allows up to 4 nominees per deposit account, and aligns fortnightly CRR/SLR reporting dates.",
+      "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2150371",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "statute-dicgc-act-1961",
+      "title": "The Deposit Insurance and Credit Guarantee Corporation Act, 1961 (As Amended)",
+      "reference_no": "Act No. 47 of 1961 (Updated Feb 2025)",
+      "date": "2025-02-03",
+      "category": "statutes-and-judgments",
+      "issuer": "Parliament of India (Published by DICGC)",
+      "status": "Primary Banking Statute",
+      "applies_to": [
+        "All Insured Banks",
+        "Urban Co-operative Banks",
+        "Depositors"
+      ],
+      "summary": "Governs deposit insurance coverage (Rs 5 lakh per depositor), insurance premia, eligible co-operative bank registration, and Section 18A interim payouts within 90 days for banks placed under All Inclusive Directions.",
+      "official_url": "https://www.dicgc.org.in/sites/default/files/2025-04/dicgc-act-1961-february-2025.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "statute-pss-act-2007",
+      "title": "The Payment and Settlement Systems Act, 2007",
+      "reference_no": "Act No. 51 of 2007",
+      "date": "2007-12-20",
+      "category": "statutes-and-judgments",
+      "issuer": "Parliament of India (Published by RBI)",
+      "status": "Primary Banking Statute",
+      "applies_to": [
+        "All Banks & UCBs",
+        "Payment System Operators",
+        "NPCI"
+      ],
+      "summary": "Empowers RBI to authorize, regulate, and supervise all payment and settlement systems in India, including UPI, RTGS, NEFT, card networks, and clearing houses.",
+      "official_url": "https://m.rbi.org.in/scripts/PublicationsView.aspx?id=21042",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "statute-pmla-2002",
+      "title": "The Prevention of Money-Laundering Act, 2002 (PMLA)",
+      "reference_no": "Act No. 15 of 2003 (FIU-IND Compilation)",
+      "date": "2003-01-17",
+      "category": "statutes-and-judgments",
+      "issuer": "Parliament of India (Published by FIU-IND)",
+      "status": "Primary AML/CFT Statute",
+      "applies_to": [
+        "All Reporting Entities",
+        "Banks & UCBs",
+        "VDA Service Providers"
+      ],
+      "summary": "Statutory foundation for KYC/CDD verification, 5-year record maintenance, CTR/STR/CBTR reporting to FIU-IND under Chapter IV, and attachment or confiscation of proceeds of crime.",
+      "official_url": "https://fiuindia.gov.in/pdfs/AML_legislation/PMLA_Act_2002.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "statute-mscs-amendment-act-2023",
+      "title": "The Multi-State Co-operative Societies (Amendment) Act, 2023",
+      "reference_no": "Gazette Notification (Aug 3, 2023)",
+      "date": "2023-08-03",
+      "category": "statutes-and-judgments",
+      "issuer": "Parliament of India / Ministry of Cooperation",
+      "status": "Active Co-operative Statute",
+      "applies_to": [
+        "Multi-State Urban Co-operative Banks",
+        "Multi-State Co-operative Societies"
+      ],
+      "summary": "Reforms governance, elections (Co-operative Election Authority), Co-operative Ombudsman, board composition, concurrent audit, and prudential norms for Multi-State Co-operative Societies including Multi-State UCBs.",
+      "official_url": "https://www.cooperation.gov.in/sites/default/files/2023-11/MSCS_Amendment_Act_2023.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "statute-dpdp-act-2023",
+      "title": "The Digital Personal Data Protection Act, 2023",
+      "reference_no": "Act No. 22 of 2023 (Aug 11, 2023)",
+      "date": "2023-08-11",
+      "category": "statutes-and-judgments",
+      "issuer": "Parliament of India / MeitY",
+      "status": "Primary Data Protection Statute",
+      "applies_to": [
+        "All Data Fiduciaries",
+        "Banks & UCBs",
+        "Fintechs"
+      ],
+      "summary": "Establishes India's statutory framework for digital personal data processing, verifiable consent, Data Principal rights, breach notification, Significant Data Fiduciary audits, and Data Protection Board penalties.",
+      "official_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "statute-rbi-acts-index",
+      "title": "RBI Master Index of Banking & Financial Sector Acts (SARFAESI, IBC, NI Act, FEMA, CICRA)",
+      "reference_no": "RBI Legal Framework Portal",
+      "date": "2025-01-01",
+      "category": "statutes-and-judgments",
+      "issuer": "Reserve Bank of India",
+      "status": "Official Statutory Portal",
+      "applies_to": [
+        "All Banks & UCBs",
+        "Legal & Compliance Teams"
+      ],
+      "summary": "Central RBI portal hosting official texts of major Indian banking statutes including SARFAESI Act 2002, Insolvency and Bankruptcy Code 2016, Negotiable Instruments Act 1881, FEMA 1999, and CICRA 2005.",
+      "official_url": "https://m.rbi.org.in/Scripts/Act.aspx",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "sc-sbi-vs-rajesh-agarwal-2023",
+      "title": "State Bank of India & Ors. vs. Rajesh Agarwal & Ors. (Mandatory Hearing Before Fraud Classification)",
+      "reference_no": "Civil Appeal No. 7300 of 2022 (SC, Mar 27, 2023)",
+      "date": "2023-03-27",
+      "category": "statutes-and-judgments",
+      "issuer": "Supreme Court of India",
+      "status": "Landmark Supreme Court Judgment",
+      "applies_to": [
+        "All Banks & UCBs",
+        "Fraud Risk Management",
+        "Legal Teams"
+      ],
+      "summary": "Held that classifying a borrower account as fraud carries severe civil consequences; banks must observe audi alteram partem by issuing prior notice, sharing the forensic audit report, and passing a reasoned order. Directly reshaped RBI's Fraud Risk Management Master Directions.",
+      "official_url": "https://indiankanoon.org/doc/105925409/",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "sc-pandurang-ganpati-chaugule-2020",
+      "title": "Pandurang Ganpati Chaugule vs. Vishwasrao Patil Murgud Sahakari Bank Ltd. (Co-operative Banks under SARFAESI)",
+      "reference_no": "Civil Appeal No. 5674 of 2009 (5-Judge Bench, May 5, 2020)",
+      "date": "2020-05-05",
+      "category": "statutes-and-judgments",
+      "issuer": "Supreme Court of India (Constitution Bench)",
+      "status": "Landmark Supreme Court Judgment",
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "State & Multi-State Co-operative Banks",
+        "Recovery Teams"
+      ],
+      "summary": "Constitution Bench ruling confirming that co-operative banks regulated under the Banking Regulation Act fall within banking under Entry 45 of the Union List and can enforce security interests directly under the SARFAESI Act, 2002.",
+      "official_url": "https://indiankanoon.org/doc/156404699/",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "sc-iamai-vs-rbi-2020",
+      "title": "Internet and Mobile Association of India (IAMAI) vs. Reserve Bank of India (Proportionality & Virtual Currencies)",
+      "reference_no": "Writ Petition (Civil) No. 528 of 2018 (SC, Mar 4, 2020)",
+      "date": "2020-03-04",
+      "category": "statutes-and-judgments",
+      "issuer": "Supreme Court of India",
+      "status": "Landmark Supreme Court Judgment",
+      "applies_to": [
+        "All Regulated Entities",
+        "RBI Regulatory Powers",
+        "Fintechs & VDAs"
+      ],
+      "summary": "Upheld RBI's broad statutory mandate to regulate virtual currencies and payment systems, while setting aside the 2018 banking ban on the constitutional test of proportionality where less intrusive alternatives existed.",
+      "official_url": "https://indiankanoon.org/doc/12397485/",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "sc-joseph-kuruvilla-vellukunnel-1962",
+      "title": "Joseph Kuruvilla Vellukunnel vs. The Reserve Bank of India (RBI Depositor Protection & Winding Up Powers)",
+      "reference_no": "1962 SCR Supl. (3) 632 (Constitution Bench, Mar 7, 1962)",
+      "date": "1962-03-07",
+      "category": "statutes-and-judgments",
+      "issuer": "Supreme Court of India (Constitution Bench)",
+      "status": "Landmark Supreme Court Judgment",
+      "applies_to": [
+        "All Banks & UCBs",
+        "Supervisory Resolution",
+        "Depositor Protection"
+      ],
+      "summary": "Foundational ruling upholding RBI's statutory power under Section 38 of the Banking Regulation Act to seek mandatory winding up of a bank acting detrimentally to depositors, affirming RBI as the expert judge of depositor interest.",
+      "official_url": "https://indiankanoon.org/doc/103959/",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "sc-central-bank-of-india-vs-ravindra-2001",
+      "title": "Central Bank of India vs. Ravindra & Ors. (Capitalisation of Interest & Binding Force of RBI Circulars)",
+      "reference_no": "SLP (Civil) 2421 of 1993 (5-Judge Bench, Oct 18, 2001)",
+      "date": "2001-10-18",
+      "category": "statutes-and-judgments",
+      "issuer": "Supreme Court of India (Constitution Bench)",
+      "status": "Landmark Supreme Court Judgment",
+      "applies_to": [
+        "All Banks & UCBs",
+        "Credit & Recovery Teams"
+      ],
+      "summary": "Clarified rules on compounding of interest, prohibited capitalisation of penal interest, and reaffirmed that RBI directives issued under Sections 21 and 35A of the Banking Regulation Act carry statutory force binding on all banks.",
+      "official_url": "https://indiankanoon.org/doc/1902234/",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "sc-swiss-ribbons-vs-uoi-2019",
+      "title": "Swiss Ribbons Pvt. Ltd. vs. Union of India (Constitutional Validity of IBC 2016)",
+      "reference_no": "Writ Petition (Civil) No. 99 of 2018 (SC, Jan 25, 2019)",
+      "date": "2019-01-25",
+      "category": "statutes-and-judgments",
+      "issuer": "Supreme Court of India",
+      "status": "Landmark Supreme Court Judgment",
+      "applies_to": [
+        "All Banks & Financial Creditors",
+        "Resolution & Legal Teams"
+      ],
+      "summary": "Upheld the constitutional validity of the Insolvency and Bankruptcy Code, 2016 in its entirety, affirming the distinction between financial and operational creditors and Section 29A disqualifications for wilful defaulters.",
+      "official_url": "https://indiankanoon.org/doc/17372683/",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "sc-ks-puttaswamy-vs-uoi-2017",
+      "title": "Justice K.S. Puttaswamy (Retd.) vs. Union of India (Fundamental Right to Privacy)",
+      "reference_no": "Writ Petition (Civil) No. 494 of 2012 (9-Judge Bench, Aug 24, 2017)",
+      "date": "2017-08-24",
+      "category": "statutes-and-judgments",
+      "issuer": "Supreme Court of India (9-Judge Bench)",
+      "status": "Landmark Supreme Court Judgment",
+      "applies_to": [
+        "All Banks & UCBs",
+        "KYC / Aadhaar",
+        "Data Privacy & AI Governance"
+      ],
+      "summary": "Nine-judge Constitution Bench ruling recognizing informational privacy as a fundamental right under Article 21, establishing the legality, legitimate aim, and proportionality test underpinning India's DPDP Act and Aadhaar e-KYC rules.",
+      "official_url": "https://indiankanoon.org/doc/91938676/",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "fsb-ai-sound-practices-2026",
+      "title": "FSB Sound Practices for Responsible Adoption of AI in the Financial Sector (Final Report)",
+      "reference_no": "FSB Report P151026-1 (Oct 15, 2026)",
+      "date": "2026-10-15",
+      "category": "global-standards",
+      "issuer": "Financial Stability Board (FSB)",
+      "status": "Global Supervisory Standard",
+      "applies_to": [
+        "All Banks & UCBs",
+        "AI Governance & Risk Teams"
+      ],
+      "summary": "Global sound practices on AI governance, third-party model concentration, explainability, human oversight, and systemic risk monitoring across financial institutions.",
+      "official_url": "https://www.fsb.org/uploads/P151026-1.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "fsb-fire-incident-reporting-2025",
+      "title": "FSB Format for Incident Reporting Exchange (FIRE) Final Report",
+      "reference_no": "FSB Final Report (Apr 15, 2025)",
+      "date": "2025-04-15",
+      "category": "global-standards",
+      "issuer": "Financial Stability Board (FSB)",
+      "status": "Global Supervisory Standard",
+      "applies_to": [
+        "All Banks & UCBs",
+        "CISOs & Operational Risk Teams"
+      ],
+      "summary": "Common global taxonomy and data format for reporting cyber and operational incidents to financial authorities, designed to improve cross-border and multi-regulator incident reporting convergence.",
+      "official_url": "https://www.fsb.org/2025/04/format-for-incident-reporting-exchange-fire-final-report/",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "bcbs-core-principles-2024",
+      "title": "BCBS Revised Core Principles for Effective Banking Supervision",
+      "reference_no": "Basel Committee Standard (Apr 25, 2024)",
+      "date": "2024-04-25",
+      "category": "global-standards",
+      "issuer": "Basel Committee on Banking Supervision (BIS)",
+      "status": "Global Banking Standard",
+      "applies_to": [
+        "Banking Supervisors",
+        "All Banks & UCBs"
+      ],
+      "summary": "Global minimum standard for prudential banking regulation and supervision, updated in 2024 for climate-related financial risks, operational resilience, digitalization, and liquidity stress.",
+      "official_url": "https://www.bis.org/publications/202404-standards-core-principles-effective-banking-supervision",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "bcbs-operational-resilience-2021",
+      "title": "BCBS Principles for Operational Resilience",
+      "reference_no": "Basel Committee Guidelines (Mar 31, 2021)",
+      "date": "2021-03-31",
+      "category": "global-standards",
+      "issuer": "Basel Committee on Banking Supervision (BIS)",
+      "status": "Global Banking Standard",
+      "applies_to": [
+        "All Banks & UCBs",
+        "BCP & Third-Party Risk Teams"
+      ],
+      "summary": "Seven global principles requiring banks to map critical operations, set impact tolerances for severe disruptions, manage third-party dependencies, and strengthen cyber resilience.",
+      "official_url": "https://www.bis.org/publications/202103-guidelines-principles-operational-resilience",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "bis-fsi-insights-73-ai-data-2026",
+      "title": "BIS FSI Insights No. 73: In Data We Trust? AI Data Use in Financial Services",
+      "reference_no": "BIS FSI Insights 73 (Mar 26, 2026)",
+      "date": "2026-03-26",
+      "category": "global-standards",
+      "issuer": "Bank for International Settlements (Financial Stability Institute)",
+      "status": "Global Supervisory Paper",
+      "applies_to": [
+        "All Banks & UCBs",
+        "AI & Data Governance Teams"
+      ],
+      "summary": "Compares supervisory expectations across jurisdictions on data quality, lineage, bias controls, synthetic data, and privacy compliance for AI models in banking.",
+      "official_url": "https://www.bis.org/publications/fsi-insight-73-data-we-trust-emerging-policy-and-supervisory-approaches-ai-data-use-financial-services",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "bcbs-global-banking-risks-nov-2026",
+      "title": "BCBS Discussion on Global Banking System Risks, Liquidity, and Vulnerabilities",
+      "reference_no": "BCBS Media Release (Nov 18, 2026)",
+      "date": "2026-11-18",
+      "category": "global-standards",
+      "issuer": "Basel Committee on Banking Supervision (BIS)",
+      "status": "Global Supervisory Update",
+      "applies_to": [
+        "All Banks",
+        "ALM & Risk Teams"
+      ],
+      "summary": "Assesses global banking liquidity risks, NBFI interconnections, sovereign-bank nexus, and ongoing Basel III implementation priorities.",
+      "official_url": "https://www.bis.org/media-releases/20261118-basel-committee-discusses-risks-and-vulnerabilities-faced-global-banking-system",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "bis-speech-dora-third-party-risk-2026",
+      "title": "Third-Party Risk in the Digital Age: Lessons Learned from DORA and Future Challenges",
+      "reference_no": "BIS Speech (Dec 10, 2026)",
+      "date": "2026-12-10",
+      "category": "global-standards",
+      "issuer": "Bank for International Settlements (BIS)",
+      "status": "Supervisory Speech",
+      "applies_to": [
+        "All Banks & UCBs",
+        "IT Outsourcing & Cloud Risk Teams"
+      ],
+      "summary": "Reviews early supervisory lessons from the EU Digital Operational Resilience Act (DORA) on critical ICT third-party oversight, cloud concentration, and exit strategies.",
+      "official_url": "https://www.bis.org/speeches/20261210-third-party-risk-digital-age-lessons-learned-dora-and-future-challenges",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "fatf-40-recommendations",
+      "title": "The FATF 40 Recommendations (International AML/CFT Standards)",
+      "reference_no": "FATF Global Standards (Continuously Updated)",
+      "date": "2025-01-01",
+      "category": "global-standards",
+      "issuer": "Financial Action Task Force (FATF)",
+      "status": "Global AML/CFT Standard",
+      "applies_to": [
+        "All Banks & UCBs",
+        "AML/KYC Compliance Teams"
+      ],
+      "summary": "Global benchmark of 40 recommendations covering customer due diligence, beneficial ownership transparency, virtual assets, suspicious transaction reporting, and supervisory powers.",
+      "official_url": "https://www.fatf-gafi.org/en/topics/fatf-recommendations.html",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "fatf-scam-compounds-2026",
+      "title": "FATF Report: Combating Illicit Financial Flows Linked to Scam Compounds",
+      "reference_no": "FATF Report (Nov 5, 2026)",
+      "date": "2026-11-05",
+      "category": "global-standards",
+      "issuer": "Financial Action Task Force (FATF)",
+      "status": "Global AML Typology Report",
+      "applies_to": [
+        "All Banks & UCBs",
+        "AML & Fraud Teams"
+      ],
+      "summary": "Maps money mule networks, virtual asset laundering rails, and red-flag transaction indicators used by organized cyber-scam compounds.",
+      "official_url": "https://www.fatf-gafi.org/en/news/combating-illicit-financial-flows-linked-to-scam-compounds.html",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "fatf-7th-vasp-update-2026",
+      "title": "FATF 7th Targeted Update on Implementation of Standards on Virtual Assets and VASPs",
+      "reference_no": "FATF Targeted Update (2026)",
+      "date": "2026-06-30",
+      "category": "global-standards",
+      "issuer": "Financial Action Task Force (FATF)",
+      "status": "Global AML/CFT Update",
+      "applies_to": [
+        "All Banks & UCBs",
+        "AML/CFT Teams",
+        "VASPs"
+      ],
+      "summary": "Tracks global Travel Rule adoption, stablecoin laundering risks, DeFi oversight gaps, and supervisory actions against unlicensed virtual asset service providers.",
+      "official_url": "https://www.fatf-gafi.org/en/news/targeted-updated-va-vasps-2026.html",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "imf-india-fsap-2025",
+      "title": "IMF India Financial Sector Assessment Program (FSAP): Financial System Stability Assessment",
+      "reference_no": "IMF Country Report No. 2025/055 (Feb 27, 2025)",
+      "date": "2025-02-27",
+      "category": "global-standards",
+      "issuer": "International Monetary Fund (IMF)",
+      "status": "Global Systemic Assessment",
+      "applies_to": [
+        "Indian Banking Sector",
+        "Urban Co-operative Banks",
+        "Supervisors"
+      ],
+      "summary": "Comprehensive IMF stability assessment of India's financial system covering bank stress tests, co-operative bank supervision, NBFI linkages, cyber resilience, and deposit insurance.",
+      "official_url": "https://www.imf.org/en/publications/cr/issues/2025/02/28/india-financial-sector-assessment-program-financial-system-stability-assessment-562815",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "nist-pqc-fips-203-204-205-2024",
+      "title": "NIST Post-Quantum Cryptography Standards: FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA)",
+      "reference_no": "NIST FIPS 203, 204, 205 (Aug 13, 2024)",
+      "date": "2024-08-13",
+      "category": "global-standards",
+      "issuer": "National Institute of Standards and Technology (NIST)",
+      "status": "Global Cryptographic Standard",
+      "applies_to": [
+        "All Banks & UCBs",
+        "CISOs & Core Banking Architects"
+      ],
+      "summary": "Finalized federal post-quantum cryptographic standards for key encapsulation and digital signatures that form the technical baseline for bank quantum migration roadmaps and QRAF.",
+      "official_url": "https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved",
+      "mirror_pdf_url": null,
+      "brief_id": "qraf-2026-niti-dst-dsci"
+    },
+    {
+      "id": "us-nsa-pqc-advisory-2026",
+      "title": "US NSA Advisory: Immediate Transition to Post-Quantum Cryptography",
+      "reference_no": "NSA Press Release (Dec 2, 2026)",
+      "date": "2026-12-02",
+      "category": "global-standards",
+      "issuer": "US National Security Agency (NSA)",
+      "status": "Global Cyber Advisory",
+      "applies_to": [
+        "All Banks & UCBs",
+        "CISOs & Cryptographic Security Teams"
+      ],
+      "summary": "December 2026 advisory urging immediate cryptographic inventory and accelerated transition to standardized post-quantum algorithms to counter harvest-now-decrypt-later risks.",
+      "official_url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "mirror_pdf_url": null,
+      "brief_id": "certin-ciad-2026-0063-ai-quantum"
+    },
+    {
+      "id": "uk-ncsc-pqc-statement-2026",
+      "title": "UK NCSC Statement on Recent Post-Quantum Cryptography Research",
+      "reference_no": "NCSC Statement (Dec 1, 2026)",
+      "date": "2026-12-01",
+      "category": "global-standards",
+      "issuer": "UK National Cyber Security Centre (NCSC)",
+      "status": "Global Cyber Advisory",
+      "applies_to": [
+        "All Banks & UCBs",
+        "CISOs & Cryptographic Security Teams"
+      ],
+      "summary": "Assesses recent quantum cryptanalysis research and reinforces timelines for migrating critical infrastructure and financial systems to post-quantum cryptography.",
+      "official_url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
+      "mirror_pdf_url": null,
+      "brief_id": "certin-ciad-2026-0063-ai-quantum"
+    },
+    {
+      "id": "npci-gff-2026-upi-tap-and-pay-myupi",
+      "title": "NPCI Global Fintech Fest 2026: UPI Tap & Pay and MyUPI (FiMI Small Language Model)",
+      "reference_no": "NPCI Press Release (GFF 2026)",
+      "date": "2026-10-08",
+      "category": "global-standards",
+      "issuer": "National Payments Corporation of India (NPCI)",
+      "status": "Ecosystem Payment Release",
+      "applies_to": [
+        "All Banks & UCBs",
+        "UPI Member Banks",
+        "Payments Teams"
+      ],
+      "summary": "Official NPCI release detailing new UPI capabilities unveiled at GFF 2026, including AI-powered customer support via FiMI and seamless UPI Tap and Pay.",
+      "official_url": "https://www.npci.org.in/uploads/NPCI_Press_Release_RBI_Governor_Unveils_New_UPI_Capabilities_at_GFF_2026_AI_Powered_Customer_Support_and_Seamless_Tap_and_Pay_Experience_bb763a7670.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": "pm-fm-gff-2026-fintech-ai-priorities"
     }
   ]
 }
