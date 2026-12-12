@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T01:13:24+05:30",
+  "updated_at": "2026-12-13T01:19:44+05:30",
   "repo": "abhinaykumar92/gullak-doc-library",
   "categories": [
     {
@@ -1749,6 +1749,129 @@
       "official_url": "https://www.npci.org.in/uploads/NPCI_Press_Release_RBI_Governor_Unveils_New_UPI_Capabilities_at_GFF_2026_AI_Powered_Customer_Support_and_Seamless_Tap_and_Pay_Experience_bb763a7670.pdf",
       "mirror_pdf_url": null,
       "brief_id": "pm-fm-gff-2026-fintech-ai-priorities"
+    },
+    {
+      "id": "rbi-integrated-ombudsman-scheme-2026",
+      "title": "Reserve Bank - Integrated Ombudsman Scheme (RB-IOS), 2026",
+      "reference_no": "RBI Press Release 2025-2026/1936 (Effective Jul 1, 2026)",
+      "date": "2026-01-16",
+      "category": "rbi-amendment-directions",
+      "issuer": "Reserve Bank of India (CEPD)",
+      "status": "Binding Grievance Redress Scheme",
+      "applies_to": [
+        "All Banks",
+        "Scheduled UCBs",
+        "Non-Scheduled UCBs (Deposits >= Rs 50 Cr)",
+        "NBFCs"
+      ],
+      "summary": "Revised Integrated Ombudsman Scheme replacing RB-IOS 2021 from July 1, 2026, strengthening alternate grievance redressal timelines, coverage, and award execution across regulated entities.",
+      "official_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62052",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ombudsman-annual-report-2025-26",
+      "title": "RBI Annual Report of the Ombudsman Scheme, 2025-26",
+      "reference_no": "RBI Press Release (Dec 2, 2026)",
+      "date": "2026-12-02",
+      "category": "rbi-committee-reports",
+      "issuer": "Reserve Bank of India (CEPD)",
+      "status": "Annual Supervisory Report",
+      "applies_to": [
+        "All Banks & UCBs",
+        "Customer Service & Compliance Teams"
+      ],
+      "summary": "Covers customer complaints received and disposed under the Reserve Bank Integrated Ombudsman Scheme during FY 2025-26, highlighting top grievance categories, digital fraud disputes, and resolution turnaround.",
+      "official_url": "https://m.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64104",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "dicgc-annual-report-2025-26",
+      "title": "DICGC Annual Report 2025-26",
+      "reference_no": "DICGC Annual Report (Oct 14, 2026)",
+      "date": "2026-10-14",
+      "category": "rbi-committee-reports",
+      "issuer": "Deposit Insurance and Credit Guarantee Corporation (DICGC)",
+      "status": "Annual Institutional Report",
+      "applies_to": [
+        "All Insured Banks",
+        "Urban Co-operative Banks",
+        "Depositors"
+      ],
+      "summary": "Details Deposit Insurance Fund reserve ratios, the Risk-Based Premium (RBP) framework rollout, bank-group-wise UCB claim settlements, and SOPs for premium default enforcement.",
+      "official_url": "https://www.dicgc.org.in/sites/default/files/2026-10/dicgc-annual-report-2025-26-english-version.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "dicgc-section-18a-claims-settlement-faqs",
+      "title": "DICGC Section 18A Claims Settlement Framework & FAQs for Insured Banks",
+      "reference_no": "DICGC Claims Settlement Guide",
+      "date": "2024-09-01",
+      "category": "policy-frameworks",
+      "issuer": "Deposit Insurance and Credit Guarantee Corporation (DICGC)",
+      "status": "Operational Compliance Guide",
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "Banks under AID",
+        "Administrators & CEOs"
+      ],
+      "summary": "Operational procedure for 90-day interim depositor payouts under Section 18A of the DICGC Act, including the 45-day claim list submission deadline, depositor willingness collection, and set-off rules.",
+      "official_url": "https://www.dicgc.org.in/sites/default/files/2024-09/Claims%20FAQs_Banks_0.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-nucfdc-membership-direction-2026",
+      "title": "RBI Direction Enabling NUCFDC Umbrella Organisation Membership for All UCBs",
+      "reference_no": "RBI/DoR/2025-26/224 (Feb 26, 2026)",
+      "date": "2026-02-26",
+      "category": "rbi-amendment-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Regulatory Direction",
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "NUCFDC Umbrella Organisation"
+      ],
+      "summary": "Exempts NUCFDC from the 200-person annual private placement cap so the Umbrella Organisation can expeditiously onboard all 1,400-plus Urban Co-operative Banks as shareholder members.",
+      "official_url": "https://www.rbi.org.in/scripts/BS_CircularIndexDisplay.aspx?Id=13309",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "nucfdc-6th-annual-report-2025-26",
+      "title": "NUCFDC 6th Annual Report (FY 2025-26) - Umbrella Organisation for UCBs",
+      "reference_no": "NUCFDC 6th AGM & Annual Report (Sep 29, 2026)",
+      "date": "2026-09-29",
+      "category": "policy-frameworks",
+      "issuer": "National Urban Co-operative Finance and Development Corporation (NUCFDC)",
+      "status": "Umbrella Organisation Report",
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "UCB Boards & IT Teams"
+      ],
+      "summary": "Covers NUCFDC's transition into an operational Umbrella Organisation for UCBs, shared core banking and cybersecurity platforms, capital support, and sector capacity building.",
+      "official_url": "https://nucfdc.in/uploads/images/nucfdc-6th-agm-notice-annual-report-fy2026.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "nafcub-publications-regulatory-updates",
+      "title": "NAFCUB Publications & Urban Co-operative Banking Sector Updates",
+      "reference_no": "NAFCUB Official Portal",
+      "date": "2026-01-01",
+      "category": "policy-frameworks",
+      "issuer": "National Federation of Urban Co-operative Banks and Credit Societies (NAFCUB)",
+      "status": "Sector Federation Portal",
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "Credit Societies"
+      ],
+      "summary": "Apex federation resource hub covering Coop Banking publications, CBS initiatives, training programmes, and sector regulatory updates for Urban Co-operative Banks.",
+      "official_url": "https://nafcub.org/media-and-publications.php",
+      "mirror_pdf_url": null,
+      "brief_id": null
     }
   ]
 }
