@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T00:45:00+05:30",
+  "updated_at": "2026-12-13T01:05:00+05:30",
   "repo": "abhinaykumar92/gullak-doc-library",
   "categories": [
     {
@@ -852,6 +852,277 @@
       "official_url": "https://www.dsci.in/files/content/knowledge-centre/2026/quantum_risk_assessment_framework-v1.pdf",
       "mirror_pdf_url": "https://github.com/abhinaykumar92/gullak-doc-library/releases/download/policy-frameworks/1797094732552.pdf",
       "brief_id": "qraf-2026-niti-dst-dsci"
+    },
+    {
+      "id": "rbi-fsr-june-2026",
+      "title": "Financial Stability Report (FSR), June 2026",
+      "reference_no": "RBI Press Release (Jun 30, 2026)",
+      "date": "2026-06-30",
+      "category": "rbi-committee-reports",
+      "issuer": "Reserve Bank of India (FSDC Sub-Committee)",
+      "status": "Half-yearly statutory stability report",
+      "applies_to": [
+        "Commercial Banks",
+        "Urban Co-operative Banks",
+        "NBFCs",
+        "Financial System"
+      ],
+      "summary": "Semi-annual macro-financial stability assessment, bank and NBFC stress tests, capital buffers, asset quality trends, and global systemic risks.",
+      "official_url": "https://m.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63050",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-annual-report-2025-26",
+      "title": "Reserve Bank of India Annual Report 2025-26",
+      "reference_no": "RBI Annual Report (May 29, 2026)",
+      "date": "2026-05-29",
+      "category": "rbi-committee-reports",
+      "issuer": "Reserve Bank of India",
+      "status": "Statutory annual report",
+      "applies_to": [
+        "All Regulated Entities",
+        "Urban Co-operative Banks",
+        "Commercial Banks",
+        "NBFCs"
+      ],
+      "summary": "Full statutory review of monetary policy, Regulation & Supervision (Ch VI), Payment Systems & IT (Ch IX), and policy chronology for 2025-26.",
+      "official_url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-fsr-dec-2025",
+      "title": "Financial Stability Report (FSR), December 2025",
+      "reference_no": "RBI FSR (Dec 31, 2025)",
+      "date": "2025-12-31",
+      "category": "rbi-committee-reports",
+      "issuer": "Reserve Bank of India (FSDC Sub-Committee)",
+      "status": "Half-yearly statutory stability report",
+      "applies_to": [
+        "Commercial Banks",
+        "Urban Co-operative Banks",
+        "NBFCs",
+        "Financial System"
+      ],
+      "summary": "December 2025 FSDC Sub-Committee assessment of domestic banking resilience, macro stress tests, and financial stability risks.",
+      "official_url": "https://m.rbi.org.in/scripts/FSReports.aspx",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-trend-and-progress-2024-25",
+      "title": "Report on Trend and Progress of Banking in India 2024-25",
+      "reference_no": "RBI Press Release 2025-2026/1786",
+      "date": "2025-12-29",
+      "category": "rbi-committee-reports",
+      "issuer": "Reserve Bank of India",
+      "status": "Statutory annual banking report",
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "Rural Co-operative Banks",
+        "Commercial Banks",
+        "NBFCs"
+      ],
+      "summary": "Statutory report under Section 36(2) of the BR Act with a dedicated chapter on Co-operative Banks and Appendix Tables V.1 and V.2 on Scheduled UCB performance.",
+      "official_url": "https://m.rbi.org.in/scripts/AnnualPublications.aspx?head=Trend%20and%20Progress%20of%20Banking%20in%20India",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-rbc-recovery-agents-amendment-2026-draft",
+      "title": "Draft Reserve Bank of India (Urban Co-operative Banks - Responsible Business Conduct) Amendment Directions, 2026 (Recovery Agents)",
+      "reference_no": "DOR.MCS.REC (Draft, May 20, 2026)",
+      "date": "2026-05-20",
+      "category": "rbi-amendment-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Draft amendment direction",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Comprehensive conduct rules governing recovery of loan dues and engagement of recovery agencies and Business Correspondents by UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5033",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-credit-facilities-housing-amendment-2026-draft",
+      "title": "Draft Reserve Bank of India (Urban Co-operative Banks - Credit Facilities) Amendment Directions, 2026 (Housing Finance)",
+      "reference_no": "DOR.CRE.REC (Draft, 2026)",
+      "date": "2026-02-10",
+      "category": "rbi-amendment-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Draft amendment direction",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Updates housing loan tenor caps (20 years for Tier 1 and Tier 2 UCBs, Board policy for Tier 3 and Tier 4) and restricts moratorium to house construction.",
+      "official_url": "https://m.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4862",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-dp-digital-payments-fraud-safeguards-2026",
+      "title": "Discussion Paper: Exploring Safeguards in Digital Payments to Curb Frauds",
+      "reference_no": "RBI Press Release 2026-2027/57",
+      "date": "2026-04-09",
+      "category": "rbi-committee-reports",
+      "issuer": "Reserve Bank of India",
+      "status": "Discussion paper",
+      "applies_to": [
+        "Commercial Banks",
+        "Urban Co-operative Banks",
+        "Payment Operators"
+      ],
+      "summary": "Consultation paper proposing preventive digital payment controls including customer-set channel limits and a Trusted Person Mechanism.",
+      "official_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62535",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-dp-licensing-ucbs-2026",
+      "title": "Discussion Paper: Licensing of Urban Co-operative Banks (UCBs)",
+      "reference_no": "RBI Discussion Paper (Jan 13, 2026)",
+      "date": "2026-01-13",
+      "category": "rbi-committee-reports",
+      "issuer": "Reserve Bank of India",
+      "status": "Discussion paper",
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "Credit Co-operative Societies"
+      ],
+      "summary": "Policy consultation reopening fresh UCB licensing after 2004, setting the foundation for the Nov 30, 2026 final 'on-tap' UCB licensing guidelines.",
+      "official_url": "https://m.rbi.org.in/scripts/OccasionalPublications.aspx?head=Discussion%20Papers",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-board-risk-based-deposit-insurance-2025",
+      "title": "620th Central Board Meeting: Approval of Risk-Based Deposit Insurance Framework",
+      "reference_no": "RBI Press Release 2025-2026/1738",
+      "date": "2025-12-19",
+      "category": "rbi-committee-reports",
+      "issuer": "Reserve Bank of India (Central Board)",
+      "status": "Central Board policy decision",
+      "applies_to": [
+        "Commercial Banks",
+        "Urban Co-operative Banks",
+        "DICGC Insured Banks"
+      ],
+      "summary": "Central Board approval of a risk-based deposit insurance framework for banks, moving away from flat-rate deposit insurance premia.",
+      "official_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61854",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "certin-digital-threat-report-2025-26",
+      "title": "CERT-In Digital Threat Report 2025-26",
+      "reference_no": "CICA-2026-3536",
+      "date": "2026-12-12",
+      "category": "certin-advisories",
+      "issuer": "CERT-In (MeitY, Government of India)",
+      "status": "National cyber threat report",
+      "applies_to": [
+        "All Banks",
+        "Urban Co-operative Banks",
+        "NBFCs",
+        "Critical Infrastructure"
+      ],
+      "summary": "Annual analysis of emerging Indian cyber threats, attack vectors, and defense strategies for institutional preparedness.",
+      "official_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADV01&CACODE=CICA-2026-3536",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "certin-ai-security-auditing-guidelines-2026",
+      "title": "CERT-In Artificial Intelligence (AI) Security Auditing Guidelines",
+      "reference_no": "CISG-2026-04",
+      "date": "2026-11-04",
+      "category": "certin-advisories",
+      "issuer": "CERT-In (MeitY, Government of India)",
+      "status": "Security auditing guidelines",
+      "applies_to": [
+        "All Banks",
+        "Urban Co-operative Banks",
+        "NBFCs",
+        "AI Deployers & Auditors"
+      ],
+      "summary": "Risk-based AI security and governance audit framework classifying AI systems into Low, Moderate, High, and Critical tiers.",
+      "official_url": "https://www.cert-in.org.in/PDF/AI_Security_Auditing_Guidelines.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "certin-ai-vuln-blueprint-2026",
+      "title": "CERT-In Blueprint for Reducing Exposure and Defending against AI-Assisted Vulnerabilities",
+      "reference_no": "CISG-2026-02 & CISG-2026-03",
+      "date": "2026-05-25",
+      "category": "certin-advisories",
+      "issuer": "CERT-In (MeitY, Government of India)",
+      "status": "Cybersecurity guidelines",
+      "applies_to": [
+        "All Banks",
+        "Urban Co-operative Banks",
+        "OEMs & Tech Providers"
+      ],
+      "summary": "Defensive blueprint and OEM/tech-provider response guidelines for AI-accelerated vulnerability discovery and exploitation.",
+      "official_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=GUIDLNVIEW01",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "certin-sbom-cbom-aibom-v2",
+      "title": "CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM, and HBOM (Version 2.0)",
+      "reference_no": "CISG-2024-02",
+      "date": "2024-10-03",
+      "category": "certin-advisories",
+      "issuer": "CERT-In (MeitY, Government of India)",
+      "status": "Technical guidelines",
+      "applies_to": [
+        "All Banks",
+        "Urban Co-operative Banks",
+        "CBS & Software Vendors"
+      ],
+      "summary": "Defines exact formats for Software, Quantum, Cryptographic (CBOM), AI, and Hardware Bills of Materials referenced in CERT-In CIAD-2026-0063 and QRAF.",
+      "official_url": "https://www.cert-in.org.in/PDF/TechnicalGuidelines-on-SBOM,QBOM&CBOM,AIBOM_and_HBOM_ver2.0.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "meity-dpdp-rules-2025",
+      "title": "Digital Personal Data Protection (DPDP) Rules, 2025 & Corrigendum",
+      "reference_no": "MeitY Rules (Nov-Dec 2025)",
+      "date": "2025-12-16",
+      "category": "policy-frameworks",
+      "issuer": "Ministry of Electronics and Information Technology (MeitY)",
+      "status": "Notified statutory rules",
+      "applies_to": [
+        "All Banks",
+        "Urban Co-operative Banks",
+        "NBFCs",
+        "Data Fiduciaries"
+      ],
+      "summary": "Notified DPDP Rules, enforcement timeline, and establishment of the Data Protection Board of India governing customer data consent, breach notice, and retention.",
+      "official_url": "https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "meity-india-ai-governance-guidelines-2025",
+      "title": "India AI Governance Guidelines",
+      "reference_no": "MeitY / PIB (Nov 5, 2025)",
+      "date": "2025-11-05",
+      "category": "policy-frameworks",
+      "issuer": "Ministry of Electronics and Information Technology (MeitY)",
+      "status": "National governance guidelines",
+      "applies_to": [
+        "All Regulated Entities",
+        "AI Developers & Deployers"
+      ],
+      "summary": "National cross-sector AI governance framework adapting the Seven Sutras from RBI's FREE-AI Committee report across six strategic pillars.",
+      "official_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+      "mirror_pdf_url": null,
+      "brief_id": null
     }
   ]
 }
