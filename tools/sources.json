@@ -1,0 +1,309 @@
+{
+  "masters": [
+    {
+      "id": "13203",
+      "gullakId": "01",
+      "slug": "01_licensing_tiers",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Guidelines, 2025",
+      "ref": "RBI/DOR/2025-26/269",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13203"
+    },
+    {
+      "id": "13204",
+      "gullakId": "02",
+      "slug": "02_branch_authorisation",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/271, DOR.LIC.REC.No.330/07-01-000/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13204"
+    },
+    {
+      "id": "13030",
+      "gullakId": "03",
+      "slug": "03_capital_adequacy",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Prudential Norms on Capital Adequacy) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/275, DOR.CAP.REC.194/09-18-201/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13030"
+    },
+    {
+      "id": "13031",
+      "gullakId": "04",
+      "slug": "04_crr_slr",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/274, DOR.RET.REC.193/12-01-001/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13031"
+    },
+    {
+      "id": "13021",
+      "gullakId": "05",
+      "slug": "05_investments",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/284, DOR.MRG.REC.No.203/00-00-11/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13021"
+    },
+    {
+      "id": "13019",
+      "gullakId": "06",
+      "slug": "06_irac",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/286, DOR.STR.REC.205./21.04.048/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13019"
+    },
+    {
+      "id": "13028",
+      "gullakId": "07",
+      "slug": "07_credit_facilities",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/277, DOR.CRE.REC.196/07-01-005/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13028"
+    },
+    {
+      "id": "13024",
+      "gullakId": "08",
+      "slug": "08_concentration_risk",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Concentration Risk Management) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/281, DOR.CRE.REC.200/07-03-005/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13024"
+    },
+    {
+      "id": "13025",
+      "gullakId": "09",
+      "slug": "09_credit_risk_management",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/280, DOR.CRE.REC.199/07-02-005/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13025"
+    },
+    {
+      "id": "13022",
+      "gullakId": "10",
+      "slug": "10_interest_rates_advances",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Interest Rates on Advances) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/283, DOR.CRE.REC.202./13.03.000/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13022"
+    },
+    {
+      "id": "13015",
+      "gullakId": "11",
+      "slug": "11_dividend",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Prudential Norms on Declaration of Dividends) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/290, DOR.ACC.REC.209/21-02-067/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13015"
+    },
+    {
+      "id": "13029",
+      "gullakId": "12",
+      "slug": "12_interest_rates_deposits",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/276, DOR.SOG(SPE).REC.195/13.03.00/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13029"
+    },
+    {
+      "id": "13020",
+      "gullakId": "13",
+      "slug": "13_alm",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Asset Liability Management) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/285, DOR.LRG.No.204/13-10-006/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13020"
+    },
+    {
+      "id": "13018",
+      "gullakId": "14",
+      "slug": "14_stressed_assets_resolution",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Resolution of Stressed Assets) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/287, DOR.STR.REC.206/21.04.048/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13018"
+    },
+    {
+      "id": "13023",
+      "gullakId": "15",
+      "slug": "15_transfer_of_credit_risk",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Transfer and Distribution of Credit Risk) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/282, DOR.STR.REC.201/21.04.048/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13023"
+    },
+    {
+      "id": "13017",
+      "gullakId": "16",
+      "slug": "16_wilful_defaulters",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Treatment of Wilful Defaulters and Large Defaulters) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/288, DOR.FIN.REC.No.207/20-16-003/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13017"
+    },
+    {
+      "id": "13034",
+      "gullakId": "17",
+      "slug": "17_digital_banking",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Digital Banking Channels Authorisation) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/385, DOR.RAUG.AUT.REC.308/24.01.041/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13034"
+    },
+    {
+      "id": "13033",
+      "gullakId": "18",
+      "slug": "18_financial_services",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Undertaking of Financial Services) Directions, 2025",
+      "ref": "RBI/DoR/2025-26/272, DoR.AUT.REC.No.191/24-01-041/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13033"
+    },
+    {
+      "id": "13032",
+      "gullakId": "19",
+      "slug": "19_governance",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Governance) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/273, DOR.GOV.REC.No.192/18.10.014/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13032"
+    },
+    {
+      "id": "13036",
+      "gullakId": "20",
+      "slug": "20_voluntary_amalgamation",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Voluntary Amalgamation) Directions, 2025",
+      "ref": "RBI/DoR/2025-26/270, DoR.HOL.REC.189/16-13-100/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13036"
+    },
+    {
+      "id": "13012",
+      "gullakId": "21",
+      "slug": "21_outsourcing",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Managing Risks in Outsourcing) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/293, DOR.ORG.REC.No.212/21-04-158/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13012"
+    },
+    {
+      "id": "13016",
+      "gullakId": "22",
+      "slug": "22_financial_statements",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Financial Statements: Presentation and Disclosures) Directions, 2025",
+      "ref": "RBI/DoR/2025-26/289, DoR.ACC.REC.No.208/21.04.018/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13016"
+    },
+    {
+      "id": "13027",
+      "gullakId": "23",
+      "slug": "23_credit_debit_cards",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Credit Cards and Debit Cards: Issuance and Conduct) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/278, DOR.AUT.REC.No.197/24-01-041/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13027"
+    },
+    {
+      "id": "12799",
+      "gullakId": "24",
+      "slug": "24_psl",
+      "title": "Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025",
+      "ref": "FI.CO.PSD.BC.13/04.09.001/2024-25",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12799"
+    },
+    {
+      "id": "13014",
+      "gullakId": "25",
+      "slug": "25_kyc",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/291, DOR.AML.REC.No.210/14.01.006/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13014"
+    },
+    {
+      "id": "13013",
+      "gullakId": "26",
+      "slug": "26_responsible_business_conduct",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/292, DOR.MCS.REC.No.211/01-01-037/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13013"
+    },
+    {
+      "id": "13026",
+      "gullakId": "27",
+      "slug": "27_credit_information_reporting",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Credit Information Reporting) Directions, 2025",
+      "ref": "RBI/DOR/2025-26/279, DOR.FIN.REC.No.198/20.16.056/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13026"
+    },
+    {
+      "id": "13011",
+      "gullakId": "28",
+      "slug": "28_miscellaneous_directions",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Miscellaneous) Directions, 2025",
+      "ref": "RBI/DoR/2025-26/294, DoR.SOG(SPE).REC.No.213/13-04-001/2025-26",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13011"
+    },
+    {
+      "id": "13618",
+      "gullakId": "29",
+      "slug": "29_compliance_function",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Compliance Function) Directions, 2026",
+      "ref": "",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13618"
+    },
+    {
+      "id": "13613",
+      "gullakId": "30",
+      "slug": "30_internal_audit",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Internal Audit Function) Directions, 2026",
+      "ref": "",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13613"
+    },
+    {
+      "id": "13617",
+      "gullakId": "31",
+      "slug": "31_concurrent_audit",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Concurrent Audit) Directions, 2026",
+      "ref": "",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13617"
+    },
+    {
+      "id": "13612",
+      "gullakId": "32",
+      "slug": "32_statutory_audit",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Statutory Audit) Directions, 2026",
+      "ref": "",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13612"
+    },
+    {
+      "id": "13611",
+      "gullakId": "33",
+      "slug": "33_supervisory_returns",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Supervisory Returns) Directions, 2026",
+      "ref": "",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13611"
+    },
+    {
+      "id": "13610",
+      "gullakId": "34",
+      "slug": "34_supervisory_directions",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Miscellaneous) Supervisory Directions, 2026",
+      "ref": "",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13610"
+    },
+    {
+      "id": "13614",
+      "gullakId": "35",
+      "slug": "35_fraud_risk_management",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026",
+      "ref": "",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13614"
+    },
+    {
+      "id": "13616",
+      "gullakId": "36",
+      "slug": "36_cybersecurity",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026",
+      "ref": "",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13616"
+    },
+    {
+      "id": "13615",
+      "gullakId": "37",
+      "slug": "37_digital_payments_security",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Digital Payment Security Controls) Directions, 2026",
+      "ref": "",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13615"
+    }
+  ],
+  "reports": [
+    {
+      "id": "free-ai-2025",
+      "title": "Report of the Committee to Develop a Framework for Responsible and Ethical Enablement of Artificial Intelligence (FREE-AI) in the Financial Sector",
+      "ref": "RBI Press Release 2025-2026/902",
+      "rbiUrl": "https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1306",
+      "rbiPdfUrl": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
+    }
+  ]
+}

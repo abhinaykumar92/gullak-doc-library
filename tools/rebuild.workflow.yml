@@ -1,0 +1,46 @@
+name: Rebuild RBI original texts library
+
+on:
+  schedule:
+    # 02:00 UTC (07:30 IST) daily
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y poppler-utils
+          python3 -m pip install --upgrade beautifulsoup4
+
+      - name: Fetch RBI pages and rebuild docs/
+        run: python3 tools/build_library.py --live --cache-dir /tmp/rbi_cache
+
+      - name: Verify library integrity
+        run: python3 tools/check.py
+
+      - name: Commit updated library if changed
+        run: |
+          if git diff --quiet docs/; then
+            echo "No changes in docs/."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          git commit -m "Rebuild RBI original texts library ($(date -u +'%Y-%m-%d'))"
+          git pull --rebase origin main
+          git push

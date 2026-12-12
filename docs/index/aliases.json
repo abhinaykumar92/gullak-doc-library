@@ -1,0 +1,350 @@
+{
+  "splitPrefixes": [
+    "ch",
+    "co",
+    "de",
+    "in",
+    "pr",
+    "re"
+  ],
+  "synonyms": {
+    "limit": [
+      "ceiling",
+      "limits"
+    ],
+    "limits": [
+      "ceiling",
+      "limit"
+    ],
+    "re-verification": [
+      "periodic",
+      "updation"
+    ],
+    "reverification": [
+      "periodic",
+      "updation"
+    ],
+    "periodicity": [
+      "periodic",
+      "updation"
+    ],
+    "applicability": [
+      "applicable"
+    ],
+    "norms": [
+      "conditions",
+      "prudential"
+    ],
+    "refund": [
+      "withdraw",
+      "reduce"
+    ],
+    "ltv": [
+      "value",
+      "collateral"
+    ]
+  },
+  "aliases": [
+    {
+      "name": "directors_governance",
+      "terms": [
+        "director",
+        "directors",
+        "relative",
+        "relatives",
+        "chairman",
+        "board",
+        "fit and proper",
+        "ceo",
+        "md",
+        "tenure",
+        "unsecured loans to directors"
+      ],
+      "docIds": [
+        "13028",
+        "13032",
+        "13025"
+      ],
+      "boost": 4.0
+    },
+    {
+      "name": "saf_supervisory_action",
+      "terms": [
+        "saf",
+        "supervisory action",
+        "pca",
+        "restriction",
+        "curb"
+      ],
+      "docIds": [
+        "13610",
+        "13030",
+        "13203"
+      ],
+      "boost": 4.0
+    },
+    {
+      "name": "capital_share_refund",
+      "terms": [
+        "crar",
+        "capital",
+        "tier 1",
+        "tier 2",
+        "tier 3",
+        "tier 4",
+        "share capital",
+        "share refund",
+        "refund",
+        "capital adequacy"
+      ],
+      "docIds": [
+        "13030",
+        "13015"
+      ],
+      "boost": 4.0
+    },
+    {
+      "name": "dividend",
+      "terms": [
+        "dividend",
+        "dividends",
+        "payout",
+        "profit appropriation",
+        "declaration of dividends"
+      ],
+      "docIds": [
+        "13015",
+        "13030"
+      ],
+      "boost": 4.5
+    },
+    {
+      "name": "branch_licensing",
+      "terms": [
+        "branch",
+        "atm",
+        "extension counter",
+        "ecba",
+        "financially sound",
+        "fswm",
+        "licensing"
+      ],
+      "docIds": [
+        "13204",
+        "13203",
+        "13034"
+      ],
+      "boost": 4.0
+    },
+    {
+      "name": "irac_stressed_assets",
+      "terms": [
+        "npa",
+        "nnpa",
+        "gnpa",
+        "iracp",
+        "provision",
+        "provisioning",
+        "restructuring",
+        "sma",
+        "moratorium",
+        "asset classification"
+      ],
+      "docIds": [
+        "13019",
+        "13018"
+      ],
+      "boost": 4.0
+    },
+    {
+      "name": "credit_gold_exposure",
+      "terms": [
+        "unsecured",
+        "exposure",
+        "single borrower",
+        "group borrower",
+        "real estate",
+        "housing",
+        "builder",
+        "gold",
+        "gold loan",
+        "ltv",
+        "bullet",
+        "loan to value"
+      ],
+      "docIds": [
+        "13028",
+        "13024",
+        "13025"
+      ],
+      "boost": 4.0
+    },
+    {
+      "name": "kyc_aml",
+      "terms": [
+        "kyc",
+        "ckycr",
+        "str",
+        "edd",
+        "re-kyc",
+        "rekyc",
+        "re-verification",
+        "periodicity",
+        "periodic updation",
+        "ucic",
+        "aml",
+        "pan",
+        "form 60",
+        "beneficial owner"
+      ],
+      "docIds": [
+        "13014"
+      ],
+      "boost": 4.5
+    },
+    {
+      "name": "cyber_digital_payments",
+      "terms": [
+        "cyber",
+        "cybersecurity",
+        "vapt",
+        "phishing",
+        "dmarc",
+        "tls",
+        "digital payment",
+        "upi",
+        "card",
+        "it risk"
+      ],
+      "docIds": [
+        "13616",
+        "13615",
+        "13027",
+        "13034"
+      ],
+      "boost": 4.0
+    },
+    {
+      "name": "fraud_risk",
+      "terms": [
+        "fraud",
+        "fmr",
+        "red flag",
+        "embezzlement",
+        "fraud classification",
+        "fraud reporting"
+      ],
+      "docIds": [
+        "13614"
+      ],
+      "boost": 4.5
+    },
+    {
+      "name": "crr_slr_investments",
+      "terms": [
+        "crr",
+        "slr",
+        "htm",
+        "afs",
+        "hft",
+        "ifr",
+        "investment fluctuation reserve",
+        "investment",
+        "g-sec",
+        "inter-bank"
+      ],
+      "docIds": [
+        "13031",
+        "13021"
+      ],
+      "boost": 4.5
+    },
+    {
+      "name": "alm_deposits_rates",
+      "terms": [
+        "alm",
+        "structural liquidity",
+        "liquidity",
+        "asset liability",
+        "fd rate",
+        "deposit rate",
+        "bulk deposit",
+        "interest rate"
+      ],
+      "docIds": [
+        "13020",
+        "13029",
+        "13022"
+      ],
+      "boost": 4.5
+    },
+    {
+      "name": "audit_returns_cic",
+      "terms": [
+        "audit",
+        "concurrent",
+        "concurrent audit",
+        "statutory audit",
+        "internal audit",
+        "return",
+        "oss",
+        "crilc",
+        "cic",
+        "cibil"
+      ],
+      "docIds": [
+        "13613",
+        "13617",
+        "13612",
+        "13611",
+        "13026"
+      ],
+      "boost": 4.0
+    },
+    {
+      "name": "deaf_conduct",
+      "terms": [
+        "deaf",
+        "unclaimed",
+        "ombudsman",
+        "complaint",
+        "penal charge",
+        "foreclosure"
+      ],
+      "docIds": [
+        "13011",
+        "13013"
+      ],
+      "boost": 3.5
+    },
+    {
+      "name": "priority_sector",
+      "terms": [
+        "psl",
+        "priority sector",
+        "weaker sections",
+        "micro enterprises",
+        "anbc"
+      ],
+      "docIds": [
+        "12799"
+      ],
+      "boost": 4.5
+    },
+    {
+      "name": "free_ai_report",
+      "terms": [
+        "free-ai",
+        "artificial intelligence",
+        "sutra",
+        "sutras",
+        "generative ai",
+        "model risk"
+      ],
+      "docIds": [
+        "free-ai-2025"
+      ],
+      "boost": 4.5
+    }
+  ]
+}
