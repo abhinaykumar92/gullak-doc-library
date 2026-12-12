@@ -111,7 +111,7 @@ def search(query: str, top_k: int = 5) -> list[dict[str, Any]]:
         coverage_mult = 1.0 + 0.35 * (chunk_hits[key] / n_terms)
         alias_add = doc_boost.get(doc_id, 0.0)
         # Prefer consolidated master text over short amending notices unless amendment scores higher
-        kind_mult = 1.0 if kind in ("master", "report") else 0.72
+        kind_mult = 1.0 if kind in ("master", "report") else (0.85 if kind == "faq" else 0.72)
         final_score = (base_score * coverage_mult + alias_add) * kind_mult
         ranked.append((final_score, doc_id, chunk_file, chunk_idx))
 

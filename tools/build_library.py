@@ -639,6 +639,90 @@ def chunk_free_ai(doc_id: str, text: str, has_pages: bool = False) -> tuple[list
     return chunks, coverage
 
 
+
+def chunk_faq(doc_id: str, text: str, has_pages: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Chunk an RBI FAQ document by question number (Q1, Q.1, Query 1, or 1.)."""
+    pages = text.split("\f") if has_pages else [text]
+    q_re = re.compile(r"^(?:Q\.?\s*(\d+)|Query\s+(\d+)|(\d+)\.)\s*(.*)$", re.I)
+    sec_re = re.compile(r"^[A-Z]\.\s+\S.{2,120}$")
+
+    raw_items: list[dict[str, Any]] = []
+    cur_q = "0"
+    cur_sec = ""
+    cur_page = 1 if has_pages else None
+    cur_buf: list[str] = []
+
+    def flush() -> None:
+        nonlocal cur_buf
+        if not cur_buf:
+            return
+        body = "\n".join(cur_buf).strip()
+        if body:
+            raw_items.append({
+                "para": cur_q,
+                "chapter": cur_sec,
+                "heading": cur_buf[0][:140],
+                "page": cur_page,
+                "text": body,
+            })
+        cur_buf = []
+
+    for p_idx, ptxt in enumerate(pages, 1):
+        for raw_ln in ptxt.splitlines():
+            ln = raw_ln.strip()
+            if not ln:
+                continue
+            if sec_re.match(ln) and not ln.endswith("."):
+                flush()
+                cur_sec = ln
+                continue
+            mq = q_re.match(ln)
+            if mq:
+                qnum = mq.group(1) or mq.group(2) or mq.group(3)
+                rest = (mq.group(4) or "").strip()
+                # Avoid splitting on standalone tiny numbers in tables unless prefixed with Q/Query
+                if mq.group(1) or mq.group(2) or (len(rest) >= 15 and int(qnum) <= 250):
+                    flush()
+                    cur_q = f"Q{qnum}"
+                    cur_page = p_idx if has_pages else None
+                    cur_buf = [ln]
+                    continue
+            cur_buf.append(ln)
+    flush()
+
+    if not raw_items:
+        raw_items = [{"para": "Q0", "chapter": "", "heading": "", "page": 1 if has_pages else None, "text": text.strip()}]
+
+    chunks: list[dict[str, Any]] = []
+    seen_ids: Counter[str] = Counter()
+    for item in raw_items:
+        parts = split_long_text(item["text"], MAX_CHUNK_CHARS)
+        is_split = len(parts) > 1
+        base_para = item["para"]
+        seen_ids[base_para] += 1
+        occ = seen_ids[base_para]
+        para_key = base_para if occ == 1 else f"{base_para}~{occ}"
+        for idx_p, part_txt in enumerate(parts, 1):
+            cid = f"{doc_id}:{para_key}" if not is_split else f"{doc_id}:{para_key}#{idx_p}"
+            ch: dict[str, Any] = {
+                "id": cid,
+                "docId": doc_id,
+                "para": base_para,
+                "chapter": item["chapter"],
+                "heading": item["heading"],
+                "text": part_txt,
+            }
+            if has_pages:
+                ch["page"] = item["page"]
+            if is_split:
+                ch["split"] = True
+                ch["part"] = idx_p
+                ch["parts"] = len(parts)
+            chunks.append(ch)
+
+    q_count = len({c["para"] for c in chunks if c["para"].startswith("Q") and c["para"] != "Q0"})
+    return chunks, {"questionsFound": q_count, "totalChunks": len(chunks), "hasPdfPages": has_pages}
+
 def tokenize(text: str) -> list[str]:
     tokens = re.findall(r"[a-z0-9]+", text.lower())
     return [t for t in tokens if len(t) >= 2 and t not in STOP_WORDS and not (t.isdigit() and len(t) > 6)]
@@ -1079,6 +1163,88 @@ def main() -> None:
             **cov,
         })
 
+
+    # 3b. Process official RBI FAQs related to the Directions
+    (cache_dir / "faqs").mkdir(parents=True, exist_ok=True)
+    for fsrc in sources.get("faqs", []):
+        doc_id = fsrc["id"]
+        fmt = fsrc.get("format", "html")
+        pdf_url = None
+        sha256 = None
+        has_pages = False
+        if fmt == "pdf":
+            pdf_cache = cache_dir / "faqs" / f"{doc_id}.pdf"
+            if args.live or not pdf_cache.exists() or pdf_cache.stat().st_size < 1000:
+                code, size = curl_fetch(fsrc["rbiUrl"], pdf_cache, timeout=30)
+                if code != 200 or not pdf_cache.read_bytes()[:4].startswith(b"%PDF"):
+                    failed_docs.append({"id": doc_id, "kind": "faq", "url": fsrc["rbiUrl"], "reason": f"HTTP {code}, non-PDF"})
+                    continue
+            raw_pdf = pdf_cache.read_bytes()
+            if len(raw_pdf) <= MAX_PDF_BYTES and total_pdf_bytes + len(raw_pdf) <= MAX_TOTAL_PDF_BYTES:
+                sha256 = hashlib.sha256(raw_pdf).hexdigest()
+                out_pdf = DOCS_DIR / "pdf" / f"{doc_id}.pdf"
+                out_pdf.parent.mkdir(parents=True, exist_ok=True)
+                out_pdf.write_bytes(raw_pdf)
+                pdf_url = f"pdf/{doc_id}.pdf"
+                pdf_copied += 1
+                total_pdf_bytes += len(raw_pdf)
+            txt_tmp = cache_dir / "faqs" / f"{doc_id}.txt"
+            subprocess.run(["pdftotext", "-layout", str(pdf_cache), str(txt_tmp)], check=True)
+            text = txt_tmp.read_text(encoding="utf-8", errors="replace").strip()
+            has_pages = True
+            upd = fsrc.get("updatedAsOn", "")
+        else:
+            html_path = cache_dir / "faqs" / f"{doc_id}.html"
+            if args.live or not html_path.exists() or html_path.stat().st_size < 3000:
+                code, size = curl_fetch(fsrc["rbiUrl"], html_path, timeout=30)
+                if code != 200 or size < 3000:
+                    failed_docs.append({"id": doc_id, "kind": "faq", "url": fsrc["rbiUrl"], "reason": f"HTTP {code}, {size} bytes"})
+                    continue
+            parsed = extract_rbi_html(html_path.read_text(encoding="utf-8", errors="replace"), expected_title=fsrc["title"])
+            text = parsed["text"]
+            upd = parsed["updatedAsOn"] or fsrc.get("updatedAsOn", "")
+            pdf_url, sha256, _ = try_fetch_pdf(doc_id, parsed["rbiPdfUrl"])
+
+        (DOCS_DIR / "text" / f"{doc_id}.txt").write_text(text + "\n", encoding="utf-8")
+        chunks, cov = chunk_faq(doc_id, text, has_pages=has_pages)
+        chunk_files = write_chunks_for_doc(doc_id, chunks)
+        title_terms = set(tokenize(fsrc["title"]))
+        for cf_idx, cf_name in enumerate(chunk_files):
+            batch = chunks[cf_idx * CHUNKS_PER_FILE : (cf_idx + 1) * CHUNKS_PER_FILE]
+            for c_idx, ch in enumerate(batch):
+                toks = tokenize(f"{ch['chapter']} {ch['heading']} {ch['text']}")
+                all_chunk_records.append({
+                    "docId": doc_id,
+                    "chunkFile": cf_name,
+                    "chunkIdx": c_idx,
+                    "tokens": toks,
+                    "titleTerms": title_terms if (cf_idx == 0 and c_idx == 0) else set(),
+                })
+
+        manifest.append({
+            "id": doc_id,
+            "kind": "faq",
+            "parent": fsrc.get("parent"),
+            "title": fsrc["title"],
+            "ref": "",
+            "updatedAsOn": upd,
+            "rbiUrl": fsrc["rbiUrl"],
+            "pdfUrl": pdf_url,
+            "sha256": sha256,
+            "fetched": fetched_iso,
+            "chars": len(text),
+            "chunkFiles": chunk_files,
+        })
+        coverage_report.append({
+            "id": doc_id,
+            "kind": "faq",
+            "parent": fsrc.get("parent"),
+            "title": fsrc["title"],
+            "updatedAsOn": upd,
+            "chars": len(text),
+            **cov,
+        })
+
     # 4. Build sharded BM25 index
     shard_stats = build_shards(all_chunk_records)
 
@@ -1094,6 +1260,7 @@ def main() -> None:
             "masters": sum(1 for d in manifest if d["kind"] == "master"),
             "amendments": sum(1 for d in manifest if d["kind"] == "amendment"),
             "reports": sum(1 for d in manifest if d["kind"] == "report"),
+            "faqs": sum(1 for d in manifest if d["kind"] == "faq"),
             "total": len(manifest),
         },
         "totalChunks": len(all_chunk_records),
@@ -1111,7 +1278,7 @@ def main() -> None:
     print(
         f"Built {stats['counts']['total']} docs "
         f"({stats['counts']['masters']} masters, {stats['counts']['amendments']} amendments, "
-        f"{stats['counts']['reports']} report), {stats['totalChunks']} chunks, "
+        f"{stats['counts']['reports']} report, {stats['counts']['faqs']} faqs), {stats['totalChunks']} chunks, "
         f"{shard_stats['shardCount']} shards (biggest: {shard_stats['biggestShard']} = {shard_stats['biggestShardBytes']} B), "
         f"manifest: {len(manifest_bytes)} B, PDFs copied: {pdf_copied}"
     )

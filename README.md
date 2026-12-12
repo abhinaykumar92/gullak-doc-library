@@ -4,13 +4,13 @@ This public repository holds clean, verbatim text of Reserve Bank of India (RBI)
 
 ## What is in `docs/`
 
-- `docs/manifest.json`: document index with RBI ID, kind (`master`, `amendment`, or `report`), parent Master Direction ID, title, RBI reference number, as-on date, source URL, character count, and chunk file list.
+- `docs/manifest.json`: document index with RBI ID, kind (`master`, `amendment`, `faq`, or `report`), parent Master Direction ID, title, RBI reference number, as-on date, source URL, character count, and chunk file list.
 - `docs/text/<id>.txt`: full cleaned text of each document with RBI wording unchanged.
 - `docs/chunks/<id>-<n>.json`: paragraph-level chunks (about 30 chunks per file, capped at 2,000 characters per chunk).
 - `docs/index/<aa>.json` (or `<aaa>.json` for large prefixes): BM25-weighted inverted index shards, each under 150 KB, plus `docs/index/aliases.json` for regulatory aliases and synonyms.
 - `docs/pdf/`: original RBI PDF copies when `rbidocs.rbi.org.in` serves them without a bot challenge.
 
-Current slice 1 build: 79 documents (37 UCB Master Directions including Priority Sector Lending ID 12799, 41 separate amending Directions, and the 2025 RBI FREE-AI Committee Report), 3,607 chunks, and 660 index shards. Total `docs/` size is 10.94 MB (repository total 14 MB).
+Current slice 1 build: 91 documents (37 UCB Master Directions including Priority Sector Lending ID 12799, 41 separate amending Directions, 12 official RBI FAQs linked to their parent Directions, and the 2025 RBI FREE-AI Committee Report), 3767 chunks, and 665 index shards. Total `docs/` size is 11.97 MB.
 
 ## Sources
 

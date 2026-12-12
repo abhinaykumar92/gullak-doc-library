@@ -2,18 +2,20 @@
 
 ## Build summary
 
-- Documents stored: 79 (37 UCB Master Directions including PSL 12799, 41 separate amending Directions, and 1 FREE-AI Committee Report).
-- Chunks built: 3607 across 175 chunk files (max 2,000 characters per chunk).
-- Search index: 660 term shards under `docs/index/`, plus `docs/index/aliases.json`. Biggest shard: `ba.json` (136,681 bytes, 133.5 KB, under the 150 KB limit).
-- Manifest size: `docs/manifest.json` is 36,307 bytes (35.5 KB, under the 60 KB limit).
-- Total size: `docs/` is 10.94 MB; full repository is 14 MB (under the 60 MB target).
+- Documents stored: 91 (37 UCB Master Directions including PSL 12799, 41 separate amending Directions, 12 official RBI FAQs, and 1 FREE-AI Committee Report).
+- Chunks built: 3767 across 188 chunk files (max 2,000 characters per chunk).
+- Search index: 665 term shards under `docs/index/`, plus `docs/index/aliases.json`. Biggest shard: `ba.json` (144,440 bytes, 141.0 KB, under the 150 KB limit).
+- Manifest size: `docs/manifest.json` is 40,434 bytes (39.5 KB, under the 60 KB limit).
+- PDFs copied: 2 (`docs/pdf/faq-fraud-2025.pdf` and `docs/pdf/faq-cards-md.pdf`, served from `www.rbi.org.in` without a bot challenge, with SHA-256 hashes in `docs/manifest.json`).
+- Total size: `docs/` is 11.97 MB (under the 60 MB target).
 - Verification: `python3 tools/check.py` passed with 0 errors.
 
 ## What failed or could not be fetched
 
-- PDF copies (`docs/pdf/`): 0 PDFs copied. `rbidocs.rbi.org.in` blocked automated PDF fetches from this computer using an F5/TSPD JavaScript bot challenge (GET returned a 49 KB HTML challenge page instead of a `%PDF` file; HEAD returned HTTP 503). Per instructions, no workaround was used. `pdfUrl` and `sha256` are `null` in `docs/manifest.json`, while `rbiUrl` points to each official `rbi.org.in` page.
-- FREE-AI Committee Report (2025): Because the official PDF (`https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF`) hit the same `rbidocs.rbi.org.in` bot block, the report text (191,564 characters) was fetched verbatim from RBI's official HTML page (`https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1306`). All 7 Sutras and all 26 Recommendations are present, with `page: null` because PDF page breaks are absent in the HTML version.
-- Direct push to `main`: Pushing directly to `main` is blocked by the runner policy, so `docs/index.html` is included in the `gemini/library-062` PR. GitHub Pages is currently off (404 on Pages API) and still needs to be turned on after merge (Settings, Pages, Deploy from a branch, `main`, folder `/docs`).
+- PDF copies hosted on `rbidocs.rbi.org.in`: blocked by an F5/TSPD JavaScript bot challenge (GET returned a 49 KB HTML challenge page instead of a `%PDF` file; HEAD returned HTTP 503). Per instructions, no workaround was used. Those entries have `pdfUrl: null` and `sha256: null`, while `rbiUrl` points to each official `rbi.org.in` page.
+- FREE-AI Committee Report (2025): Because the official PDF (`https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF`) hit the `rbidocs.rbi.org.in` bot block, the report text (191,564 characters) was fetched verbatim from RBI's official HTML page (`https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1306`). All 7 Sutras and all 26 Recommendations are present, with `page: null`.
+- Co-operative Banking FAQ section on `rbi.org.in`: both `FAQDisplay.aspx?dId=47956` and `commonman/English/Scripts/FAQs.aspx?SID=29` return "No FAQs Found." The 12 stored FAQs are official cross-bank RBI FAQs on `rbi.org.in` that directly cover these Directions (PSL, MSME, DEA Fund, UDGAM, Deposit Insurance, Integrated Ombudsman Scheme 2026, Resolution Framework, Card Transactions, Tokenisation, ATM/White Label ATM, Fraud Risk Management 2024/2025, and Credit/Debit Card Master Direction).
+- Direct push to `main` and workflow file: direct push to `main` was blocked by runner policy, so `docs/index.html` is included in PR #4. The runner token lacks `workflow` scope, so the nightly workflow is saved at `tools/rebuild.workflow.yml` (copy to `.github/workflows/rebuild.yml` in the GitHub web UI). GitHub Pages is off (404 on Pages API) and still needs to be turned on after merge (Settings, Pages, `main`, `/docs`).
 
 ## Ten offline test questions (`python3 tools/search.py`)
 
@@ -28,7 +30,7 @@
 | dividend declaration norms | 13015 para 6, 13015 para 1, 13015 para 10, 13015 para 7, 13015 para 8 | Yes (13015 para 6 at #1) |
 | investment fluctuation reserve | 13021 para 19, 13021 para 154, 13021 para 153, 13021 para 154, 13021 para 1 | Yes (13021 para 19, 154, and 153 at #1 to #4) |
 | fraud classification and reporting | 13614 para 41, 13614 para 53, 13614 para 4, 13614 para 42, 13614 para 43 | Yes (13614 para 41, 42, and 43 at #1, #4, and #5) |
-| concurrent audit applicability | 13617 para 24, 13617 para 1, 13617 para 8, 13617 para 9, 13617 para 19 | No (13617 para 3 Applicability is outside top 5; 13617 para 24, 1, 8, 9, 19 returned) |
+| concurrent audit applicability | 13617 para 24, 13617 para 1, 13617 para 8, 13617 para 9, 13617 para 20 | No (13617 para 3 Applicability is outside top 5; 13617 para 24, 1, 8, 9, 20 returned) |
 
 ## Reviewer must check live
 
@@ -43,13 +45,14 @@ Open these three paragraphs on `rbi.org.in` and compare them word for word again
 
 ## Coverage check
 
-- Master Directions (37): 0 numbered paragraph gaps across all 37 Directions (every sequential paragraph number from 1 to the final paragraph is present in `docs/chunks/`).
+- Master Directions (37): 0 numbered paragraph gaps across all 37 Directions.
+- Separate amending Directions (41): all 41 UCB and PSL amending Directions fetched and linked to their parent Master Direction ID.
+- Official RBI FAQs (12): 10 HTML FAQs from `FAQDisplay.aspx` and 2 PDF FAQs from `www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/`, chunked by question number and linked to their parent Direction ID.
 - FREE-AI Committee Report (`free-ai-2025`): 26 of 26 Recommendations and 7 of 7 Sutras extracted into 182 chunks from the official HTML report.
-- Separate amending Directions (41): all 41 UCB and PSL amending Directions discovered from `Fs_AmendmentDirections.aspx` and Master Direction footnotes were fetched and linked to their parent Master Direction ID.
 
-## Document table (all 79 stored documents)
+## Document table (all 91 stored documents)
 
-| ID | Kind | Parent | Title | Chars | Chunks | Paras / Gaps | As-on / Date |
+| ID | Kind | Parent | Title | Chars | Chunks | Paras / Items | As-on / Date |
 | --- | --- | --- | --- | ---: | ---: | --- | --- |
 | 13203 | master | - | Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Guidelines, 2025 | 3,604 | 2 | 0 / 0 gaps | - |
 | 13204 | master | - | Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Directions, 2025 | 52,285 | 90 | 85 / 0 gaps | December 04, 2025 |
@@ -130,3 +133,15 @@ Open these three paragraphs on `rbi.org.in` and compare them word for word again
 | amend-13703 | amendment | 13014 | Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Amendment Directions, 2026 | 3,254 | 2 | 0 / 0 gaps | - |
 | amend-13767 | amendment | 13014 | Reserve Bank of India (Urban Co-operative Banks - Know Your Customer) Second Amendment Directions, 2026 | 10,250 | 6 | 0 / 0 gaps | - |
 | free-ai-2025 | report | - | Report of the Committee to Develop a Framework for Responsible and Ethical Enablement of Artificial Intelligence (FREE-AI) in the Financial Sector | 191,564 | 182 | 26 recs, 7 sutras | August 13, 2025 |
+| faq-87 | faq | 12799 | FAQs on Priority Sector Lending (PSL) | 26,121 | 41 | 40 FAQs | September 11, 2026 |
+| faq-84 | faq | 12799 | FAQs on Micro, Small and Medium Enterprises | 20,497 | 27 | 26 FAQs | July 29, 2025 |
+| faq-165 | faq | 13011 | FAQs on Depositor Education and Awareness (DEA) Fund Scheme, 2014 | 7,350 | 5 | 1 FAQs | March 05, 2024 |
+| faq-166 | faq | 13011 | FAQs on UDGAM Portal | 3,469 | 3 | 1 FAQs | March 05, 2024 |
+| faq-64 | faq | 13011 | FAQs on Deposit Insurance | 11,789 | 20 | 17 FAQs | November 25, 2008 |
+| faq-153 | faq | 13013 | FAQs on Reserve Bank - Integrated Ombudsman Scheme, 2026 | 21,493 | 12 | 0 FAQs | July 01, 2026 |
+| faq-137 | faq | 13018 | FAQs on Resolution Framework for Covid-19 related stress | 19,403 | 12 | 1 FAQs | August 19, 2022 |
+| faq-103 | faq | 13027 | FAQs on Card Transactions | 6,214 | 4 | 0 FAQs | May 11, 2023 |
+| faq-129 | faq | 13027 | FAQs on Device based Tokenisation - Card Transactions | 6,134 | 4 | 0 FAQs | May 11, 2023 |
+| faq-75 | faq | 13204 | FAQs on ATM/White Label ATM | 11,571 | 6 | 0 FAQs | July 04, 2025 |
+| faq-fraud-2025 | faq | 13614 | FAQs on Master Directions on Fraud Risk Management in Regulated Entities (REs), 2024 | 3,968 | 7 | 6 FAQs | April 22, 2025 |
+| faq-cards-md | faq | 13027 | FAQs on Master Direction - Credit Card and Debit Card - Issuance and Conduct Directions, 2022 | 14,896 | 19 | 17 FAQs | March 07, 2024 |

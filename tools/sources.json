@@ -305,5 +305,103 @@
       "rbiUrl": "https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1306",
       "rbiPdfUrl": "https://rbidocs.rbi.org.in/rdocs/PublicationReport/Pdfs/FREEAIR130820250A24FF2D4578453F824C72ED9F5D5851.PDF"
     }
+  ],
+  "faqs": [
+    {
+      "id": "faq-87",
+      "parent": "12799",
+      "title": "FAQs on Priority Sector Lending (PSL)",
+      "updatedAsOn": "September 11, 2026",
+      "format": "html",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=87"
+    },
+    {
+      "id": "faq-84",
+      "parent": "12799",
+      "title": "FAQs on Micro, Small and Medium Enterprises",
+      "updatedAsOn": "July 29, 2025",
+      "format": "html",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=84"
+    },
+    {
+      "id": "faq-165",
+      "parent": "13011",
+      "title": "FAQs on Depositor Education and Awareness (DEA) Fund Scheme, 2014",
+      "updatedAsOn": "March 05, 2024",
+      "format": "html",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=165"
+    },
+    {
+      "id": "faq-166",
+      "parent": "13011",
+      "title": "FAQs on UDGAM Portal",
+      "updatedAsOn": "March 05, 2024",
+      "format": "html",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=166"
+    },
+    {
+      "id": "faq-64",
+      "parent": "13011",
+      "title": "FAQs on Deposit Insurance",
+      "updatedAsOn": "November 25, 2008",
+      "format": "html",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=64"
+    },
+    {
+      "id": "faq-153",
+      "parent": "13013",
+      "title": "FAQs on Reserve Bank - Integrated Ombudsman Scheme, 2026",
+      "updatedAsOn": "July 01, 2026",
+      "format": "html",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=153"
+    },
+    {
+      "id": "faq-137",
+      "parent": "13018",
+      "title": "FAQs on Resolution Framework for Covid-19 related stress",
+      "updatedAsOn": "August 19, 2022",
+      "format": "html",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=137"
+    },
+    {
+      "id": "faq-103",
+      "parent": "13027",
+      "title": "FAQs on Card Transactions",
+      "updatedAsOn": "May 11, 2023",
+      "format": "html",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=103"
+    },
+    {
+      "id": "faq-129",
+      "parent": "13027",
+      "title": "FAQs on Device based Tokenisation - Card Transactions",
+      "updatedAsOn": "May 11, 2023",
+      "format": "html",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=129"
+    },
+    {
+      "id": "faq-75",
+      "parent": "13204",
+      "title": "FAQs on ATM/White Label ATM",
+      "updatedAsOn": "July 04, 2025",
+      "format": "html",
+      "rbiUrl": "https://www.rbi.org.in/Scripts/FAQDisplay.aspx?Id=75"
+    },
+    {
+      "id": "faq-fraud-2025",
+      "parent": "13614",
+      "title": "FAQs on Master Directions on Fraud Risk Management in Regulated Entities (REs), 2024",
+      "updatedAsOn": "April 22, 2025",
+      "format": "pdf",
+      "rbiUrl": "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RISK22042025.pdf"
+    },
+    {
+      "id": "faq-cards-md",
+      "parent": "13027",
+      "title": "FAQs on Master Direction - Credit Card and Debit Card - Issuance and Conduct Directions, 2022",
+      "updatedAsOn": "March 07, 2024",
+      "format": "pdf",
+      "rbiUrl": "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQMDCreditCardandDebitCard.pdf"
+    }
   ]
 }
