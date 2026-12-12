@@ -101,8 +101,14 @@ REGULATORY_ALIASES = [
         "boost": 4.0,
     },
     {
+        "name": "single_group_exposure",
+        "terms": ["single borrower", "group borrower", "exposure limit", "exposure ceiling", "sbl", "gbl", "concentration risk"],
+        "docIds": ["13024"],
+        "boost": 6.5,
+    },
+    {
         "name": "credit_gold_exposure",
-        "terms": ["unsecured", "exposure", "single borrower", "group borrower", "real estate", "housing", "builder", "gold", "gold loan", "ltv", "bullet", "loan to value"],
+        "terms": ["unsecured", "real estate", "housing", "builder", "gold", "gold loan", "ltv", "bullet", "loan to value"],
         "docIds": ["13028", "13024", "13025"],
         "boost": 4.0,
     },
@@ -137,8 +143,14 @@ REGULATORY_ALIASES = [
         "boost": 4.5,
     },
     {
+        "name": "concurrent_audit",
+        "terms": ["concurrent audit", "concurrent"],
+        "docIds": ["13617"],
+        "boost": 6.5,
+    },
+    {
         "name": "audit_returns_cic",
-        "terms": ["audit", "concurrent", "concurrent audit", "statutory audit", "internal audit", "return", "oss", "crilc", "cic", "cibil"],
+        "terms": ["audit", "statutory audit", "internal audit", "return", "oss", "crilc", "cic", "cibil"],
         "docIds": ["13613", "13617", "13612", "13611", "13026"],
         "boost": 4.0,
     },
@@ -867,7 +879,7 @@ def build_shards(all_chunk_records: list[dict[str, Any]]) -> dict[str, Any]:
             idf = math.log(1.0 + (num_docs - df[term] + 0.5) / (df[term] + 0.5))
             score = idf * ((tf * (k1 + 1.0)) / (tf + k1 * (1.0 - b + b * dl / avg_dl)))
             if term in title_boost_terms:
-                score *= 1.35
+                score *= 1.65
             postings[term].append([rec["docId"], rec["chunkFile"], rec["chunkIdx"], round(score, 2)])
 
     # Sort each term's postings by descending weight
@@ -911,12 +923,13 @@ def build_shards(all_chunk_records: list[dict[str, Any]]) -> dict[str, Any]:
     aliases_obj = {
         "splitPrefixes": sorted(split_prefixes),
         "synonyms": {
-            "limit": ["ceiling", "limits"],
-            "limits": ["ceiling", "limit"],
+            "single": ["individual", "sbl"],
+            "limit": ["ceiling", "ceilings", "limits"],
+            "limits": ["ceiling", "ceilings", "limit"],
             "re-verification": ["periodic", "updation"],
             "reverification": ["periodic", "updation"],
             "periodicity": ["periodic", "updation"],
-            "applicability": ["applicable"],
+            "applicability": ["applicable", "scope", "commencement"],
             "norms": ["conditions", "prudential"],
             "refund": ["withdraw", "reduce"],
             "ltv": ["value", "collateral"],
@@ -1021,7 +1034,7 @@ def main() -> None:
                     "chunkFile": cf_name,
                     "chunkIdx": c_idx,
                     "tokens": toks,
-                    "titleTerms": title_terms if (cf_idx == 0 and c_idx == 0) else set(),
+                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['chapter']} {ch['heading']}")),
                 })
 
         pdf_url, sha256, _ = try_fetch_pdf(doc_id, parsed["rbiPdfUrl"])
@@ -1079,7 +1092,7 @@ def main() -> None:
                     "chunkFile": cf_name,
                     "chunkIdx": c_idx,
                     "tokens": toks,
-                    "titleTerms": title_terms if (cf_idx == 0 and c_idx == 0) else set(),
+                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['chapter']} {ch['heading']}")),
                 })
 
         pdf_url, sha256, _ = try_fetch_pdf(doc_id, parsed["rbiPdfUrl"])
@@ -1137,7 +1150,7 @@ def main() -> None:
                     "chunkFile": cf_name,
                     "chunkIdx": c_idx,
                     "tokens": toks,
-                    "titleTerms": title_terms if (cf_idx == 0 and c_idx == 0) else set(),
+                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['chapter']} {ch['heading']}")),
                 })
 
         manifest.append({
@@ -1218,7 +1231,7 @@ def main() -> None:
                     "chunkFile": cf_name,
                     "chunkIdx": c_idx,
                     "tokens": toks,
-                    "titleTerms": title_terms if (cf_idx == 0 and c_idx == 0) else set(),
+                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['chapter']} {ch['heading']}")),
                 })
 
         manifest.append({
@@ -1247,6 +1260,77 @@ def main() -> None:
 
     # 4. Build sharded BM25 index
     shard_stats = build_shards(all_chunk_records)
+
+    # 4b. Enrich manifest with textSha256, issuedDate (ISO YYYY-MM-DD), and scope ("ucb" | "cross-bank")
+    MONTH_MAP = {
+        "january": 1, "jan": 1, "february": 2, "feb": 2, "march": 3, "mar": 3,
+        "april": 4, "apr": 4, "may": 5, "june": 6, "jun": 6, "july": 7, "jul": 7,
+        "august": 8, "aug": 8, "september": 9, "sep": 9, "sept": 9,
+        "october": 10, "oct": 10, "november": 11, "nov": 11, "december": 12, "dec": 12,
+    }
+    def parse_iso_date(*candidates: str) -> str:
+        for raw in candidates:
+            if not raw:
+                continue
+            m = re.search(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\s+(\d{1,2}),?\s+(20\d{2})\b", raw, re.I)
+            if m:
+                mon = MONTH_MAP[m.group(1).lower()]
+                return f"{int(m.group(3)):04d}-{mon:02d}-{int(m.group(2)):02d}"
+            m2 = re.search(r"\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec),?\s+(20\d{2})\b", raw, re.I)
+            if m2:
+                mon = MONTH_MAP[m2.group(2).lower()]
+                return f"{int(m2.group(3)):04d}-{mon:02d}-{int(m2.group(1)):02d}"
+            m3 = re.search(r"\b(\d{2})\.(\d{2})\.(20\d{2})\b", raw)
+            if m3:
+                return f"{int(m3.group(3)):04d}-{int(m3.group(2)):02d}-{int(m3.group(1)):02d}"
+        return ""
+
+    for entry in manifest:
+        tpath = DOCS_DIR / "text" / f"{entry['id']}.txt"
+        raw_txt = tpath.read_text(encoding="utf-8") if tpath.exists() else ""
+        entry["textSha256"] = hashlib.sha256(raw_txt.encode("utf-8")).hexdigest()[:16]
+        entry["issuedDate"] = parse_iso_date(entry.get("ref", ""), entry.get("updatedAsOn", ""), raw_txt[:800])
+        is_cross_bank = (
+            entry["id"] == "12799"
+            or entry.get("parent") == "12799"
+            or entry["kind"] in ("faq", "report")
+        )
+        entry["scope"] = "cross-bank" if is_cross_bank else "ucb"
+
+    # 4c. Write docs/index/doc-map.json linking Gullak IDs (01..37) -> RBI docId, amendments, and FAQs
+    by_gullak: dict[str, dict[str, Any]] = {}
+    amend_by_parent: dict[str, list[str]] = defaultdict(list)
+    faq_by_parent: dict[str, list[str]] = defaultdict(list)
+    for entry in manifest:
+        if entry["kind"] == "amendment" and entry.get("parent"):
+            amend_by_parent[entry["parent"]].append(entry["id"])
+        elif entry["kind"] == "faq" and entry.get("parent"):
+            faq_by_parent[entry["parent"]].append(entry["id"])
+    by_doc = {e["id"]: e for e in manifest}
+    for msrc in sources.get("masters", []):
+        gid = msrc.get("gullakId")
+        did = msrc["id"]
+        if gid and did in by_doc:
+            e = by_doc[did]
+            by_gullak[gid] = {
+                "docId": did,
+                "slug": msrc.get("slug", ""),
+                "title": e["title"],
+                "scope": e["scope"],
+                "issuedDate": e["issuedDate"],
+                "updatedAsOn": e["updatedAsOn"],
+                "amendments": sorted(amend_by_parent.get(did, [])),
+                "faqs": sorted(faq_by_parent.get(did, [])),
+            }
+    doc_map_obj = {
+        "byGullakId": dict(sorted(by_gullak.items())),
+        "docIdToGullakId": {v["docId"]: k for k, v in sorted(by_gullak.items())},
+        "unlinkedFaqs": sorted([e["id"] for e in manifest if e["kind"] == "faq" and not e.get("parent")]),
+        "reports": sorted([e["id"] for e in manifest if e["kind"] == "report"]),
+    }
+    (DOCS_DIR / "index" / "doc-map.json").write_bytes(
+        json.dumps(doc_map_obj, ensure_ascii=False, indent=2).encode("utf-8")
+    )
 
     # 5. Write docs/manifest.json (compact to stay well under 60 KB)
     manifest_bytes = json.dumps(manifest, ensure_ascii=False, separators=(",", ":")).encode("utf-8")

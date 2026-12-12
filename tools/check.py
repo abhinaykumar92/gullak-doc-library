@@ -41,12 +41,19 @@ def main() -> int:
     aliases_path = index_dir / "aliases.json"
     if not aliases_path.exists():
         errors.append("docs/index/aliases.json is missing")
+    doc_map_path = index_dir / "doc-map.json"
+    if not doc_map_path.exists():
+        errors.append("docs/index/doc-map.json is missing")
+    else:
+        dm = json.loads(doc_map_path.read_text(encoding="utf-8"))
+        if len(dm.get("byGullakId", {})) < 37:
+            errors.append(f"docs/index/doc-map.json maps only {len(dm.get('byGullakId', {}))} Gullak IDs (expected 37)")
 
     indexed_docs: set[str] = set()
     shard_count = 0
     biggest_shard = ("", 0)
     for spath in sorted(index_dir.glob("*.json")):
-        if spath.name == "aliases.json":
+        if spath.name in ("aliases.json", "doc-map.json"):
             continue
         shard_count += 1
         sz = spath.stat().st_size
@@ -69,9 +76,14 @@ def main() -> int:
         if not txt_path.exists():
             errors.append(f"{doc_id}: missing text file {txt_path.name}")
         else:
-            txt = txt_path.read_text(encoding="utf-8").strip()
-            if not txt:
+            raw_txt = txt_path.read_text(encoding="utf-8")
+            if not raw_txt.strip():
                 errors.append(f"{doc_id}: text file is empty")
+            expected_hash = hashlib.sha256(raw_txt.encode("utf-8")).hexdigest()[:16]
+            if entry.get("textSha256") != expected_hash:
+                errors.append(f"{doc_id}: textSha256 mismatch")
+            if entry.get("scope") not in ("ucb", "cross-bank"):
+                errors.append(f"{doc_id}: invalid or missing scope")
 
         chunk_files = entry.get("chunkFiles") or []
         if not chunk_files:

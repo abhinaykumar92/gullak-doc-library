@@ -8,12 +8,18 @@
     "re"
   ],
   "synonyms": {
+    "single": [
+      "individual",
+      "sbl"
+    ],
     "limit": [
       "ceiling",
+      "ceilings",
       "limits"
     ],
     "limits": [
       "ceiling",
+      "ceilings",
       "limit"
     ],
     "re-verification": [
@@ -29,7 +35,9 @@
       "updation"
     ],
     "applicability": [
-      "applicable"
+      "applicable",
+      "scope",
+      "commencement"
     ],
     "norms": [
       "conditions",
@@ -157,12 +165,25 @@
       "boost": 4.0
     },
     {
+      "name": "single_group_exposure",
+      "terms": [
+        "single borrower",
+        "group borrower",
+        "exposure limit",
+        "exposure ceiling",
+        "sbl",
+        "gbl",
+        "concentration risk"
+      ],
+      "docIds": [
+        "13024"
+      ],
+      "boost": 6.5
+    },
+    {
       "name": "credit_gold_exposure",
       "terms": [
         "unsecured",
-        "exposure",
-        "single borrower",
-        "group borrower",
         "real estate",
         "housing",
         "builder",
@@ -279,11 +300,20 @@
       "boost": 4.5
     },
     {
+      "name": "concurrent_audit",
+      "terms": [
+        "concurrent audit",
+        "concurrent"
+      ],
+      "docIds": [
+        "13617"
+      ],
+      "boost": 6.5
+    },
+    {
       "name": "audit_returns_cic",
       "terms": [
         "audit",
-        "concurrent",
-        "concurrent audit",
         "statutory audit",
         "internal audit",
         "return",

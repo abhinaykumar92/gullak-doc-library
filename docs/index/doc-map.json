@@ -1,0 +1,493 @@
+{
+  "byGullakId": {
+    "01": {
+      "docId": "13203",
+      "slug": "01_licensing_tiers",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Licensing, Scheduling and Regulatory Classification) Guidelines, 2025",
+      "scope": "ucb",
+      "issuedDate": "2025-12-04",
+      "updatedAsOn": "",
+      "amendments": [],
+      "faqs": []
+    },
+    "02": {
+      "docId": "13204",
+      "slug": "02_branch_authorisation",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2025-12-04",
+      "updatedAsOn": "December 04, 2025",
+      "amendments": [],
+      "faqs": [
+        "faq-75"
+      ]
+    },
+    "03": {
+      "docId": "13030",
+      "slug": "03_capital_adequacy",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Prudential Norms on Capital Adequacy) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-06-16",
+      "updatedAsOn": "June 16, 2026",
+      "amendments": [
+        "amend-13505",
+        "amend-13535"
+      ],
+      "faqs": []
+    },
+    "04": {
+      "docId": "13031",
+      "slug": "04_crr_slr",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-11-27",
+      "updatedAsOn": "November 27, 2026",
+      "amendments": [
+        "amend-13230",
+        "amend-13286",
+        "amend-13473",
+        "amend-13518",
+        "amend-13683"
+      ],
+      "faqs": []
+    },
+    "05": {
+      "docId": "13021",
+      "slug": "05_investments",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Classification, Valuation and Operation of Investment Portfolio) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-09-02",
+      "updatedAsOn": "September 2, 2026",
+      "amendments": [
+        "amend-13454",
+        "amend-13691"
+      ],
+      "faqs": []
+    },
+    "06": {
+      "docId": "13019",
+      "slug": "06_irac",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Income Recognition, Asset Classification and Provisioning) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-10-01",
+      "updatedAsOn": "October 01, 2026",
+      "amendments": [
+        "amend-13418",
+        "amend-13577"
+      ],
+      "faqs": []
+    },
+    "07": {
+      "docId": "13028",
+      "slug": "07_credit_facilities",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Credit Facilities) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-10-01",
+      "updatedAsOn": "October 1, 2026",
+      "amendments": [
+        "amend-13404",
+        "amend-13563"
+      ],
+      "faqs": []
+    },
+    "08": {
+      "docId": "13024",
+      "slug": "08_concentration_risk",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Concentration Risk Management) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-10-01",
+      "updatedAsOn": "October 1, 2026",
+      "amendments": [
+        "amend-13403"
+      ],
+      "faqs": []
+    },
+    "09": {
+      "docId": "13025",
+      "slug": "09_credit_risk_management",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Credit Risk Management) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-07-01",
+      "updatedAsOn": "July 01, 2026",
+      "amendments": [
+        "amend-13220",
+        "amend-13253",
+        "amend-13423"
+      ],
+      "faqs": []
+    },
+    "10": {
+      "docId": "13022",
+      "slug": "10_interest_rates_advances",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Interest Rates on Advances) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2025-11-28",
+      "updatedAsOn": "November 28, 2025",
+      "amendments": [],
+      "faqs": []
+    },
+    "11": {
+      "docId": "13015",
+      "slug": "11_dividend",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Prudential Norms on Declaration of Dividends) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2025-11-28",
+      "updatedAsOn": "November 28, 2025",
+      "amendments": [],
+      "faqs": []
+    },
+    "12": {
+      "docId": "13029",
+      "slug": "12_interest_rates_deposits",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Interest Rate on Deposits) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-10-01",
+      "updatedAsOn": "October 01, 2026",
+      "amendments": [
+        "amend-13513",
+        "amend-13661",
+        "amend-13689"
+      ],
+      "faqs": []
+    },
+    "13": {
+      "docId": "13020",
+      "slug": "13_alm",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Asset Liability Management) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2025-11-28",
+      "updatedAsOn": "November 28, 2025",
+      "amendments": [],
+      "faqs": []
+    },
+    "14": {
+      "docId": "13018",
+      "slug": "14_stressed_assets_resolution",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Resolution of Stressed Assets) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-10-01",
+      "updatedAsOn": "October 1, 2026",
+      "amendments": [
+        "amend-13385",
+        "amend-13416",
+        "amend-13569"
+      ],
+      "faqs": [
+        "faq-137"
+      ]
+    },
+    "15": {
+      "docId": "13023",
+      "slug": "15_transfer_of_credit_risk",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Transfer and Distribution of Credit Risk) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2025-11-28",
+      "updatedAsOn": "November 28, 2025",
+      "amendments": [],
+      "faqs": []
+    },
+    "16": {
+      "docId": "13017",
+      "slug": "16_wilful_defaulters",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Treatment of Wilful Defaulters and Large Defaulters) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2025-11-28",
+      "updatedAsOn": "November 28, 2025",
+      "amendments": [],
+      "faqs": []
+    },
+    "17": {
+      "docId": "13034",
+      "slug": "17_digital_banking",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Digital Banking Channels Authorisation) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2025-11-28",
+      "updatedAsOn": "November 28, 2025",
+      "amendments": [],
+      "faqs": []
+    },
+    "18": {
+      "docId": "13033",
+      "slug": "18_financial_services",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Undertaking of Financial Services) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-12-07",
+      "updatedAsOn": "December 07, 2026",
+      "amendments": [
+        "amend-13394",
+        "amend-13499"
+      ],
+      "faqs": []
+    },
+    "19": {
+      "docId": "13032",
+      "slug": "19_governance",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Governance) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-05-25",
+      "updatedAsOn": "May 25, 2026",
+      "amendments": [
+        "amend-13461"
+      ],
+      "faqs": []
+    },
+    "20": {
+      "docId": "13036",
+      "slug": "20_voluntary_amalgamation",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Voluntary Amalgamation) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2025-11-28",
+      "updatedAsOn": "November 28, 2025",
+      "amendments": [],
+      "faqs": []
+    },
+    "21": {
+      "docId": "13012",
+      "slug": "21_outsourcing",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Managing Risks in Outsourcing) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2025-11-28",
+      "updatedAsOn": "November 28, 2025",
+      "amendments": [],
+      "faqs": []
+    },
+    "22": {
+      "docId": "13016",
+      "slug": "22_financial_statements",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Financial Statements: Presentation and Disclosures) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-10-01",
+      "updatedAsOn": "October 1, 2026",
+      "amendments": [
+        "amend-13261",
+        "amend-13339",
+        "amend-13405"
+      ],
+      "faqs": []
+    },
+    "23": {
+      "docId": "13027",
+      "slug": "23_credit_debit_cards",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Credit Cards and Debit Cards: Issuance and Conduct) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2025-11-28",
+      "updatedAsOn": "November 28, 2025",
+      "amendments": [],
+      "faqs": [
+        "faq-103",
+        "faq-129",
+        "faq-cards-md"
+      ]
+    },
+    "24": {
+      "docId": "12799",
+      "slug": "24_psl",
+      "title": "Master Directions - Reserve Bank of India (Priority Sector Lending – Targets and Classification) Directions, 2025",
+      "scope": "cross-bank",
+      "issuedDate": "2026-09-11",
+      "updatedAsOn": "September 11, 2026",
+      "amendments": [
+        "amend-13280",
+        "amend-13674",
+        "amend-13698"
+      ],
+      "faqs": [
+        "faq-84",
+        "faq-87"
+      ]
+    },
+    "25": {
+      "docId": "13014",
+      "slug": "25_kyc",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-11-27",
+      "updatedAsOn": "November 27, 2026",
+      "amendments": [
+        "amend-13241",
+        "amend-13703",
+        "amend-13767"
+      ],
+      "faqs": []
+    },
+    "26": {
+      "docId": "13013",
+      "slug": "26_responsible_business_conduct",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Responsible Business Conduct) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-07-01",
+      "updatedAsOn": "July 1, 2026",
+      "amendments": [
+        "amend-13178",
+        "amend-13421",
+        "amend-13490",
+        "amend-13548",
+        "amend-13669"
+      ],
+      "faqs": [
+        "faq-153"
+      ]
+    },
+    "27": {
+      "docId": "13026",
+      "slug": "27_credit_information_reporting",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Credit Information Reporting) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2026-07-01",
+      "updatedAsOn": "July 01, 2026",
+      "amendments": [
+        "amend-13184"
+      ],
+      "faqs": []
+    },
+    "28": {
+      "docId": "13011",
+      "slug": "28_miscellaneous_directions",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Miscellaneous) Directions, 2025",
+      "scope": "ucb",
+      "issuedDate": "2025-11-28",
+      "updatedAsOn": "November 28, 2025",
+      "amendments": [],
+      "faqs": [
+        "faq-165",
+        "faq-166",
+        "faq-64"
+      ]
+    },
+    "29": {
+      "docId": "13618",
+      "slug": "29_compliance_function",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Compliance Function) Directions, 2026",
+      "scope": "ucb",
+      "issuedDate": "2026-07-31",
+      "updatedAsOn": "July 31, 2026",
+      "amendments": [],
+      "faqs": []
+    },
+    "30": {
+      "docId": "13613",
+      "slug": "30_internal_audit",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Internal Audit Function) Directions, 2026",
+      "scope": "ucb",
+      "issuedDate": "2026-07-31",
+      "updatedAsOn": "July 31, 2026",
+      "amendments": [],
+      "faqs": []
+    },
+    "31": {
+      "docId": "13617",
+      "slug": "31_concurrent_audit",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Concurrent Audit) Directions, 2026",
+      "scope": "ucb",
+      "issuedDate": "2026-07-31",
+      "updatedAsOn": "July 31, 2026",
+      "amendments": [],
+      "faqs": []
+    },
+    "32": {
+      "docId": "13612",
+      "slug": "32_statutory_audit",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Statutory Audit) Directions, 2026",
+      "scope": "ucb",
+      "issuedDate": "2026-07-31",
+      "updatedAsOn": "July 31, 2026",
+      "amendments": [],
+      "faqs": []
+    },
+    "33": {
+      "docId": "13611",
+      "slug": "33_supervisory_returns",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Supervisory Returns) Directions, 2026",
+      "scope": "ucb",
+      "issuedDate": "2026-07-31",
+      "updatedAsOn": "July 31, 2026",
+      "amendments": [],
+      "faqs": []
+    },
+    "34": {
+      "docId": "13610",
+      "slug": "34_supervisory_directions",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Miscellaneous) Supervisory Directions, 2026",
+      "scope": "ucb",
+      "issuedDate": "2026-07-31",
+      "updatedAsOn": "July 31, 2026",
+      "amendments": [],
+      "faqs": []
+    },
+    "35": {
+      "docId": "13614",
+      "slug": "35_fraud_risk_management",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Fraud Risk Management) Directions, 2026",
+      "scope": "ucb",
+      "issuedDate": "2026-07-31",
+      "updatedAsOn": "July 31, 2026",
+      "amendments": [],
+      "faqs": [
+        "faq-fraud-2025"
+      ]
+    },
+    "36": {
+      "docId": "13616",
+      "slug": "36_cybersecurity",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026",
+      "scope": "ucb",
+      "issuedDate": "2026-07-31",
+      "updatedAsOn": "July 31, 2026",
+      "amendments": [],
+      "faqs": []
+    },
+    "37": {
+      "docId": "13615",
+      "slug": "37_digital_payments_security",
+      "title": "Reserve Bank of India (Urban Co-operative Banks – Digital Payment Security Controls) Directions, 2026",
+      "scope": "ucb",
+      "issuedDate": "2026-07-31",
+      "updatedAsOn": "July 31, 2026",
+      "amendments": [],
+      "faqs": []
+    }
+  },
+  "docIdToGullakId": {
+    "13203": "01",
+    "13204": "02",
+    "13030": "03",
+    "13031": "04",
+    "13021": "05",
+    "13019": "06",
+    "13028": "07",
+    "13024": "08",
+    "13025": "09",
+    "13022": "10",
+    "13015": "11",
+    "13029": "12",
+    "13020": "13",
+    "13018": "14",
+    "13023": "15",
+    "13017": "16",
+    "13034": "17",
+    "13033": "18",
+    "13032": "19",
+    "13036": "20",
+    "13012": "21",
+    "13016": "22",
+    "13027": "23",
+    "12799": "24",
+    "13014": "25",
+    "13013": "26",
+    "13026": "27",
+    "13011": "28",
+    "13618": "29",
+    "13613": "30",
+    "13617": "31",
+    "13612": "32",
+    "13611": "33",
+    "13610": "34",
+    "13614": "35",
+    "13616": "36",
+    "13615": "37"
+  },
+  "unlinkedFaqs": [],
+  "reports": [
+    "free-ai-2025"
+  ]
+}
