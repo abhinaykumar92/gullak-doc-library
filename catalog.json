@@ -1,22 +1,22 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T00:30:00+05:30",
+  "updated_at": "2026-12-13T00:45:00+05:30",
   "repo": "abhinaykumar92/gullak-doc-library",
   "categories": [
     {
       "id": "rbi-master-directions",
-      "label": "RBI Master Directions",
-      "description": "Consolidated statutory directions issued by the Reserve Bank of India."
+      "label": "UCB Master Directions (37: DoR, DoS, FIDD)",
+      "description": "Complete consolidated 2025-2026 RBI Master Directions for Urban Co-operative Banks across Department of Regulation (27), Department of Supervision (9), and Financial Inclusion (1)."
     },
     {
       "id": "rbi-amendment-directions",
-      "label": "RBI Amendment Directions",
-      "description": "Final and draft amendment directions updating existing RBI Master Directions."
+      "label": "UCB Amendment & Draft Directions",
+      "description": "Final and draft 2026 amendment directions updating Urban Co-operative Bank Master Directions."
     },
     {
       "id": "rbi-committee-reports",
       "label": "RBI Committee Reports & Guidance",
-      "description": "Official RBI committee reports (including FREE-AI) and principle-based regulatory guidance."
+      "description": "Official RBI committee reports (including FREE-AI) and regulatory guidance."
     },
     {
       "id": "certin-advisories",
@@ -31,18 +31,692 @@
   ],
   "documents": [
     {
-      "id": "qraf-2026-niti-dst-dsci",
-      "title": "Quantum Risk Assessment Framework (Version 1)",
-      "reference_no": "NITI Aayog / DSCI (Dec 2026)",
+      "id": "rbi-ucb-dor-13011",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Miscellaneous) Directions, 2025",
+      "reference_no": "DoR Master Direction (Nov 28, 2025)",
+      "date": "2025-11-28",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Consolidated miscellaneous statutory instructions for Urban Co-operative Banks.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13011",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13012",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Managing Risks in Outsourcing) Directions, 2025",
+      "reference_no": "DoR Master Direction (Nov 28, 2025)",
+      "date": "2025-11-28",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Financial services outsourcing rules for all UCBs and IT outsourcing governance for Tier 3 and Tier 4 UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13012",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13013",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Responsible Business Conduct) Directions, 2025 (Updated Jul 1, 2026)",
+      "reference_no": "DoR Master Direction (Updated Jul 1, 2026)",
+      "date": "2026-07-01",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Customer protection, fair practices, transparency, grievance handling, and APR disclosures for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13013",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13014",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Know Your Customer) Directions, 2025 (Updated Nov 27, 2026)",
+      "reference_no": "DoR Master Direction (Updated Nov 27, 2026)",
+      "date": "2026-11-27",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Consolidated KYC, AML/CFT, Customer Due Diligence, money mule controls, and FIU-IND reporting for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13014",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13015",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Prudential Norms on Declaration of Dividends) Directions, 2025",
+      "reference_no": "DoR Master Direction (Nov 28, 2025)",
+      "date": "2025-11-28",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Eligibility criteria (CRAR, NNPA below 5%, provisioning) for dividend declaration by UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13015",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13016",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Financial Statements: Presentation and Disclosures) Directions, 2025 (Updated Oct 1, 2026)",
+      "reference_no": "DoR Master Direction (Updated Oct 1, 2026)",
+      "date": "2026-10-01",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Balance sheet, profit and loss formats, ICAI Accounting Standards, and mandatory notes to accounts for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13016",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13017",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Treatment of Wilful Defaulters and Large Defaulters) Directions, 2025",
+      "reference_no": "DoR Master Direction (Nov 28, 2025)",
+      "date": "2025-11-28",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Identification, review committees, credit restrictions, and reporting of wilful and large defaulters in UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13017",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13018",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Resolution of Stressed Assets) Directions, 2025 (Updated Oct 1, 2026)",
+      "reference_no": "DoR Master Direction (Updated Oct 1, 2026)",
+      "date": "2026-10-01",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Restructuring, fair value diminution provisioning, and stressed asset resolution rules for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13018",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13019",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Income Recognition, Asset Classification and Provisioning) Directions, 2025 (Updated Oct 1, 2026)",
+      "reference_no": "DoR Master Direction (Updated Oct 1, 2026)",
+      "date": "2026-10-01",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "IRACP norms governing NPA identification, asset classification buckets, and provisioning requirements for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13019",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13020",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Asset Liability Management) Directions, 2025",
+      "reference_no": "DoR Master Direction (Nov 28, 2025)",
+      "date": "2025-11-28",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Liquidity risk management, structural liquidity statements, and interest rate risk monitoring for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13020",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13021",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Classification, Valuation and Operation of Investment Portfolio) Directions, 2025 (Updated Sep 2, 2026)",
+      "reference_no": "DoR Master Direction (Updated Sep 2, 2026)",
+      "date": "2026-09-02",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Investment classification, valuation, treasury controls, and inter-bank counterparty limits for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13021",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13022",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Interest Rates on Advances) Directions, 2025",
+      "reference_no": "DoR Master Direction (Nov 28, 2025)",
+      "date": "2025-11-28",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Board-approved lending rate frameworks, rests, and transparent interest rate disclosures for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13022",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13023",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Transfer and Distribution of Credit Risk) Directions, 2025",
+      "reference_no": "DoR Master Direction (Nov 28, 2025)",
+      "date": "2025-11-28",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Rules governing transfer of loan exposures, direct assignment, and sale of stressed loans by UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13023",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13024",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Concentration Risk Management) Directions, 2025 (Updated Oct 1, 2026)",
+      "reference_no": "DoR Master Direction (Updated Oct 1, 2026)",
+      "date": "2026-10-01",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Single and group borrower exposure ceilings, 50% small-value loan mandate, real estate caps, and 20% unsecured ceiling.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13024",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13025",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Credit Risk Management) Directions, 2025 (Updated Jul 1, 2026)",
+      "reference_no": "DoR Master Direction (Updated Jul 1, 2026)",
+      "date": "2026-07-01",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Credit appraisal, guarantees, statutory restrictions, and prudential credit risk controls for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13025",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13026",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Credit Information Reporting) Directions, 2025 (Updated Jul 1, 2026)",
+      "reference_no": "DoR Master Direction (Updated Jul 1, 2026)",
+      "date": "2026-07-01",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Mandatory membership of all four CICs, Uniform Credit Reporting Format, and reporting timelines for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13026",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13027",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Credit Cards and Debit Cards: Issuance and Conduct) Directions, 2025",
+      "reference_no": "DoR Master Direction (Nov 28, 2025)",
+      "date": "2025-11-28",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Eligibility, issuance, billing, customer consent, and conduct rules for credit, debit, and co-branded cards in UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13027",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13028",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Credit Facilities) Directions, 2025 (Updated Oct 1, 2026)",
+      "reference_no": "DoR Master Direction (Updated Oct 1, 2026)",
+      "date": "2026-10-01",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Consolidated rules on housing loans, gold loans, microfinance, working capital, and unsecured credit limits for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13028",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13029",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Interest Rate on Deposits) Directions, 2025 (Updated Oct 1, 2026)",
+      "reference_no": "DoR Master Direction (Updated Oct 1, 2026)",
+      "date": "2026-10-01",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Savings, term, bulk, NRE, and FCNR(B) deposit interest rate rules and premature withdrawal norms for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13029",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13030",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Prudential Norms on Capital Adequacy) Directions, 2025 (Updated Jun 16, 2026)",
+      "reference_no": "DoR Master Direction (Updated Jun 16, 2026)",
+      "date": "2026-06-16",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Tier 1 and Tier 2 capital definitions, risk weights, capital deductions, and CRAR requirements across UCB tiers.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13030",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13031",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Cash Reserve Ratio and Statutory Liquidity Ratio) Directions, 2025 (Updated Nov 27, 2026)",
+      "reference_no": "DoR Master Direction (Updated Nov 27, 2026)",
+      "date": "2026-11-27",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "CRR and SLR maintenance, approved securities, and Form B / Form I statutory reporting for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13031",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13032",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Governance) Directions, 2025 (Updated May 25, 2026)",
+      "reference_no": "DoR Master Direction (Updated May 25, 2026)",
+      "date": "2026-05-25",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Board composition, director tenure ceilings (10-year cap), Board of Management, and MD/CEO fit-and-proper rules.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13032",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13033",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Undertaking of Financial Services) Directions, 2025 (Updated Dec 7, 2026)",
+      "reference_no": "DoR Master Direction (Updated Dec 7, 2026)",
+      "date": "2026-12-07",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Conditions for UCBs acting as corporate agents for insurance, mutual fund distributors, or pension PoPs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13033",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13034",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Digital Banking Channels Authorisation) Directions, 2025",
+      "reference_no": "DoR Master Direction (Nov 28, 2025)",
+      "date": "2025-11-28",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Eligibility and RBI authorisation rules for UCBs launching view-only or transactional internet and mobile banking.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13034",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13036",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Voluntary Amalgamation) Directions, 2025",
+      "reference_no": "DoR Master Direction (Nov 28, 2025)",
+      "date": "2025-11-28",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Procedures, valuation, shareholder approval, and RBI sanction framework for voluntary merger of UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13036",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13203",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Licensing, Scheduling and Regulatory Classification) Guidelines, 2025",
+      "reference_no": "DoR Master Direction (Dec 4, 2025)",
+      "date": "2025-12-04",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "4-tier UCB regulatory classification (Tier 1 to Tier 4), glide paths, and Second Schedule inclusion norms.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13203",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dor-13204",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Branch Authorisation) Directions, 2025",
+      "reference_no": "DoR Master Direction (Dec 4, 2025)",
+      "date": "2025-12-04",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding Master Direction (DoR)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Area of operation, automatic branch opening under FSWM criteria, administrative offices, and extension counters for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13204",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dos-13610",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Miscellaneous) Supervisory Directions, 2026",
+      "reference_no": "DoS Supervisory Direction (Jul 31, 2026)",
+      "date": "2026-07-31",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Supervision)",
+      "status": "Binding Master Direction (DoS)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Supervisory monitoring requirements across Tier 1 to Tier 4 UCBs and banks under All Inclusive Directions.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13610",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dos-13611",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Supervisory Returns) Directions, 2026",
+      "reference_no": "DoS Supervisory Direction (Jul 31, 2026)",
+      "date": "2026-07-31",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Supervision)",
+      "status": "Binding Master Direction (DoS)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Consolidated schedule, timelines, and CIMS submission rules for periodic and ad-hoc supervisory returns.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13611",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dos-13612",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Statutory Audit) Directions, 2026",
+      "reference_no": "DoS Supervisory Direction (Jul 31, 2026)",
+      "date": "2026-07-31",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Supervision)",
+      "status": "Binding Master Direction (DoS)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Appointment, reappointment, eligibility, tenure, and cooling-off rules for Statutory Auditors in UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13612",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dos-13613",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Internal Audit Function) Directions, 2026",
+      "reference_no": "DoS Supervisory Direction (Jul 31, 2026)",
+      "date": "2026-07-31",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Supervision)",
+      "status": "Binding Master Direction (DoS)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Risk-Based Internal Audit (RBIA) framework for UCBs with asset size of Rs 500 crore and above, plus smaller UCB norms.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13613",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dos-13614",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Fraud Risk Management) Directions, 2026",
+      "reference_no": "DoS Supervisory Direction (Jul 31, 2026)",
+      "date": "2026-07-31",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Supervision)",
+      "status": "Binding Master Direction (DoS)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Board fraud oversight, natural justice show-cause process, Early Warning Signals, and FMR reporting for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13614",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dos-13615",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Digital Payment Security Controls) Directions, 2026",
+      "reference_no": "DoS Supervisory Direction (Jul 31, 2026)",
+      "date": "2026-07-31",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Supervision)",
+      "status": "Binding Master Direction (DoS)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Mandatory security controls for internet banking, mobile banking, cards, OTP/PIN, and digital payment infrastructure.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13615",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dos-13616",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Cybersecurity, Technology: Risk, Resilience and Assurance Framework) Directions, 2026",
+      "reference_no": "DoS Supervisory Direction (Jul 31, 2026)",
+      "date": "2026-07-31",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Supervision)",
+      "status": "Binding Master Direction (DoS)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Board cybersecurity responsibility, tiered baseline cyber controls, resilience testing, and IS assurance for UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13616",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dos-13617",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Concurrent Audit) Directions, 2026",
+      "reference_no": "DoS Supervisory Direction (Jul 31, 2026)",
+      "date": "2026-07-31",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Supervision)",
+      "status": "Binding Master Direction (DoS)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Board oversight, branch coverage, high-risk transaction scope, and reporting standards for concurrent audits in UCBs.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13617",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-dos-13618",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Compliance Function) Directions, 2026",
+      "reference_no": "DoS Supervisory Direction (Jul 31, 2026)",
+      "date": "2026-07-31",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Department of Supervision)",
+      "status": "Binding Master Direction (DoS)",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Proportionate compliance governance, Chief Compliance Officer (CCO) role for Tier 3/4 UCBs, and Tier 1/2 compliance rules.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13618",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-fidd-12799",
+      "title": "Master Directions - Reserve Bank of India (Priority Sector Lending - Targets and Classification) Directions, 2025 (Updated Sep 11, 2026)",
+      "reference_no": "RBI/FIDD/2024-25/128 (Updated Sep 11, 2026)",
+      "date": "2026-09-11",
+      "category": "rbi-master-directions",
+      "issuer": "Reserve Bank of India (Financial Inclusion and Development Department)",
+      "status": "Binding Master Direction (FIDD)",
+      "applies_to": [
+        "Urban Co-operative Banks (excl. Salary Earners' Banks)"
+      ],
+      "summary": "Priority Sector Lending targets for UCBs (60% Total PSL, 7.5% Micro Enterprises, 12% Weaker Sections), eligible sectors, and PSLC trading.",
+      "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12799",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-rbc-7th-amendment-2026-draft",
+      "title": "Draft Reserve Bank of India (Urban Co-operative Banks - Responsible Business Conduct) Seventh Amendment Directions, 2026",
+      "reference_no": "RBI Press Release 2026-2027/1687 (Draft)",
       "date": "2026-12-11",
-      "category": "policy-frameworks",
-      "issuer": "NITI Aayog & DSCI (in coordination with DST / National Quantum Mission)",
-      "status": "Voluntary reference framework",
-      "applies_to": ["Urban Co-operative Banks", "Commercial Banks", "NBFCs", "Payment Operators"],
-      "summary": "116-page national reference framework with a 1-to-100 Quantum Risk Score, evidence grading rules, vendor CBOM contract clauses, and worked banking examples.",
-      "official_url": "https://www.dsci.in/files/content/knowledge-centre/2026/quantum_risk_assessment_framework-v1.pdf",
-      "mirror_pdf_url": "https://github.com/abhinaykumar92/gullak-doc-library/releases/download/policy-frameworks/1797094732552.pdf",
-      "brief_id": "qraf-2026-niti-dst-dsci"
+      "category": "rbi-amendment-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Draft amendment direction",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Draft comprehensive Internal Grievance Redress Mechanism covering complaint lodgement, tracking, turnaround timelines, and vulnerable customer assistance.",
+      "official_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64187",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-licensing-guidelines-2026",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Licensing, Scheduling and Regulatory Classification) Guidelines, 2026",
+      "reference_no": "RBI Notification Id 13772",
+      "date": "2026-11-30",
+      "category": "rbi-amendment-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Updated regulatory guidelines",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Updated 2026 licensing, 4-tier regulatory classification, and Second Schedule inclusion framework for Urban Co-operative Banks.",
+      "official_url": "https://m.rbi.org.in/Scripts/NotificationUser.aspx?Id=13772&Mode=0",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-kyc-2nd-amendment-2026",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Know Your Customer) Second Amendment Directions, 2026",
+      "reference_no": "RBI/2026-27/315",
+      "date": "2026-11-27",
+      "category": "rbi-amendment-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding amendment direction",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Uniform, time-bound SOP for identifying money mule accounts and cyber-fraud transactions, including debit holds, while protecting genuine UCB customers.",
+      "official_url": "https://m.rbi.org.in/Scripts/NotificationUser.aspx?Id=13767&Mode=0",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-psl-2026-draft",
+      "title": "Draft Reserve Bank of India (Urban Co-operative Banks - Priority Sector Lending - Targets and Classification) Directions, 2026",
+      "reference_no": "FIDD Draft (Nov 6, 2026)",
+      "date": "2026-11-06",
+      "category": "rbi-amendment-directions",
+      "issuer": "Reserve Bank of India (Financial Inclusion and Development Department)",
+      "status": "Draft RE-wise direction (FIDD)",
+      "applies_to": [
+        "Urban Co-operative Banks (excl. Salary Earners' Banks)"
+      ],
+      "summary": "Standalone consolidated UCB-specific Priority Sector Lending targets, PSLC trading rules, and classification norms issued for public comments.",
+      "official_url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5208",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-governance-amendment-2026",
+      "title": "Reserve Bank of India (Urban Co-operative Banks - Governance) Amendment Directions, 2026",
+      "reference_no": "RBI/DOR/2026-27/94",
+      "date": "2026-05-25",
+      "category": "rbi-amendment-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Binding amendment direction",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Closes loopholes around the 10-year maximum continuous director tenure cap under Section 10A(2A)(i) of the Banking Regulation Act.",
+      "official_url": "https://m.rbi.org.in/Scripts/NotificationUser.aspx?Id=13461&Mode=0",
+      "mirror_pdf_url": null,
+      "brief_id": null
+    },
+    {
+      "id": "rbi-ucb-financial-services-amendment-2026-draft",
+      "title": "Draft Reserve Bank of India (Urban Co-operative Banks - Undertaking of Financial Services) Amendment Directions, 2026",
+      "reference_no": "DOR.RAUG.AUT.REC (Draft)",
+      "date": "2026-02-12",
+      "category": "rbi-amendment-directions",
+      "issuer": "Reserve Bank of India (Department of Regulation)",
+      "status": "Draft amendment direction",
+      "applies_to": [
+        "Urban Co-operative Banks"
+      ],
+      "summary": "Revises rules for UCBs distributing mutual funds, acting as corporate insurance agents, and operating as pension PoPs.",
+      "official_url": "https://m.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4879",
+      "mirror_pdf_url": null,
+      "brief_id": null
     },
     {
       "id": "rbi-raai-guidance-2026",
@@ -52,39 +726,16 @@
       "category": "rbi-committee-reports",
       "issuer": "Reserve Bank of India (FinTech Department)",
       "status": "Voluntary proportionate guidance",
-      "applies_to": ["Commercial Banks", "Urban Co-operative Banks", "NBFCs", "Payment Operators"],
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "Commercial Banks",
+        "NBFCs",
+        "Payment Operators"
+      ],
       "summary": "Principle-based guidance built on the FREE-AI Committee's Seven Sutras covering AI governance, lifecycle risk, third-party AI vendors, and GenAI/Agentic AI.",
       "official_url": "https://m.rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0",
       "mirror_pdf_url": null,
       "brief_id": "rbi-raai-guidance-2026-12-10"
-    },
-    {
-      "id": "rbi-nbfc-shareholding-amendment-2026-draft",
-      "title": "Reserve Bank of India (NBFCs - Acquisition of Shareholding or Control) Amendment Directions, 2026 (Draft)",
-      "reference_no": "DOR.HOL.REC.2026-27 (Draft)",
-      "date": "2026-12-11",
-      "category": "rbi-amendment-directions",
-      "issuer": "Reserve Bank of India (Department of Regulation)",
-      "status": "Draft amendment direction",
-      "applies_to": ["NBFCs"],
-      "summary": "Draft amendment directions strengthening ongoing fit-and-proper criteria for persons acquiring significant shareholding or control over NBFCs.",
-      "official_url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5254",
-      "mirror_pdf_url": null,
-      "brief_id": null
-    },
-    {
-      "id": "certin-ciad-2026-0063",
-      "title": "CERT-In Critical Advisory CIAD-2026-0063: Advancing Cryptographic Security in the Era of AI and Quantum Computing",
-      "reference_no": "CIAD-2026-0063",
-      "date": "2026-12-04",
-      "category": "certin-advisories",
-      "issuer": "CERT-In (MeitY, Government of India)",
-      "status": "Critical cybersecurity advisory",
-      "applies_to": ["All Banks", "NBFCs", "Payment Operators", "Critical Infrastructure"],
-      "summary": "4-phase post-quantum migration roadmap, recommended PQC algorithms, and immediate checks for bank websites, APIs, and hosting providers.",
-      "official_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063",
-      "mirror_pdf_url": null,
-      "brief_id": "certin-ciad-2026-0063-ai-quantum"
     },
     {
       "id": "rbi-mrm-guidance-2026",
@@ -94,39 +745,56 @@
       "category": "rbi-committee-reports",
       "issuer": "Reserve Bank of India (Department of Regulation)",
       "status": "Regulatory guidance",
-      "applies_to": ["Urban Co-operative Banks", "Rural Co-operative Banks", "Commercial Banks", "NBFCs", "ARCs", "CICs"],
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "Rural Co-operative Banks",
+        "Commercial Banks",
+        "NBFCs",
+        "ARCs",
+        "CICs"
+      ],
       "summary": "Model risk governance principles covering 11 categories of regulated entities, including board policy, annual RMCB tiering, and high-risk/GenAI model approval.",
       "official_url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240",
       "mirror_pdf_url": null,
       "brief_id": "rbi-mrm-guidance-2026-12-03"
     },
     {
-      "id": "rbi-kyc-second-amendment-2026",
-      "title": "Reserve Bank of India (Commercial Banks - Know Your Customer) Second Amendment Directions, 2026",
-      "reference_no": "RBI/2026-27/311",
-      "date": "2026-11-27",
-      "category": "rbi-amendment-directions",
-      "issuer": "Reserve Bank of India (Department of Regulation)",
-      "status": "Binding amendment direction",
-      "applies_to": ["Commercial Banks"],
-      "summary": "Mandates a uniform, time-bound Standard Operating Procedure for identifying money mule accounts and cyber-fraud transactions, including debit holds, while protecting genuine customers.",
-      "official_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13763&Mode=0",
+      "id": "rbi-free-ai-committee-report-2025",
+      "title": "FREE-AI Committee Report: Framework for Responsible and Ethical Enablement of Artificial Intelligence in the Financial Sector",
+      "reference_no": "RBI Press Release 2025-2026/902",
+      "date": "2025-08-13",
+      "category": "rbi-committee-reports",
+      "issuer": "Reserve Bank of India (FREE-AI Committee)",
+      "status": "Committee report",
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "Commercial Banks",
+        "NBFCs",
+        "Payment Operators"
+      ],
+      "summary": "Landmark RBI committee report setting out the Seven Sutras and 26 actionable recommendations across six strategic pillars for AI adoption in Indian finance.",
+      "official_url": "https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1306",
       "mirror_pdf_url": null,
-      "brief_id": null
+      "brief_id": "rbi-raai-guidance-2026-12-10"
     },
     {
-      "id": "rbi-responsible-business-conduct-5th-amendment-2026-draft",
-      "title": "Draft RBI (Commercial Banks - Responsible Business Conduct) Fifth Amendment Directions, 2026",
-      "reference_no": "DoR.MCS.REC.2026-27 (Draft)",
-      "date": "2026-11-23",
-      "category": "rbi-amendment-directions",
-      "issuer": "Reserve Bank of India (Department of Regulation)",
-      "status": "Draft amendment direction",
-      "applies_to": ["Commercial Banks"],
-      "summary": "Proposes preventive digital payment safeguards including customer-induced controls, a Trusted Person Mechanism (TPM), and expanded bank negligence definitions.",
-      "official_url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5221",
+      "id": "certin-ciad-2026-0063",
+      "title": "CERT-In Critical Advisory CIAD-2026-0063: Advancing Cryptographic Security in the Era of AI and Quantum Computing",
+      "reference_no": "CIAD-2026-0063",
+      "date": "2026-12-04",
+      "category": "certin-advisories",
+      "issuer": "CERT-In (MeitY, Government of India)",
+      "status": "Critical cybersecurity advisory",
+      "applies_to": [
+        "All Banks",
+        "Urban Co-operative Banks",
+        "NBFCs",
+        "Payment Operators"
+      ],
+      "summary": "4-phase post-quantum migration roadmap, recommended PQC algorithms, and immediate checks for bank websites, APIs, and hosting providers.",
+      "official_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063",
       "mirror_pdf_url": null,
-      "brief_id": null
+      "brief_id": "certin-ciad-2026-0063-ai-quantum"
     },
     {
       "id": "certin-ciad-2026-0062",
@@ -136,7 +804,12 @@
       "category": "certin-advisories",
       "issuer": "CERT-In (MeitY, Government of India)",
       "status": "Critical cybersecurity advisory",
-      "applies_to": ["All Banks", "NBFCs", "Payment Aggregators", "Tech Service Providers"],
+      "applies_to": [
+        "All Banks",
+        "Urban Co-operative Banks",
+        "NBFCs",
+        "Tech Service Providers"
+      ],
       "summary": "Details live attacks abusing business payment workflows and AI-driven offensive tools, with recommended controls and 6-hour mandatory incident reporting.",
       "official_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0062",
       "mirror_pdf_url": null,
@@ -150,109 +823,35 @@
       "category": "certin-advisories",
       "issuer": "CERT-In & CSIRT-Fin (MeitY)",
       "status": "Critical cybersecurity advisory",
-      "applies_to": ["All Banks", "Payment Operators", "NBFCs"],
+      "applies_to": [
+        "All Banks",
+        "Urban Co-operative Banks",
+        "Payment Operators",
+        "NBFCs"
+      ],
       "summary": "Alerts BFSI institutions to CRAFTY FALCON automated API abuse campaigns targeting payout and settlement rails.",
       "official_url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0058&pageid=PUBVLNOTES02",
       "mirror_pdf_url": null,
       "brief_id": "certin-crafty-falcon-bfsi-api-2026"
     },
     {
-      "id": "rbi-free-ai-committee-report-2025",
-      "title": "FREE-AI Committee Report: Framework for Responsible and Ethical Enablement of Artificial Intelligence in the Financial Sector",
-      "reference_no": "RBI Press Release 2025-2026/902",
-      "date": "2025-08-13",
-      "category": "rbi-committee-reports",
-      "issuer": "Reserve Bank of India (FREE-AI Committee)",
-      "status": "Committee report",
-      "applies_to": ["Commercial Banks", "Urban Co-operative Banks", "NBFCs", "Payment Operators"],
-      "summary": "Landmark RBI committee report setting out the Seven Sutras and 26 actionable recommendations across six strategic pillars for AI adoption in Indian finance.",
-      "official_url": "https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1306",
-      "mirror_pdf_url": null,
-      "brief_id": "rbi-raai-guidance-2026-12-10"
-    },
-    {
-      "id": "rbi-md-fraud-risk-ucb-2024",
-      "title": "Master Direction on Fraud Risk Management in Urban Cooperative Banks (UCBs) / State Cooperative Banks (StCBs) / Central Cooperative Banks (CCBs)",
-      "reference_no": "RBI Fraud Risk Directions, 2024 (Co-op)",
-      "date": "2024-07-15",
-      "category": "rbi-master-directions",
-      "issuer": "Reserve Bank of India",
-      "status": "Binding Master Direction",
-      "applies_to": ["Urban Co-operative Banks", "State & Central Co-operative Banks"],
-      "summary": "Consolidated statutory framework governing board fraud oversight, Early Warning Signals, red-flagging, natural justice, and FMR reporting for cooperative banks.",
-      "official_url": "https://m.rbi.org.in/scripts/NotificationUser.aspx?Mode=0&Id=12703",
-      "mirror_pdf_url": null,
-      "brief_id": null
-    },
-    {
-      "id": "rbi-md-fraud-risk-cb-2024",
-      "title": "Master Direction on Fraud Risk Management in Commercial Banks (including RRBs) and All India Financial Institutions",
-      "reference_no": "RBI Fraud Risk Directions, 2024 (CB & AIFI)",
-      "date": "2024-07-15",
-      "category": "rbi-master-directions",
-      "issuer": "Reserve Bank of India",
-      "status": "Binding Master Direction",
-      "applies_to": ["Commercial Banks", "Regional Rural Banks", "AIFIs"],
-      "summary": "Binding governance, EWS/RFA validation, staff accountability, law enforcement reporting, and fraud closure rules for commercial banks and AIFIs.",
-      "official_url": "https://www.rbi.org.in/Scripts/BS_ViewMasterDirections.aspx?id=12702",
-      "mirror_pdf_url": null,
-      "brief_id": null
-    },
-    {
-      "id": "rbi-md-it-governance-2023",
-      "title": "Master Direction on Information Technology Governance, Risk, Controls and Assurance Practices",
-      "reference_no": "RBI/2023-24/107",
-      "date": "2023-11-07",
-      "category": "rbi-master-directions",
-      "issuer": "Reserve Bank of India (Department of Supervision)",
-      "status": "Binding Master Direction",
-      "applies_to": ["Commercial Banks", "Small Finance & Payments Banks", "NBFCs", "CICs", "AIFIs"],
-      "summary": "Core statutory direction on Board IT Strategy Committees, IT risk management, cryptographic controls, business continuity, disaster recovery, and IS audits.",
-      "official_url": "https://m.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12562",
-      "mirror_pdf_url": null,
-      "brief_id": null
-    },
-    {
-      "id": "rbi-md-it-outsourcing-2023",
-      "title": "Master Direction on Outsourcing of Information Technology Services",
-      "reference_no": "RBI/2023-24/102",
-      "date": "2023-04-10",
-      "category": "rbi-master-directions",
-      "issuer": "Reserve Bank of India (Department of Supervision)",
-      "status": "Binding Master Direction",
-      "applies_to": ["Commercial Banks", "Urban Co-operative Banks", "NBFCs", "CICs", "AIFIs"],
-      "summary": "Governs third-party IT service provider contracts, right-to-audit clauses, cloud/hosted CBS risks, sub-contracting, and exit strategies.",
-      "official_url": "https://m.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12486",
-      "mirror_pdf_url": null,
-      "brief_id": null
-    },
-    {
-      "id": "rbi-md-digital-payment-security-2021",
-      "title": "Master Direction on Digital Payment Security Controls",
-      "reference_no": "RBI/2020-21/74",
-      "date": "2021-02-18",
-      "category": "rbi-master-directions",
-      "issuer": "Reserve Bank of India (Department of Supervision)",
-      "status": "Binding Master Direction",
-      "applies_to": ["Commercial Banks", "Small Finance & Payments Banks", "Credit Card NBFCs"],
-      "summary": "Common minimum security controls for internet banking, mobile banking, card payments, authentication, and application security life cycles.",
-      "official_url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12032",
-      "mirror_pdf_url": null,
-      "brief_id": null
-    },
-    {
-      "id": "rbi-md-kyc-2016",
-      "title": "Master Direction - Know Your Customer (KYC) Direction, 2016 (Updated)",
-      "reference_no": "RBI/DBR/2015-16/18",
-      "date": "2016-02-25",
-      "category": "rbi-master-directions",
-      "issuer": "Reserve Bank of India (Department of Regulation)",
-      "status": "Binding Master Direction",
-      "applies_to": ["All Regulated Entities"],
-      "summary": "Consolidated statutory KYC, Customer Due Diligence, beneficial ownership, periodic updation, and FIU-IND reporting instructions.",
-      "official_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11566",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "id": "qraf-2026-niti-dst-dsci",
+      "title": "Quantum Risk Assessment Framework (Version 1)",
+      "reference_no": "NITI Aayog / DSCI (Dec 2026)",
+      "date": "2026-12-11",
+      "category": "policy-frameworks",
+      "issuer": "NITI Aayog & DSCI (in coordination with DST / National Quantum Mission)",
+      "status": "Voluntary reference framework",
+      "applies_to": [
+        "Urban Co-operative Banks",
+        "Commercial Banks",
+        "NBFCs",
+        "Payment Operators"
+      ],
+      "summary": "116-page national reference framework with a 1-to-100 Quantum Risk Score, evidence grading rules, vendor CBOM contract clauses, and worked banking examples.",
+      "official_url": "https://www.dsci.in/files/content/knowledge-centre/2026/quantum_risk_assessment_framework-v1.pdf",
+      "mirror_pdf_url": "https://github.com/abhinaykumar92/gullak-doc-library/releases/download/policy-frameworks/1797094732552.pdf",
+      "brief_id": "qraf-2026-niti-dst-dsci"
     }
   ]
 }
