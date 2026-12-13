@@ -9,7 +9,7 @@ For each rulebook it:
      and that scenarios combine rules that exist;
   2. checks paragraph coverage: every numbered paragraph and first-level clause of the Direction text
      is cited by at least one rule or scenario, or is listed under no_test with a reason;
-  3. writes rulebook.md (readable rulebook), indent.csv (what to call for from the bank) and
+  3. writes rulebook.md (readable rulebook), indent.csv (what to call for from the bank, one row per field, database first) and
      coverage.csv (paragraph to rule map).
 Exits with status 1 if any check fails.
 """
@@ -69,6 +69,39 @@ def covers(ref, key):
         return True
     return False
 
+
+
+def data_type(field, capture):
+    if capture == "document":
+        return "read from document"
+    f = field.lower()
+    if f.endswith("_date") or f in ("date", "txn_date", "issue_date", "paid_date"):
+        return "date (DD-MM-YYYY)"
+    if f.endswith("_time") or f == "capture_timestamp":
+        return "time / timestamp"
+    if f.endswith("_flag") or f in ("screening_done", "shell_bank_check", "crossed_account_payee", "sub_account_bo_identified"):
+        return "Y / N"
+    if f in ("amount", "balance", "sanction_amount", "hold_amount", "annual_income"):
+        return "amount (₹)"
+    if f in ("customers_screened", "hits"):
+        return "number"
+    if f.endswith("_id") or f.endswith("_no") or f in ("pan", "gstin", "utr", "msg_ref", "ckyc_identifier", "aadhaar_reference", "ovd_number_masked", "caf_no", "order_ref", "ack_no", "reference_no", "registration_no", "darpan_id", "branch_code", "product_code", "counterparty_ifsc"):
+        return "identifier"
+    return "text / code"
+
+
+def extract_window(periods):
+    """Widest data window the periods need, for the bank's extraction."""
+    text = " ".join(p for p in periods if "no full extract" not in p).lower()
+    if "5 years" in text:
+        return "last 5 years"
+    if "2 years" in text or "2 financial years" in text or "2 reporting years" in text:
+        return "last 2 years, or the inspection period if longer"
+    if "12 months" in text or "4 quarters" in text or "2 half-years" in text:
+        return "last 12 months, or the inspection period if longer"
+    if "period" in text or "since" in text or "during" in text or "after" in text:
+        return "inspection period"
+    return "as on the reference date"
 
 def expand(text, book):
     return (text.replace("{MD2}", book["citation_amended"]).replace("{MD}", book["citation"])).strip()
@@ -148,24 +181,37 @@ def build(folder: Path):
             if top not in known:
                 errors.append(f"{item['id']}: cites paragraph {p} not found in the text")
 
-    # indent: one row per source, union of fields in source order, periods and rules
-    use = defaultdict(lambda: {"fields": set(), "periods": [], "rules": []})
+    # indent: one row per field, database tables first, then documents
+    use = defaultdict(lambda: {"fields": defaultdict(list), "fperiods": defaultdict(list), "periods": [], "rules": []})
     for item in list(rules.values()) + list(scenarios.values()):
         for s in item.get("sources", []):
             u = use[s["src"]]
-            u["fields"].update(s.get("fields", []))
+            for fld in s.get("fields", []):
+                u["fields"][fld].append(item["id"])
+                if item["period"] not in u["fperiods"][fld]:
+                    u["fperiods"][fld].append(item["period"])
             if item["period"] not in u["periods"]:
                 u["periods"].append(item["period"])
             u["rules"].append(item["id"])
+    for sid, src in sources.items():
+        if src.get("capture") not in ("database", "document"):
+            errors.append(f"{sid}: capture must be database or document")
+        if src.get("capture") == "database" and not src.get("table"):
+            errors.append(f"{sid}: a database source needs a table name")
+    rank = {"DUMP": 0, "REG": 1, "INFO": 2}
+    ordered = sorted([sid for sid in sources if sid in use and sources[sid]["capture"] == "database"],
+                     key=lambda sid: rank.get(sources[sid]["type"], 3)) + \
+              [sid for sid in sources if sid in use and sources[sid]["capture"] == "document"]
     with open(folder / "indent.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["source_id", "type", "what_to_call_for", "fields", "periods_needed", "used_by"])
-        for sid, src in sources.items():
-            if sid not in use:
-                continue
-            u = use[sid]
-            fields = [x for x in src["base_fields"] if x in u["fields"]]
-            w.writerow([sid, src["type"], src["name"], "; ".join(fields), " | ".join(u["periods"]), ", ".join(u["rules"])])
+        w.writerow(["capture", "table_or_document", "source_id", "field", "data_type", "used_by",
+                     "extract_window", "periods_needed", "what_to_call_for", "bank_field_name", "captured_by_bank"])
+        for sid in ordered:
+            src, u = sources[sid], use[sid]
+            where = src.get("table") or src["name"]
+            for fld in [x for x in src["base_fields"] if x in u["fields"]]:
+                w.writerow([src["capture"], where, sid, fld, data_type(fld, src["capture"]),
+                            ", ".join(dict.fromkeys(u["fields"][fld])), extract_window(u["fperiods"][fld]), " | ".join(u["fperiods"][fld]), src["name"], "", ""])
     with open(folder / "coverage.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["paragraph", "covered_by", "no_test_reason"])
@@ -232,12 +278,31 @@ def build(folder: Path):
         out.append(f"- **Observation:** {expand(s['observation'], book)}")
         out.append("")
     out.append("## Indent: what to call for from the bank\n")
-    out.append("Built from the fields the rules above need. The same table is in indent.csv.\n")
-    out.append("| Source | Type | What to call for | Periods needed | Used by |")
+    out.append("Most evidence is called for as database extracts: one table per source, one row per record, with the "
+               "listed fields as columns. Registers are captured the same way. Documents are called for only for what "
+               "a bank does not keep in a database. indent.csv has one row per field, with its data type, the rules that "
+               "use it, and two blank columns for the bank: its own field name, and whether it captures the field. "
+               "A field the bank does not capture is tested from files or the physical register on a sample, or the "
+               "dependent test is marked Not verified.\n")
+    out.append("### A. Database tables\n")
+    out.append("| Table | Source | Fields | Extract window | Used by |")
     out.append("| --- | --- | --- | --- | --- |")
-    with open(folder / "indent.csv", encoding="utf-8") as f:
-        for row in list(csv.reader(f))[1:]:
-            out.append(f"| {row[0]} | {row[1]} | {md_escape(row[2])}. Fields: {md_escape(row[3])} | {md_escape(row[4])} | {md_escape(row[5])} |")
+    for sid in ordered:
+        src, u = sources[sid], use[sid]
+        if src["capture"] != "database":
+            continue
+        fields = [x for x in src["base_fields"] if x in u["fields"]]
+        out.append(f"| {src['table']} | {sid}: {md_escape(src['name'])} | {', '.join(fields)} | {extract_window(u['periods'])} | {', '.join(dict.fromkeys(u['rules']))} |")
+    out.append("")
+    out.append("### B. Documents (only what is not in a database)\n")
+    out.append("| Source | What to call for | What the inspector reads from it | Used by |")
+    out.append("| --- | --- | --- | --- |")
+    for sid in ordered:
+        src, u = sources[sid], use[sid]
+        if src["capture"] != "document":
+            continue
+        fields = [x for x in src["base_fields"] if x in u["fields"]]
+        out.append(f"| {sid} | {md_escape(src['name'])} | {', '.join(fields)} | {', '.join(dict.fromkeys(u['rules']))} |")
     out.append("")
     out.append("## Paragraph coverage\n")
     out.append("| Paragraph | Rules and scenarios | No test, because |")

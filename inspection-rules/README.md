@@ -16,11 +16,11 @@ inspection-rules/
   <risk-area>/
     <circular>/
       rulebook.yaml             the Direction (title, reference, date, amendments), outcomes, workflow, no-test paragraphs
-      sources.yaml              evidence sources the rules call for, with their fields
+      sources.yaml              evidence sources: database tables (CBS extracts and registers) or documents, with fields
       rules/NN-<chapter>.yaml   combined rules, one file per chapter
       scenarios.yaml            scenario-based rules that test two or more rules together
       rulebook.md               built: the readable rulebook
-      indent.csv                built: what to call for from the bank, with fields, periods and the rules that use each item
+      indent.csv                built: the indent, one row per field, database tables first, then documents
       coverage.csv              built: every paragraph of the Direction and the rules that cite it
 ```
 
@@ -30,6 +30,19 @@ area named after the circular, for example `operational-risk/kyc-master-directio
 | Risk area | Circulars |
 | --- | --- |
 | operational-risk | kyc-master-directions (R-KYC, S-KYC) |
+
+## Indent: database first
+
+Most evidence is called for as database extracts: one table per source (customer master, account master,
+transactions, KYC updation log, notice log, alert register, debit hold register and so on), one row per record,
+with the listed fields as columns. Registers are captured as tables too. Documents (policies, minutes, audit
+reports, agreements, letters, formats) are called for only for what a bank does not keep in a database.
+
+`indent.csv` has one row per field: capture (database or document), table, source, field, data type, the rules
+that use it, the extract window, and two blank columns for the bank to fill: its own field name, and whether it
+captures the field. A field the bank does not capture is tested from files or the physical register on a sample,
+or the tests that depend on it are marked Not verified. New rules add fields to `sources.yaml`; the indent is
+rebuilt from them.
 
 ## Rule IDs
 

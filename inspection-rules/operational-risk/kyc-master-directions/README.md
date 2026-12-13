@@ -4,7 +4,7 @@ Rulebook for the Reserve Bank of India (Urban Co-operative Banks – Know Your C
 
 Status: draft v1.0 for review by the inspecting officer. Approved approach from the sample of 14 Dec 2026: outcomes are Complied or Not complied only; every Not complied becomes a finding that the inspector validates before it becomes an observation; observation wording is provisional until the report format is shared.
 
-Read [rulebook.md](rulebook.md) for the full rules. Call for the items in [indent.csv](indent.csv). See [coverage.csv](coverage.csv) for which rule covers each paragraph. Edit the YAML files, then run `python3 inspection-rules/tools/build.py` to check and rebuild.
+Read [rulebook.md](rulebook.md) for the full rules. Call for the items in [indent.csv](indent.csv): one row per field, database tables first (29 tables), then the documents that are not kept in a database (8 kinds). See [coverage.csv](coverage.csv) for which rule covers each paragraph. Edit the YAML files, then run `python3 inspection-rules/tools/build.py` to check and rebuild.
 
 ## Combined rules
 

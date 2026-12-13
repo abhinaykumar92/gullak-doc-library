@@ -24,7 +24,7 @@ rules:
         fields: [txn_id, account_no, txn_date, amount, mode, counterparty_name, narration]
       - src: COM-AUTH
         fields: [authority, subject, sent_date, acknowledgement]
-    period: Records of the last 5 years (transactions), and of accounts closed in the last 5 years (identification)
+    period: Sample retrieval drill on transactions up to 5 years old and on accounts closed up to 5 years ago (no full extract needed)
     test: |
       1. Retrieval drill: ask for a random sample of transactions from 5 years ago and identification records of accounts closed 4 to 5 years ago; time the retrieval.
       2. Check the transaction record carries nature, amount, currency, date and both parties.
