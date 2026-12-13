@@ -1,0 +1,235 @@
+# Chapter III: Customer Acceptance Policy, in practice (the policy wording itself is tested in R-KYC-02)
+chapter: "III – Customer Acceptance Policy"
+rules:
+
+  - id: R-KYC-09
+    title: No account in an anonymous, fictitious or benami name
+    paras: ["16(1)"]
+    rule: >
+      No account may be held in an anonymous, fictitious or benami name. Every account holder must be a real,
+      identified person whose identity records are consistent with each other and unique to that person.
+    applies_to: All banks
+    test_type: [data]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_name, date_of_birth, pan, ovd_type, ovd_number_masked, aadhaar_reference, mobile_no, address_current]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, holder_role, open_date, status]
+    period: Accounts open on the reference date or opened during the inspection period
+    test: |
+      Flag a customer when any of these holds:
+      1. Name blank, one character, numeric only, or a placeholder (TEST, DUMMY, XXX, CASH, SUNDRY, UNKNOWN, NA, SELF).
+      2. The same PAN, OVD number or Aadhaar reference sits under two or more customers with different names.
+      3. Name and date of birth match another customer but the identity numbers differ.
+      4. No identity document at all (ovd_type, pan / form60 and aadhaar_reference all blank).
+      Verify a sample of flagged cases against the account opening form before counting.
+    not_complied_if:
+      - 1 or more confirmed cases.
+    observation: >
+      The bank was maintaining {n} account(s) in anonymous / fictitious / benami names (details in Annex {annex}),
+      in contravention of paragraph 16(1) of {MD}.
+
+  - id: R-KYC-10
+    title: CDD completed and mandatory documents obtained before an account is opened or operated (individuals)
+    paras: ["16(2)", "16(3)", "16(4)", "20(1)", "22", "75", "4(2)(v)"]
+    rule: >
+      The bank must complete CDD before it opens an account or allows any transaction. For an individual (and for
+      a beneficial owner, authorised signatory or power of attorney holder of an entity) it must hold: Aadhaar
+      number, proof of possession of Aadhaar, an OVD or equivalent e-document, or a KYC Identifier with consent;
+      and PAN, its equivalent e-document, or Form 60; and the mandatory information its own policy specifies.
+    applies_to: All banks; small accounts (R-KYC-28) and OTP e-KYC accounts (R-KYC-25) have their own conditions
+    test_type: [data]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, ovd_type, ovd_number_masked, aadhaar_reference, ckyc_identifier, pan, form60_flag, kyc_status, onboarding_date, occupation_or_business, annual_income, address_current]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, holder_role, open_date, account_type, status]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr]
+      - src: POL-KYC
+        fields: [policy_text]
+    period: Accounts opened during the inspection period; transactions during the inspection period
+    test: |
+      1. Population: individual customers (and individual signatories / POA holders) of accounts opened in the period, excluding small and OTP e-KYC accounts.
+      2. Exception A (identity): no Aadhaar number, proof of possession of Aadhaar, OVD / e-document or KYC Identifier on record.
+      3. Exception B (PAN): neither PAN, e-PAN nor Form 60 on record.
+      4. Exception C (policy fields): any field the bank's own policy lists as mandatory is blank (16(4)).
+      5. Exception D (operations): a transaction posted while kyc_status was incomplete.
+    not_complied_if:
+      - 1 or more exceptions in A to D.
+    observation: >
+      The bank had opened {n} account(s) during {period} without obtaining {missing_items} as part of the customer
+      due diligence procedure, and allowed transactions in {m} of them, in contravention of paragraphs 16(3), 22
+      {and_75} of {MD}.
+
+  - id: R-KYC-11
+    title: One customer, one UCIC, and UCIC for frequent walk-in customers
+    paras: ["16(6)", "69", "70"]
+    rule: >
+      Every individual customer, new and existing, must have one Unique Customer Identification Code, and CDD is
+      applied at that level. Walk-in or occasional customers who transact frequently must be identified and
+      allotted a UCIC.
+    applies_to: All banks
+    test_type: [data]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_name, cust_type, date_of_birth, pan, ovd_number_masked, aadhaar_reference, mobile_no]
+      - src: DUMP-REMIT
+        fields: [purchaser_name, purchaser_pan, id_document_ref, issue_date, amount, walk_in_flag]
+    period: Reference date (customer master); inspection period (walk-in transactions)
+    test: |
+      1. Individual customers with no cust_id on any account.
+      2. Duplicate UCICs: group individual customers by PAN, then Aadhaar reference / OVD number, then name with date of birth; any group with more than one cust_id.
+      3. Frequent walk-ins: group walk-in transactions by PAN or ID reference; a person with more transactions in the period than the bank's own threshold (where the bank has none, use the inspection default of 5, which the inspector can change) and no UCIC.
+    not_complied_if:
+      - Any case in step 1, 2 or 3.
+    observation: >
+      The bank had allotted multiple customer IDs (UCICs) to {n} individual customers (covering {m} customer IDs)
+      {and_walk_in}, in contravention of paragraphs 16(6) and 69 {and_70} of {MD}.
+
+  - id: R-KYC-12
+    title: CDD of every joint holder and every person acting on behalf of a customer
+    paras: ["16(7)", "16(8)"]
+    rule: >
+      CDD must be completed for every holder of a joint account and for every person who operates an account on
+      behalf of another (mandate holder, power of attorney holder, authorised signatory). The bank's policy must
+      say when a person may act for another, and actual cases must fall within it.
+    applies_to: All banks
+    test_type: [data]
+    sources:
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, holder_role, open_date, status]
+      - src: DUMP-CUST
+        fields: [cust_id, kyc_status, ovd_type, pan, form60_flag]
+      - src: POL-KYC
+        fields: [policy_text]
+    period: Accounts open on the reference date
+    test: |
+      1. Population: every holder or operator other than the first holder (holder_role joint, mandate, POA, signatory).
+      2. Exception: holder or operator with no cust_id, or kyc_status not complete, or no OVD and no PAN / Form 60.
+      3. Exception: operator role not among the circumstances in the policy (16(8)).
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      In {n} accounts, the customer due diligence procedure had not been followed for {m} joint account holder(s) /
+      person(s) authorised to act on behalf of the account holder, in contravention of paragraphs 16(7) and 16(8)
+      of {MD}.
+
+  - id: R-KYC-13
+    title: PAN verified from the issuing authority's database
+    paras: ["16(10)", "41(5)(ii)", "43(4)", "26(2)(xi)", "75"]
+    rule: >
+      Every PAN or e-PAN the bank obtains must be verified from the verification facility of the issuing
+      authority, at onboarding, at periodic updation, and in non-face-to-face and V-CIP onboarding.
+    applies_to: All banks
+    test_type: [data]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, pan, pan_verified_flag, pan_verified_date, onboarding_mode, onboarding_date]
+      - src: LOG-KYCUPD
+        fields: [cust_id, updation_date, pan_verified_date]
+    period: Customers onboarded or updated during the inspection period
+    test: |
+      1. Population: customers with a PAN on record onboarded or updated in the period.
+      2. Exception: PAN not verified, or verified after the account was operational.
+      3. Exception: PAN fails the format check (5 letters, 4 digits, 1 letter) or its 4th letter does not fit the customer type (P for individuals).
+      4. Exception: updation done in the period with no PAN verification date on or after the updation date.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank had not verified the PAN of {n} customers (out of {N} customers whose PAN was obtained during
+      {period}) from the verification facility of the issuing authority, in contravention of paragraph(s)
+      {paras_breached} of {MD}.
+
+  - id: R-KYC-14
+    title: Digital signature verified on equivalent e-documents
+    paras: ["16(11)", "22"]
+    rule: >
+      Where a customer gives an equivalent e-document (for example from DigiLocker), the bank must verify its
+      digital signature under the IT Act, 2000 and take a live photo of the customer.
+    applies_to: Banks that accept equivalent e-documents
+    test_type: [data, system]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, ovd_type, onboarding_mode, onboarding_date]
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value]
+    period: Customers onboarded during the inspection period
+    test: |
+      1. Population: customers whose identity / address document is an equivalent e-document.
+      2. Exception: no record of digital signature verification, or no live photo on record.
+      3. System: check the onboarding system rejects an e-document whose signature fails.
+    not_complied_if:
+      - 1 or more exceptions, or no signature verification facility.
+    observation: >
+      The bank had not verified the digital signature on the equivalent e-documents obtained from {n} customers,
+      in contravention of paragraphs 16(11) and 22 of {MD}.
+
+  - id: R-KYC-15
+    title: GST number verified where available
+    paras: ["16(12)"]
+    rule: >
+      Where GST details of a customer are available, the bank must verify the GST number from the issuing
+      authority's search or verification facility.
+    applies_to: Banks with customers whose GSTIN is on record
+    test_type: [data]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, pan, gstin, gstin_verified_flag]
+    period: Customers onboarded or updated during the inspection period
+    test: |
+      1. Population: customers with a GSTIN on record.
+      2. Exception: not verified; or GSTIN not 15 characters; or the PAN inside the GSTIN (characters 3 to 12) differs from the customer's PAN.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank had not verified the GST number of {n} customers from the verification facility of the issuing
+      authority, in contravention of paragraph 16(12) of {MD}.
+
+  - id: R-KYC-16
+    title: No denial of banking to disadvantaged persons; reasons recorded for every rejection
+    paras: ["17"]
+    rule: >
+      The bank must not reject an application for opening an account or for periodic updation of KYC without
+      application of mind, and the officer who rejects it must record the reasons. Rejections must not deny
+      access to financially or socially disadvantaged persons or persons with disabilities.
+    applies_to: All banks
+    test_type: [register]
+    sources:
+      - src: REG-REJECT
+        fields: [application_id, application_type, applicant_name, date, rejected_by, rejection_reason]
+    period: Inspection period
+    test: |
+      1. A rejection register exists (if not, Not complied).
+      2. Exception: reason blank or generic ("not eligible", "rejected", "as per policy"), or officer not named.
+      3. Exception: reason is disability, lack of a fixed income, or a document the Direction does not require.
+    not_complied_if:
+      - No register, or 1 or more exceptions.
+    observation: >
+      The bank had not recorded the reasons for rejection in {n} out of {N} applications for opening of accounts /
+      periodic updation of KYC rejected during {period}, in contravention of paragraph 17 of {MD}.
+
+  - id: R-KYC-17
+    title: STR considered where CDD could not be completed, and no tipping-off
+    paras: ["16(2)", "18"]
+    rule: >
+      Where an account was not opened because CDD could not be applied, the bank must consider filing an STR.
+      Where it suspects ML or TF and believes CDD would tip off the customer, it must not pursue CDD and must
+      file an STR with FIU-IND.
+    applies_to: All banks
+    test_type: [register]
+    sources:
+      - src: REG-REJECT
+        fields: [application_id, date, rejection_reason]
+      - src: REG-FIU
+        fields: [report_type, period_or_trigger_date, filing_date, accounts_covered]
+    period: Inspection period
+    test: |
+      1. Population: rejections where the reason is non-cooperation, unreliable documents or suspicion.
+      2. Exception: no record that an STR was considered (decision note), or suspicion recorded but no STR filed.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      In {n} cases where the bank could not apply the CDD measures / suspected money laundering, the bank neither
+      examined the need for nor filed a Suspicious Transaction Report with FIU-IND, in contravention of
+      paragraphs 16(2) and 18 of {MD}.

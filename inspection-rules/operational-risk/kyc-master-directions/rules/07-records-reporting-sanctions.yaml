@@ -1,0 +1,204 @@
+# Chapter VII: Record Management; Chapter VIII: Reporting to FIU-IND; Chapter IX: Sanctions and international obligations
+chapter: "VII – Record Management; VIII – Reporting to FIU-IND; IX – International obligations"
+rules:
+
+  - id: R-KYC-46
+    title: Transaction and identification records kept for five years and retrievable quickly
+    paras: ["49(1)", "49(2)", "49(3)", "49(4)", "49(5)", "49(6)", "49(7)", "73(2)(ii)(b)", "73(3)(iii)", "76(2)"]
+    rule: >
+      The bank must keep records of all transactions for at least five years from the transaction date, and
+      identification and address records (including updates, account files, correspondence and analysis) for at
+      least five years after the relationship ends. Records must allow any transaction to be reconstructed
+      (nature, amount and currency, date, parties), be kept in hard or soft form, and be retrievable quickly for
+      competent authorities. This includes wire transfer information and third-party product sales.
+    applies_to: All banks
+    test_type: [system, data]
+    sources:
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value, demo_date]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, status, close_date]
+      - src: DUMP-CUST
+        fields: [cust_id, ovd_type]
+      - src: DUMP-TXN
+        fields: [txn_id, account_no, txn_date, amount, mode, counterparty_name, narration]
+      - src: COM-AUTH
+        fields: [authority, subject, sent_date, acknowledgement]
+    period: Records of the last 5 years (transactions), and of accounts closed in the last 5 years (identification)
+    test: |
+      1. Retrieval drill: ask for a random sample of transactions from 5 years ago and identification records of accounts closed 4 to 5 years ago; time the retrieval.
+      2. Check the transaction record carries nature, amount, currency, date and both parties.
+      3. Exception: any sampled record not produced, or produced without the four elements.
+      4. Requests from competent authorities in the period answered late or not at all.
+    not_complied_if:
+      - 1 or more exceptions in steps 3 and 4.
+    observation: >
+      The bank could not produce the {record_type} in respect of {n} out of {N} sample cases called for, indicating
+      that records were not maintained / preserved as required under paragraph 49 of {MD}.
+
+  - id: R-KYC-47
+    title: Non-profit organisation customers registered on NITI Aayog DARPAN
+    paras: ["50", "4(1)(xiii)"]
+    rule: >
+      For every customer that is a non-profit organisation (charitable or religious trust or society, or section 8
+      company), the bank must ensure its details are on the DARPAN portal, register them itself if not, and keep
+      the record for five years after the relationship ends or the account is closed, whichever is later.
+    applies_to: Banks with NPO customers
+    test_type: [data]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, constitution, npo_flag, darpan_id]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, status, close_date]
+    period: NPO customers with accounts open at any time in the last 5 years
+    test: |
+      1. Population: NPO customers (by flag, constitution trust / society / section 8, or name keywords such as trust, foundation, samiti, mandir, masjid, church, educational society; verify).
+      2. Exception: no DARPAN ID on record.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank had not registered the details of {n} customers who are non-profit organisations on the DARPAN
+      portal of NITI Aayog, in contravention of paragraph 50 of {MD}.
+
+  - id: R-KYC-48
+    title: Reports to FIU-IND filed fully and on time, kept confidential, and no account restricted only because of an STR
+    paras: ["51", "52", "53"]
+    rule: >
+      The bank must furnish to FIU-IND the information in Rule 3 of the PML Rules (cash transaction reports,
+      suspicious transaction reports, counterfeit currency reports, non-profit organisation transaction reports
+      and cross-border wire transfer reports) within the time limits in Rule 8, using the FIU-IND formats and
+      utilities. Each day of delay is a separate violation. Reporting must be kept confidential, and the bank must
+      not restrict operations in an account merely because an STR was filed.
+    applies_to: All banks
+    test_type: [register, data]
+    sources:
+      - src: REG-FIU
+        fields: [report_type, period_or_trigger_date, suspicion_concluded_date, due_date, filing_date, ack_no, accounts_covered, rectification_date]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr, mode, counterparty_country]
+      - src: DUMP-ACCT
+        fields: [account_no, debit_hold_flag, freeze_flag, operation_ceased_flag]
+      - src: REG-ALERT
+        fields: [alert_id, closed_date, disposition, str_ref]
+    period: Inspection period, month by month
+    comparison: Count of CTRs and STRs per month against the same months last year
+    test: |
+      1. For each month, check a CTR was filed and record the days of delay against the Rule 8 time limit.
+      2. Re-perform CTR coverage: aggregate cash transactions per account per month against the Rule 3 threshold and find accounts missing from the CTR filed.
+      3. STRs: days from the date of concluding suspicion (alert disposition) to filing, against the Rule 8 limit.
+      4. NTR and CCR filed where the bank had NPO transactions or counterfeit notes.
+      5. Accounts restricted (hold, freeze, ceased) where the only reason on record is an STR.
+    not_complied_if:
+      - Any late or missing report, any account omitted from a CTR, or any account restricted only because of an STR.
+    observation:
+      delay: >
+        The bank delayed the filing of {n} {report_type}(s) with FIU-IND by {d1} to {d2} days during {period},
+        each day of delay constituting a separate violation, in contravention of paragraphs 51 and 53 of {MD}.
+      omission: >
+        The bank did not report {n} cash transactions aggregating ₹{amount} in its Cash Transaction Reports to
+        FIU-IND for {months}, in contravention of paragraph 51 of {MD}.
+      restriction: >
+        The bank restricted operations in {n} accounts merely on the basis of the STRs filed, in contravention of
+        paragraph 53 of {MD}.
+
+  - id: R-KYC-49
+    title: Customers and transactions screened against sanctions and designated lists, with lists checked daily
+    paras: ["16(9)", "55(1)", "55(2)", "56(2)", "56(3)", "56(6)", "57", "58", "73(3)(ii)"]
+    rule: >
+      The bank must not hold any account of a person or entity on the UNSC 1267 / 1989 / 2253 and 1988 lists, the
+      Schedules to the 2007 Order, the UAPA First and Fourth Schedules, the WMD designated list or the UNSCR 1718
+      list. It must check these lists daily for changes, screen every customer at onboarding and periodically
+      against the current lists, refuse transactions of designated persons, and not process cross-border
+      transactions of designated persons.
+    applies_to: All banks
+    test_type: [system, register, data]
+    sources:
+      - src: REG-SCREEN
+        fields: [list_name, list_version_date, list_downloaded_date, run_date, run_type, customers_screened, hits, hit_cust_id, disposition, disposed_by]
+      - src: DUMP-CUST
+        fields: [cust_id, cust_name, date_of_birth, nationality, onboarding_date, sanctions_screened_date]
+      - src: DUMP-WIRE
+        fields: [msg_ref, direction, domestic_or_cross_border, txn_date, originator_name, beneficiary_name]
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value, demo_date]
+    period: Inspection period, day by day
+    test: |
+      1. Screening tool covers every list named in paragraphs 55 to 58 (list the ones missing).
+      2. Days in the period with no list check; changes to a list taken into account more than one day late.
+      3. Customers onboarded with no screening on or before the onboarding date.
+      4. Customers not re-screened after a list update.
+      5. Re-run: screen the full customer master and the cross-border wire originators / beneficiaries against current lists; any unresolved match is reported at once.
+    not_complied_if:
+      - Any list missing, any day without a check, 1 or more cases in steps 3 and 4, or any true match in step 5.
+    observation:
+      coverage: >
+        The sanctions screening mechanism of the bank did not cover {lists_missing}, in contravention of
+        paragraph(s) {paras_breached} of {MD}.
+      not_daily: >
+        The bank did not verify the sanctions lists on a daily basis; no verification was carried out on {n} days
+        during {period}, in contravention of paragraphs 55(2) and 57 of {MD}.
+      not_screened: >
+        {n} customers onboarded during {period} were not screened against the sanctions lists before the
+        establishment of the relationship, in contravention of paragraphs 16(9) and 56(3) of {MD}.
+
+  - id: R-KYC-50
+    title: Matches reported and freeze / unfreeze orders under UAPA and WMD Act carried out without delay
+    paras: ["55(3)", "55(4)", "56(1)", "56(4)", "56(5)", "56(7)", "56(8)", "56(9)"]
+    rule: >
+      Accounts resembling listed persons must be reported to FIU-IND and the Ministry of Home Affairs. Freezing
+      under section 51A of UAPA must follow the Order of 2 February 2021. A WMD-list match must be reported at once
+      to the Central Nodal Officer (Director, FIU-IND) with copies to the State Nodal Officer and RBI; the person
+      must be stopped from transacting where there is reason to believe beyond doubt; freeze orders must be
+      carried out without delay; and unfreezing applications must be sent to the CNO within two working days.
+    applies_to: All banks (tested on cases in the period; Not applicable if there were no matches or orders)
+    test_type: [register]
+    sources:
+      - src: REG-SCREEN
+        fields: [hit_cust_id, disposition, reported_to, reported_date, run_date]
+      - src: REG-FREEZE
+        fields: [order_ref, order_date, authority, cust_id, account_no, action_taken, action_date, unfreeze_application_date, forwarded_to_cno_date]
+      - src: COM-AUTH
+        fields: [authority, subject, sent_date, reference_no]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr]
+    period: Inspection period
+    test: |
+      1. True or probable matches: reported to FIU-IND and MHA (UAPA) or the CNO, SNO and RBI (WMD); days taken.
+      2. Freeze orders: action date against order date; any debit after the order date.
+      3. Unfreeze applications: forwarded to the CNO within 2 working days.
+    not_complied_if:
+      - Any match not reported, any delay, or any debit after a freeze order.
+    observation: >
+      The bank {defect} in respect of {n} accounts resembling individuals / entities in the designated lists, in
+      contravention of paragraph(s) {paras_breached} of {MD}.
+
+  - id: R-KYC-51
+    title: Enhanced due diligence for persons from FATF-listed jurisdictions, and countermeasures applied
+    paras: ["59", "60"]
+    rule: >
+      Using FATF statements circulated by RBI and public information, the bank must identify customers and
+      transactions linked to jurisdictions that do not or insufficiently apply FATF Recommendations, apply
+      proportionate EDD, examine the background and purpose of such transactions, keep written findings for RBI
+      and other authorities, and apply countermeasures when called upon.
+    applies_to: All banks
+    test_type: [data, register]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, nationality, residence_country, risk_category]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, counterparty_country, mode]
+      - src: DUMP-WIRE
+        fields: [msg_ref, domestic_or_cross_border, txn_date, amount, originator_name, beneficiary_name]
+      - src: COM-AUTH
+        fields: [authority, subject, sent_date]
+    period: Inspection period; FATF lists current at each transaction date
+    test: |
+      1. Customers whose nationality or residence is a FATF-listed jurisdiction, and transactions with such jurisdictions.
+      2. Exception: customer not high risk or no EDD record.
+      3. Exception: transaction with no written examination of background and purpose.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank did not apply enhanced due diligence / examine the background and purpose of {n} transactions
+      aggregating ₹{amount} with persons from jurisdictions included in FATF statements, in contravention of
+      paragraph 60 of {MD}.

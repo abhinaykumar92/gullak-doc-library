@@ -1,0 +1,149 @@
+# Chapter IV: Risk Management (with paragraph 40 on periodic review), Chapter V: Customer Identification Procedure
+chapter: "IV – Risk Management; V – Customer Identification Procedure"
+rules:
+
+  - id: R-KYC-18
+    title: Every customer placed in a risk category using the prescribed parameters
+    paras: ["19(1)", "19(2)", "19(3)", "43(6)"]
+    rule: >
+      Every customer must be placed in the low, medium or high risk category. The category must be based on the
+      parameters in paragraph 19(3) (identity, social and financial status, nature of business and its location,
+      geography of customer and transactions, products, delivery channels, types of transactions). A customer who
+      meets the bank's own high-risk criteria must not be shown as low or medium risk, and customers onboarded
+      non-face-to-face (other than OTP e-KYC) must be high risk until verified face-to-face or by V-CIP.
+    applies_to: All banks
+    test_type: [policy, data]
+    sources:
+      - src: POL-KYC
+        fields: [policy_text]
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, constitution, occupation_or_business, annual_income, residence_country, nationality, pep_flag, npo_flag, onboarding_mode, risk_category, risk_category_date]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, product_code, status]
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value]
+    period: Reference date
+    test: |
+      1. Policy: the categorisation method names every 19(3) parameter. System: the CBS applies it (not a single default value for all).
+      2. Exception A: customer with an open account and risk_category blank or not L / M / H.
+      3. Exception B: customer meeting a high-risk criterion of the bank's own policy (for example PEP, NPO, listed businesses, high-risk countries, non-resident) but categorised L or M.
+      4. Exception C: customer onboarded non-face-to-face (CKYCR, DigiLocker, e-document; not OTP e-KYC) and not yet verified face-to-face or by V-CIP, but not categorised H.
+      5. Indicator: if almost all customers carry one category or the system default value, report the L / M / H distribution for the inspector to judge whether categorisation is mechanical.
+    not_complied_if:
+      - No defined method covering 19(3), or 1 or more exceptions in A to C.
+    observation:
+      not_categorised: >
+        The bank had not categorised {n} customers (out of {N}) into low, medium or high risk categories, in
+        contravention of paragraph 19(1) of {MD}.
+      wrong_category: >
+        {n} customers meeting the bank's own criteria for high-risk categorisation ({criteria}) were categorised as
+        low / medium risk, indicating that risk categorisation was not based on the parameters prescribed under
+        paragraph 19(3) of {MD}.
+      nftf_not_high: >
+        {n} customers onboarded in non-face-to-face mode were not categorised as high-risk customers, in
+        contravention of paragraph 43(6) of {MD}.
+
+  - id: R-KYC-19
+    title: Risk categorisation reviewed at least once in six months, with monitoring matched to risk
+    paras: ["40", "40(1)"]
+    rule: >
+      The bank must review the risk categorisation of accounts at least once every six months, decide whether
+      enhanced due diligence is needed, and monitor high-risk accounts more intensively than others.
+    applies_to: All banks
+    test_type: [system, data]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, risk_category, risk_category_date, risk_review_date]
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value]
+      - src: REG-ALERT
+        fields: [alert_id, scenario, cust_id, generated_date]
+    period: Last 2 half-years before the reference date
+    comparison: Risk category on the previous inspection reference date against now, to see if any customer ever moved
+    test: |
+      1. A system or process for six-monthly review exists (demo or review reports).
+      2. Exception: customer whose last risk review date is more than 6 months before the reference date.
+      3. Exception: no customer changed category in 12 months (review not effective); report as a single exception.
+      4. Check that alert scenarios or thresholds are stricter for high-risk accounts than for others.
+    not_complied_if:
+      - No periodic review system, 1 or more exceptions in step 2, or step 3 or 4 fails.
+    observation: >
+      The bank had not reviewed the risk categorisation of {n} customer accounts (out of {N}) during the six
+      months preceding {date}, in contravention of paragraph 40(1) of {MD}.
+
+  - id: R-KYC-20
+    title: Risk category kept confidential from the customer
+    paras: ["19(4)"]
+    rule: >
+      The bank must not reveal a customer's risk category, or the reasons for it, to the customer.
+    applies_to: All banks
+    test_type: [process]
+    sources:
+      - src: INFO-FORMS
+        fields: [format_name, version_date, sample_copy]
+    period: Formats in use on the reference date
+    test: |
+      1. Inspect passbook, statement, mobile and internet banking screens, letters and SMS templates.
+      2. Exception: any customer-facing output that shows the risk category or the reason for it.
+    not_complied_if:
+      - Any exception.
+    observation: >
+      The bank disclosed the risk categorisation of its customers through {channel}, in contravention of
+      paragraph 19(4) of {MD}.
+
+  - id: R-KYC-21
+    title: Customers identified for walk-in, non-account and structured transactions of ₹50,000 and above
+    paras: ["20(2)", "20(3)", "20(4)", "20(5)", "20(6)", "73(2)(i)(b)", "76(1)"]
+    rule: >
+      The bank must identify the customer for any walk-in transaction of ₹50,000 or more (single or connected),
+      for any international money transfer for a non-account holder, for sale of its own or third-party products,
+      card dues or prepaid / travel card loading above ₹50,000, and whenever it doubts earlier identification
+      data. Where a customer appears to split transactions below ₹50,000 to avoid identification, the bank must
+      identify the customer.
+    applies_to: All banks
+    test_type: [data]
+    sources:
+      - src: DUMP-REMIT
+        fields: [instrument_type, issue_date, amount, purchaser_name, purchaser_pan, payment_mode, walk_in_flag, id_document_ref]
+      - src: REG-TPP
+        fields: [sale_date, product, customer_type, cust_id_or_walk_in_id, amount, pan]
+      - src: DUMP-WIRE
+        fields: [txn_date, amount, originator_name, originator_account, originator_address_or_id, domestic_or_cross_border]
+    period: Inspection period
+    test: |
+      1. Walk-in transactions of ₹50,000 or more with no identification record.
+      2. Connected walk-in transactions: same purchaser (name + PAN / phone / ID) on the same or consecutive days adding up to ₹50,000 or more, each below ₹50,000, with no identification.
+      3. Cross-border transfers for non-account holders with no identification.
+      4. Product sales above ₹50,000 with no identification.
+    not_complied_if:
+      - 1 or more cases.
+    observation: >
+      The bank had undertaken {n} transactions aggregating ₹{amount} for walk-in customers, each / together
+      amounting to ₹50,000 and above (including {m} cases of transactions apparently structured below ₹50,000),
+      without identifying the customers, in contravention of paragraph(s) {paras_breached} of {MD}.
+
+  - id: R-KYC-22
+    title: Reliance on CDD by a third party or intermediary only within the conditions
+    paras: ["21", "45(5)", "45(6)"]
+    rule: >
+      Where the bank relies on CDD done by a third party or professional intermediary, it must obtain the CDD
+      records at once (from the third party or CKYCR), be satisfied the third party will give documents on
+      request, ensure the third party is regulated and has CDD and record-keeping measures, and ensure it is not
+      based in a high-risk jurisdiction. The bank remains responsible for CDD and any EDD.
+    applies_to: Banks that rely on third-party CDD
+    test_type: [register]
+    sources:
+      - src: REG-RELIANCE
+        fields: [cust_id, third_party_name, third_party_regulator, third_party_country, records_obtained_date]
+      - src: DUMP-CUST
+        fields: [cust_id, onboarding_date, onboarding_mode]
+    period: Inspection period
+    test: |
+      1. Population: customers onboarded relying on third-party CDD.
+      2. Exception: records obtained after the onboarding date or not at all.
+      3. Exception: third party not regulated, or located in a FATF-listed jurisdiction.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      In {n} cases, the bank relied on customer due diligence done by third parties without {condition_failed},
+      in contravention of paragraph 21 of {MD}.

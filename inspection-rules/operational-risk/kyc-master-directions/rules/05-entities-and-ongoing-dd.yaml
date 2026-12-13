@@ -1,0 +1,317 @@
+# Chapter VI B to E: proprietary firms, legal entities, beneficial owners, ongoing due diligence and periodic updation
+chapter: "VI B-E – Proprietary firms, Legal Entities, Beneficial Owner, On-going Due Diligence"
+rules:
+
+  - id: R-KYC-30
+    title: Sole proprietary firm accounts have the proprietor's CDD and two activity proofs
+    paras: ["29", "30", "31"]
+    rule: >
+      For a sole proprietary firm the bank must do CDD of the proprietor and obtain two of the activity proofs in
+      paragraph 30 in the firm's name. Only one proof is acceptable where the bank is satisfied two cannot be
+      given, and then it must carry out and record a contact point verification of the business at its address.
+    applies_to: Banks with proprietary firm accounts
+    test_type: [data]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, constitution, kyc_status, ovd_type, pan]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, holder_role, open_date]
+      - src: INFO-FORMS
+        fields: [format_name, sample_copy]
+    period: Accounts opened during the inspection period (all, or a sample of document files)
+    test: |
+      1. Population: accounts with constitution sole proprietorship.
+      2. Exception: proprietor not linked as a customer with complete CDD.
+      3. Exception: fewer than two activity proofs, and for one proof, no contact point verification record.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      In {n} accounts of sole proprietary firms, the bank {defect} (two proofs of business / activity not
+      obtained and no contact point verification carried out in {m} cases), in contravention of paragraphs 29 to
+      31 of {MD}.
+
+  - id: R-KYC-31
+    title: Legal entity accounts have the prescribed certified documents
+    paras: ["32", "33", "34", "35", "36"]
+    rule: >
+      For a company, partnership firm, trust, unincorporated association or other juridical person, the bank must
+      obtain the certified documents paragraphs 32 to 36 list for that constitution, including PAN (or Form 60
+      where allowed), the authority to transact and CDD of the persons who transact for it. Trustees must disclose
+      their status.
+    applies_to: Banks with non-individual customers
+    test_type: [data]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, constitution, pan, form60_flag, address_current, kyc_status]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, holder_role, open_date]
+      - src: INFO-FORMS
+        fields: [format_name, sample_copy]
+    period: Accounts opened during the inspection period; document check on a sample of files
+    test: |
+      1. Build a document checklist for each constitution from paragraphs 32 (company), 33 (partnership), 34 (trust), 35 (association / body of individuals), 36 (other juridical persons).
+      2. Exception: entity with no PAN (or Form 60 where the paragraph allows it).
+      3. Exception: no authorised signatory / POA holder linked with complete CDD.
+      4. Sample of files: any listed document missing.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank had opened {n} accounts of legal entities without obtaining {missing_documents}, in contravention
+      of paragraph(s) {paras_breached} of {MD}.
+
+  - id: R-KYC-32
+    title: Beneficial owners of legal persons identified and verified
+    paras: ["37", "4(1)(iv)", "45(4)"]
+    rule: >
+      For every customer that is not a natural person, the bank must identify the beneficial owners using the
+      thresholds in paragraph 4(1)(iv) (more than 10% for companies and partnerships, more than 15% for
+      associations, settlor / trustee / 10% beneficiaries for trusts, or the senior managing official where no
+      one qualifies) and take reasonable steps to verify their identity. Listed entities and their subsidiaries
+      are exempt. For trust, nominee or fiduciary accounts, the persons on whose behalf the customer acts must be
+      identified. Beneficial owners behind intermediary sub-accounts or co-mingled funds must be identified.
+    applies_to: Banks with non-individual customers
+    test_type: [data]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, constitution, kyc_status]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, holder_role]
+      - src: REG-RELIANCE
+        fields: [cust_id, account_type, sub_account_bo_identified]
+    period: Non-individual customers with accounts open on the reference date
+    test: |
+      1. Population: non-individual customers that are not listed entities or their subsidiaries.
+      2. Exception: no beneficial owner linked (holder_role BO), and no senior managing official recorded.
+      3. Exception: beneficial owner linked but without complete CDD.
+      4. Intermediary / pooled accounts where beneficial owners of sub-accounts are not identified.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank had not identified / verified the beneficial owners in respect of {n} accounts of legal entities
+      (out of {N}), in contravention of paragraph 37 of {MD}.
+
+  - id: R-KYC-33
+    title: Ongoing due diligence through a transaction monitoring system that covers the mandated patterns
+    paras: ["38", "39", "54"]
+    rule: >
+      The bank must monitor transactions against its knowledge of the customer, business, risk profile and source
+      of funds, through software that generates alerts when transactions do not fit the customer's risk category
+      and profile. Monitoring must at least cover: large and complex transactions (including RTGS) with unusual
+      patterns; transactions above thresholds set for account categories; high turnover inconsistent with the
+      balance; and third-party cheques or drafts deposited in existing or new accounts followed by large cash
+      withdrawals. Alerts must be reviewed and closed with reasons.
+    applies_to: All banks
+    test_type: [system, register, data]
+    sources:
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value, demo_date]
+      - src: REG-ALERT
+        fields: [alert_id, scenario, account_no, cust_id, generated_date, reviewed_by, closed_date, disposition, rationale, str_ref]
+      - src: DUMP-TXN
+        fields: [txn_id, account_no, txn_date, amount, dr_cr, mode, channel, instrument_no, counterparty_name]
+      - src: DUMP-CUST
+        fields: [cust_id, risk_category, occupation_or_business, annual_income]
+    period: Inspection period
+    comparison: Alerts per month in the period, and against the previous year, to see if monitoring is live
+    test: |
+      1. Software in use; list its scenarios. Each of the four patterns in 39(1) to (4) has at least one scenario. Thresholds depend on risk category / profile.
+      2. Alerts generated in the period (none at all means monitoring is not working).
+      3. Alerts open beyond the bank's own closure timeline, or closed with no rationale.
+      4. Re-perform: run the four patterns on the transaction dump (see scenario rules) and count accounts that should have raised an alert but did not.
+    not_complied_if:
+      - No software, a pattern not covered, no alerts in the period, or 1 or more cases in steps 3 and 4.
+    observation:
+      system_gap: >
+        The transaction monitoring system of the bank did not generate alerts for {patterns_missing}, in
+        contravention of paragraphs 39 and 54 of {MD}.
+      not_monitored: >
+        The bank did not monitor {n} accounts in which {pattern} was observed (aggregating ₹{amount}), as the same
+        were not captured by its transaction monitoring system, in contravention of paragraphs 38 and 39 of {MD}.
+      alerts_pending: >
+        {n} alerts generated by the AML system during {period} were pending / closed without recording the
+        rationale, indicating ineffective ongoing due diligence, in contravention of paragraph 38 of {MD}.
+
+  - id: R-KYC-34
+    title: Accounts of marketing and multi-level marketing firms closely monitored and red flags reported
+    paras: ["40(2)"]
+    rule: >
+      The bank must closely monitor accounts of marketing firms, especially MLM companies. Where a company seeks a
+      large number of cheque books, receives many small deposits (mostly cash) across the country into one
+      account, or issues many cheques of similar amounts or dates, the bank must immediately report it to RBI and
+      FIU-IND.
+    applies_to: Banks with accounts of marketing / MLM firms
+    test_type: [data, register]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, occupation_or_business]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr, mode, instrument_no, channel]
+      - src: COM-AUTH
+        fields: [authority, subject, sent_date]
+    period: Inspection period
+    test: |
+      1. Population: customers whose business is marketing, direct selling or MLM.
+      2. Red flags: cheque books issued well above peers; many small cash credits from many branches / places; many cheques of similar amount or date.
+      3. Exception: red flag present but no report to RBI and FIU-IND, or account not under close monitoring.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank did not report to RBI and FIU-IND {n} accounts of marketing / MLM firms in which {red_flag} was
+      observed, in contravention of paragraph 40(2) of {MD}.
+
+  - id: R-KYC-35
+    title: Periodic updation of KYC within the mandated periodicity
+    paras: ["41(1)", "41(2)"]
+    rule: >
+      The bank must update KYC at least once in 2 years for high-risk, 8 years for medium-risk and 10 years for
+      low-risk customers, counted from account opening or the last updation, and document this periodicity in its
+      Board-approved policy. For a low-risk individual whose updation falls due, the bank must allow transactions
+      and complete updation within one year of the due date or by 30 June 2026, whichever is later, and keep the
+      account under regular monitoring.
+    applies_to: All banks
+    test_type: [data, policy]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, risk_category, last_kyc_update_date, onboarding_date]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, open_date, status]
+      - src: LOG-KYCUPD
+        fields: [cust_id, updation_date, due_date]
+      - src: POL-KYC
+        fields: [policy_text]
+    period: As on the reference date
+    comparison: Overdue count against the previous inspection reference date, by risk category
+    test: |
+      1. Base date = last updation date, or the earliest open date of the customer's accounts if never updated.
+      2. Due date = base date + 2 years (H), 8 years (M) or 10 years (L), or the shorter period in the bank's policy.
+      3. Overdue when the reference date is after the due date.
+      4. Low-risk individuals: count as a breach only when the reference date is after the later of (due date + 1 year) and 30 June 2026.
+      5. Report counts and outstanding balances for H, M and L separately, the oldest overdue case, and branch-wise pendency.
+    not_complied_if:
+      - 1 or more overdue customers, or periodicity not documented in the policy.
+    observation: >
+      The bank had not carried out periodic updation of KYC in respect of {n_H} high-risk customers (out of {N_H}),
+      {n_M} medium-risk customers (out of {N_M}) and {n_L} low-risk customers (out of {N_L}) within the mandated
+      periodicity of two, eight and ten years respectively, as on {date}, in contravention of paragraph 41(1) of
+      {MD}. In {n_old} cases, the updation was overdue by more than {k} years.
+
+  - id: R-KYC-36
+    title: Updation of individual customers done by the prescribed method and recorded
+    paras: ["41(3)", "41(5)(i)", "41(5)(iii)", "64(9)"]
+    rule: >
+      For individuals with no change, a self-declaration through a registered channel is enough. For a change of
+      address only, the new address must be confirmed positively within two months. BC-collected declarations
+      must be recorded electronically and acknowledged. On a minor becoming major, a fresh photo and current-
+      standard CDD documents are needed. Where e-KYC is used for updation, the Aadhaar-authenticating mobile must
+      match the mobile in the customer profile. In every updation the bank must hold documents to current CDD
+      standards (fresh KYC if documents have expired), acknowledge receipt with the date, update records
+      promptly, and send the customer an intimation with the date of updation.
+    applies_to: All banks
+    test_type: [data]
+    sources:
+      - src: LOG-KYCUPD
+        fields: [cust_id, updation_date, mode, channel, change_type, self_declaration_ref, documents_obtained, ack_given_date, intimation_sent_date, address_verified_date, processed_by]
+      - src: DUMP-CUST
+        fields: [cust_id, date_of_birth, minor_flag, ovd_type, ovd_expiry_date, mobile_no]
+    period: Updations done during the inspection period
+    test: |
+      1. Address-change updations with no positive confirmation, or confirmation more than 2 months after the declaration.
+      2. Updations with no acknowledgement date, or no intimation to the customer with the updation date.
+      3. Updations where the OVD on record had expired but no fresh onboarding-level KYC was done.
+      4. Customers who turned 18 before the reference date, account opened as minor, with no fresh photo / CDD after turning major.
+      5. e-KYC updations where the authenticating mobile differs from the profile mobile.
+      6. Self-declarations received through BCs not recorded in the bank's system.
+    not_complied_if:
+      - 1 or more cases in steps 1 to 6.
+    observation: >
+      In {n} cases of updation / periodic updation of KYC carried out during {period}, the bank {defect}, in
+      contravention of paragraph(s) {paras_breached} of {MD}.
+
+  - id: R-KYC-37
+    title: Updation of non-individual customers, with beneficial ownership refreshed
+    paras: ["41(4)"]
+    rule: >
+      For a legal entity with no change, the bank must obtain a self-declaration from an authorised official or a
+      board resolution and confirm that beneficial ownership information is accurate and current. Where there is
+      any change, the bank must redo KYC as for onboarding a new legal entity.
+    applies_to: Banks with non-individual customers
+    test_type: [data]
+    sources:
+      - src: LOG-KYCUPD
+        fields: [cust_id, updation_date, change_type, self_declaration_ref, documents_obtained]
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, constitution]
+    period: Updations done during the inspection period
+    test: |
+      1. Population: updations of non-individual customers.
+      2. Exception: no self-declaration or resolution; no record that beneficial ownership was checked.
+      3. Exception: change recorded but onboarding-level documents not obtained.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      In {n} cases of periodic updation of KYC of legal entity customers, the bank did not {defect}, in
+      contravention of paragraph 41(4) of {MD}.
+
+  - id: R-KYC-38
+    title: Advance intimations and reminders sent for periodic updation, and customers told to report changes
+    paras: ["41(6)", "41(7)"]
+    rule: >
+      Before the KYC due date the bank must send at least three advance intimations, at least one by letter.
+      After the due date, for customers who have not complied, it must send at least three reminders, at least
+      one by letter. Each must be recorded against the customer in the bank's system. This applies from
+      1 January 2026 at the latest. The bank must also advise customers to submit updated documents within 30
+      days of any change.
+    applies_to: All banks
+    test_type: [data, register]
+    sources:
+      - src: REG-NOTICE
+        fields: [cust_id, notice_kind, channel, sent_date, kyc_due_date, delivery_status, letter_dispatch_ref]
+      - src: DUMP-CUST
+        fields: [cust_id, risk_category, last_kyc_update_date]
+      - src: INFO-FORMS
+        fields: [format_name, sample_copy]
+    period: Customers whose KYC fell due on or after 1 January 2026, up to the reference date
+    test: |
+      1. Population: customers with a due date (as in R-KYC-35) from 1 January 2026 to the reference date.
+      2. Advance: count intimations sent before the due date; exception if fewer than 3, or none by letter.
+      3. Reminders: for customers still not updated after the due date, count reminders after it; exception if fewer than 3, or none by letter (allow reasonable time after the due date before counting).
+      4. Exception: notices not recorded in the system (only a bulk SMS file or no customer-level record).
+      5. Check account opening forms or customer communications contain the 30-day advice (41(6)).
+    not_complied_if:
+      - 1 or more customers in steps 2 to 4, or no 30-day advice.
+    observation: >
+      The bank had not issued the requisite advance intimations / reminders, including at least one by letter, to
+      {n} customers (out of {N}) whose periodic updation of KYC fell due between {from} and {to}, in
+      contravention of paragraph 41(7) of {MD}.
+
+  - id: R-KYC-39
+    title: PAN or Form 60 obtained from existing customers, with notice before ceasing operations
+    paras: ["42"]
+    rule: >
+      Existing customers must give PAN, e-PAN or Form 60 by the date the Central Government notifies; otherwise
+      the bank must temporarily cease operations (loan accounts: credits only) until they do. Before ceasing, the
+      bank must give an accessible notice and a hearing. Customers unable to comply due to illness, injury or
+      infirmity get the relaxation in the policy with enhanced monitoring. Customers who refuse in writing must
+      have their accounts closed after identification and settlement.
+    applies_to: All banks, from the date notified by the Central Government
+    test_type: [data]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, pan, form60_flag, risk_category]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, account_type, status, operation_ceased_flag, close_date, close_reason]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr]
+      - src: COM-AUTH
+        fields: [subject, sent_date]
+    period: Inspection period, after the notified date
+    test: |
+      1. Population: customers with neither PAN nor Form 60 after the notified date.
+      2. Exception: operations not ceased (debits in deposit accounts, debits in loan accounts), unless covered by the policy relaxation.
+      3. Exception: operations ceased with no prior notice and hearing record.
+      4. Exception: relaxation accounts not under enhanced monitoring.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank allowed operations in {n} accounts of existing customers who had not submitted PAN / Form No. 60
+      by the notified date, in contravention of paragraph 42 of {MD}.

@@ -1,0 +1,233 @@
+# Chapter VI A: CDD for individuals (Aadhaar, digital KYC, OTP e-KYC, V-CIP, small accounts, branch transfer)
+chapter: "VI A – CDD Procedure in case of Individuals"
+rules:
+
+  - id: R-KYC-23
+    title: Aadhaar used lawfully (authentication, offline verification, redaction and the exception database)
+    paras: ["22", "26(2)(vii)"]
+    rule: >
+      Where a customer gives an Aadhaar number, the bank must authenticate it through UIDAI e-KYC. Where proof of
+      possession of Aadhaar is given and offline verification is possible, the bank must carry it out; otherwise
+      it must use digital KYC. Where authentication is not required, the Aadhaar number must be redacted or
+      blacked out. Every case of exception handling for beneficiaries who cannot complete e-KYC must be done by a
+      bank official, recorded in a centralised exception database, and covered by concurrent audit.
+    applies_to: All banks
+    test_type: [data, register]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, aadhaar_reference, ovd_type, onboarding_mode, onboarding_date]
+      - src: REG-EXCEPT
+        fields: [cust_id, exception_date, grounds, method_used, authorising_official, concurrent_audit_date]
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value]
+    period: Customers onboarded during the inspection period
+    test: |
+      1. Customers with an Aadhaar number on record and no e-KYC authentication reference.
+      2. Proof of possession of Aadhaar accepted with no offline verification and no digital KYC record.
+      3. Full 12-digit Aadhaar numbers stored in CBS fields or document images where authentication was not required (scan text fields for 12-digit patterns; sample images).
+      4. Exception database exists; each exception case has grounds, customer details and authorising official, and was covered by concurrent audit.
+    not_complied_if:
+      - 1 or more cases in steps 1 to 3, or step 4 fails.
+    observation:
+      not_authenticated: >
+        The bank had not carried out authentication of the Aadhaar number of {n} customers using UIDAI's e-KYC
+        authentication facility / offline verification, in contravention of paragraph 22 of {MD}.
+      not_redacted: >
+        The bank was storing the full Aadhaar number of {n} customers in its records without redaction, though
+        authentication was not required, in contravention of Explanation 1 to paragraph 22 of {MD}.
+      exception_db: >
+        The bank had not recorded {n} cases of exception handling in a centralised exception database / had not
+        subjected them to concurrent audit, in contravention of paragraph 22 of {MD}.
+
+  - id: R-KYC-24
+    title: Digital KYC done only through the bank's controlled application, with the prescribed safeguards
+    paras: ["23"]
+    rule: >
+      Digital KYC must be done only through the bank's authenticated application with controlled access. The live
+      photo must be watermarked (CAF number, GPS, officer name and code, date and time). The customer signs by an
+      OTP sent to the customer's own mobile, never the officer's. The officer gives an OTP-verified declaration,
+      checks the CAF against the documents, digitally signs it, and uploads the signed CAF.
+    applies_to: Banks that use digital KYC
+    test_type: [system, data]
+    sources:
+      - src: LOG-DKYC
+        fields: [caf_no, cust_id, officer_id, gps, capture_timestamp, customer_otp_mobile, officer_mobile, officer_declaration_otp_time, activation_officer, activation_date, transaction_ref_id]
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value, demo_date]
+      - src: DUMP-CUST
+        fields: [cust_id, mobile_no, staff_flag]
+    period: Inspection period
+    test: |
+      1. System demo: login-id plus password or OTP access; live capture only (no upload of saved photos); watermark fields present.
+      2. Exception A: customer OTP sent to a mobile number registered to a bank officer or staff member (match against staff mobile list).
+      3. Exception B: CAF with no officer declaration OTP, no GPS or no watermark.
+      4. Exception C: account activated by the same officer who captured the KYC (no activation request to a separate officer), or before the CAF was signed and uploaded.
+      5. Where a relative's mobile was used, check it is noted on the CAF.
+    not_complied_if:
+      - Step 1 fails, or 1 or more exceptions.
+    observation: >
+      In {n} cases of digital KYC, {defect} (for instance, the OTP for customer signature was sent to the mobile
+      number of the bank's authorised officer in {m} cases), in contravention of paragraph 23 of {MD}.
+
+  - id: R-KYC-25
+    title: Aadhaar OTP e-KYC (non-face-to-face) accounts kept within limits and converted within one year
+    paras: ["24"]
+    rule: >
+      Accounts opened by Aadhaar OTP e-KYC in non-face-to-face mode need the customer's specific consent and a
+      declaration that no other such account exists with any RE. Aggregate deposit balance must not exceed ₹1
+      lakh and aggregate credits in a financial year must not exceed ₹2 lakh. Only term loans up to ₹50,000 in a
+      year are allowed. Full CDD (paragraph 22 or V-CIP) must be done within one year; otherwise deposit accounts
+      are closed and loan accounts get no further debits. CKYCR uploads must flag such accounts, and the bank must
+      have alerts for breaches.
+    applies_to: Banks that open accounts by Aadhaar OTP e-KYC
+    test_type: [data, system]
+    sources:
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, account_type, onboarding_mode, open_date, status, balance, sanction_amount, close_date, operation_ceased_flag]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr]
+      - src: DUMP-CUST
+        fields: [cust_id, onboarding_mode, last_kyc_update_date]
+      - src: LOG-CKYC
+        fields: [cust_id, upload_date, nftf_otp_flag]
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value]
+    period: Inspection period, and the last 2 financial years for the credit limit
+    test: |
+      1. Population: customers with any account opened by OTP e-KYC, non-face-to-face.
+      2. Balance: sum of deposit balances per customer above ₹1,00,000 on any day, and operations not ceased.
+      3. Credits: sum of credits across deposit accounts per customer per financial year above ₹2,00,000.
+      4. Loans: any non-term loan, or term loans sanctioned above ₹50,000 in a year.
+      5. One year: accounts older than one year with no full CDD; deposit account not closed, or loan account allowed a debit.
+      6. Consent and no-other-account declaration missing; CKYCR upload without the OTP e-KYC flag.
+      7. System: alerts exist for these limits.
+    not_complied_if:
+      - 1 or more cases in steps 2 to 6, or no alert system (step 7).
+    observation: >
+      In {n} accounts opened using Aadhaar OTP based e-KYC in non-face-to-face mode, the bank {breach} (balance /
+      credit limits breached in {a} accounts; accounts continued beyond one year without CDD in {b} accounts),
+      in contravention of paragraph 24 of {MD}.
+
+  - id: R-KYC-26
+    title: V-CIP infrastructure meets the minimum standards
+    paras: ["25", "26(1)"]
+    rule: >
+      If the bank uses V-CIP, the infrastructure must be housed in its own premises and network, with any cloud
+      data owned by the bank and transferred to its servers at once; end-to-end encryption; consent recorded
+      alteration-proof; no connections from outside India or spoofed IPs; GPS, date and time on recordings;
+      liveness and face-match; regular updates after forged identity cases (reported as cyber events); VAPT and
+      security audit by CERT-In empanelled auditors, and functional testing, before roll-out and periodically,
+      with critical gaps closed first.
+    applies_to: Banks that use V-CIP
+    test_type: [system, policy]
+    sources:
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value, demo_date]
+      - src: AUD
+        fields: [report_type, period_covered, auditor, date, kyc_findings, compliance_status]
+      - src: AGR
+        fields: [counterparty, agreement_type, data_ownership_clause, date]
+    period: Since V-CIP was rolled out; tests in the last 12 months
+    test: |
+      1. Hosting and network: in-house; cloud contract gives data ownership to the bank and immediate transfer.
+      2. VAPT and security audit by a CERT-In empanelled auditor before roll-out and at the periodicity the bank's policy sets; critical gaps closed before go-live.
+      3. Functional and performance testing of the application and APIs before go-live.
+      4. Demo: IP geo-fencing, GPS and time stamp on video, liveness and face-match.
+      5. Forged identity cases detected through V-CIP reported as cyber events.
+    not_complied_if:
+      - Any of steps 1 to 5 fails.
+    observation: >
+      The V-CIP infrastructure of the bank did not meet the minimum standards in that {defect}, in contravention
+      of paragraph 26(1) of {MD}.
+
+  - id: R-KYC-27
+    title: V-CIP sessions follow the procedure, and records are kept in India
+    paras: ["26(2)", "26(3)"]
+    rule: >
+      Each V-CIP must follow the bank's SOP and be done by trained officials. Aadhaar XML / QR must not be older
+      than three working days, the video must be within three working days of obtaining identity data, a clear
+      PAN image must be captured and PAN verified (no printed e-documents), prompting must lead to rejection, and
+      BC assistance must be recorded. Accounts opened by V-CIP become operational only after concurrent audit.
+      Recordings and data must be stored in India with activity logs.
+    applies_to: Banks that use V-CIP
+    test_type: [data, policy]
+    sources:
+      - src: LOG-VCIP
+        fields: [session_id, cust_id, official_id, session_date, id_method, aadhaar_xml_or_qr_date, ckyc_download_date, pan_image_flag, pan_verified_flag, bc_assisted_flag, bc_id, result, concurrent_audit_date, account_activation_date, storage_location]
+      - src: POL-OTHER
+        fields: [policy_name, policy_text, approval_date]
+      - src: REG-HR
+        fields: [employee_id, role, training_course, training_date]
+    period: Inspection period
+    test: |
+      1. SOP for V-CIP exists; officials who ran sessions are trained.
+      2. Aadhaar XML / QR date more than 3 working days before the session.
+      3. Session more than 3 working days after identity data was obtained (CKYCR / Aadhaar / e-document).
+      4. No PAN image (unless e-PAN) or PAN not verified.
+      5. Account activated before the concurrent audit date, or no concurrent audit.
+      6. BC-assisted sessions without BC details.
+      7. Recordings stored outside India, or no activity log.
+    not_complied_if:
+      - Step 1 fails, or 1 or more cases in steps 2 to 7.
+    observation: >
+      In {n} accounts opened through V-CIP, the bank {defect} (for instance, {m} accounts were made operational
+      before concurrent audit), in contravention of paragraph 26(2) of {MD}.
+
+  - id: R-KYC-28
+    title: Small accounts operated within limits and conditions
+    paras: ["27", "4(1)(xix)"]
+    rule: >
+      Small accounts are savings accounts with aggregate credits up to ₹1 lakh a financial year, withdrawals and
+      transfers up to ₹10,000 a month, and balance up to ₹50,000 (Government grants, welfare benefits and
+      procurement payments excluded from the balance limit). They need a self-attested photo and a designated
+      officer's certificate, may be opened only at CBS-linked branches, may run 12 months (another 12 months if
+      the holder shows an OVD application), must not receive foreign remittances until full CDD, and need full CDD
+      on suspicion. The bank must check limits before allowing each transaction.
+    applies_to: Banks that open small accounts
+    test_type: [data, system]
+    sources:
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, product_code, account_type, branch_code, open_date, status, balance]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr, mode, counterparty_country, narration]
+      - src: DUMP-CUST
+        fields: [cust_id, kyc_status, ovd_type]
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value]
+    period: Inspection period, by financial year and by month
+    test: |
+      1. Population: accounts with the small account product code.
+      2. Credits above ₹1,00,000 in a financial year; debits above ₹10,000 in a calendar month; balance above ₹50,000 on any day (excluding Government grant / welfare / procurement credits).
+      3. Foreign remittance credited.
+      4. Still operational more than 12 months after opening with no OVD-application evidence, or more than 24 months without full CDD.
+      5. Opened at a non-CBS branch; no photo or officer certificate (sample).
+      6. System: transactions are blocked before a limit is breached.
+    not_complied_if:
+      - 1 or more cases in steps 2 to 5, or step 6 fails.
+    observation: >
+      In {n} small accounts, the bank allowed {breach} (credits beyond ₹1 lakh in {a}, monthly withdrawals beyond
+      ₹10,000 in {b}, balance beyond ₹50,000 in {c}, operation beyond the permitted period in {d} accounts), in
+      contravention of paragraph 27 of {MD}.
+
+  - id: R-KYC-29
+    title: Account transferred between branches only with KYC complete and not due
+    paras: ["28"]
+    rule: >
+      A branch may rely on KYC done by another branch on transfer only where full KYC was completed and periodic
+      updation is not due. Otherwise KYC must be completed on transfer.
+    applies_to: All banks with more than one branch
+    test_type: [data]
+    sources:
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, transfer_from_branch, transfer_date]
+      - src: DUMP-CUST
+        fields: [cust_id, kyc_status, risk_category, last_kyc_update_date]
+    period: Inspection period
+    test: |
+      1. Population: accounts transferred in the period.
+      2. Exception: KYC incomplete, or periodic updation overdue (as in R-KYC-35) on the transfer date, and no updation done at transfer.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank transferred {n} accounts to other branches without completing KYC / though periodic updation of
+      KYC was due, in contravention of paragraph 28 of {MD}.

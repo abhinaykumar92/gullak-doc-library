@@ -1,0 +1,392 @@
+# Chapter X: Other Instructions
+chapter: "X – Other Instructions"
+rules:
+
+  - id: R-KYC-52
+    title: Customer information kept secret and not used for cross-selling without consent
+    paras: ["62"]
+    rule: >
+      The bank must keep customer information secret and must not use or share information collected at account
+      opening for cross-selling or any other purpose without the customer's express permission. It may disclose
+      only under compulsion of law, a duty to the public, the bank's own interest, or with the customer's consent,
+      and must check that requests from agencies do not breach secrecy laws.
+    applies_to: All banks
+    test_type: [register, process]
+    sources:
+      - src: REG-DISCLOSE
+        fields: [request_date, requesting_agency, legal_basis, information_given, approved_by]
+      - src: AGR
+        fields: [counterparty, agreement_type, obligation_clauses]
+      - src: INFO-FORMS
+        fields: [format_name, sample_copy]
+    period: Inspection period
+    test: |
+      1. Disclosures to agencies with no recorded legal basis among the four exceptions.
+      2. Customer data shared with insurance, mutual fund or other tie-up partners for cross-selling without a consent clause signed by the customer.
+    not_complied_if:
+      - 1 or more cases.
+    observation: >
+      The bank shared customer information with {party} for {purpose} without the express permission of the
+      customers in {n} cases, in contravention of paragraph 62 of {MD}.
+
+  - id: R-KYC-53
+    title: Foreign contributions received only as the FCRA permits
+    paras: ["63"]
+    rule: >
+      The bank must follow the Foreign Contribution (Regulation) Act, 2010, its Rules and RBI / MHA instructions,
+      so that foreign contributions are credited only to accounts permitted under FCRA.
+    applies_to: Banks whose customers receive foreign inward remittances
+    test_type: [data]
+    sources:
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr, counterparty_country, narration, mode]
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, constitution, npo_flag]
+      - src: COM-AUTH
+        fields: [authority, subject, sent_date]
+    period: Inspection period
+    test: |
+      1. Inward foreign remittances to NPOs, associations and other entities covered by FCRA.
+      2. Exception: credit to an account that is not the FCRA account permitted for that entity, or to an entity with no FCRA registration / prior permission on record.
+      3. Check MHA / RBI instructions in the period (e.g. lists of entities whose registration was cancelled) were acted on.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank credited foreign contributions aggregating ₹{amount} to {n} accounts in violation of the provisions
+      of the Foreign Contribution (Regulation) Act, 2010, in contravention of paragraph 63 of {MD}.
+
+  - id: R-KYC-54
+    title: KYC records uploaded to CKYCR on time and the KYC Identifier used and shared
+    paras: ["64(2)", "64(4)", "64(5)", "64(6)", "64(7)", "64(8)", "64(10)"]
+    rule: >
+      The bank must upload a customer's KYC records to CKYCR within 10 days of starting the relationship, using
+      the CERSAI templates, for all individual accounts opened from 1 April 2017 and legal entity accounts from 1
+      April 2021. It must tell the customer the KYC Identifier once generated. Older accounts must be uploaded at
+      periodic updation or earlier, and updated information must be sent to CKYCR within seven days. When CKYCR
+      reports an update, the bank must retrieve it and update its own record. When a customer gives a KYC
+      Identifier, the bank must download the record and must not ask for the same documents again unless one of
+      the four exceptions in 64(10) applies.
+    applies_to: All banks
+    test_type: [data]
+    sources:
+      - src: LOG-CKYC
+        fields: [cust_id, cust_type, relationship_start_date, upload_date, upload_type, ckyc_identifier, identifier_generated_date, identifier_communicated_date, update_obtained_date, update_uploaded_date, ckycr_update_alert_date, record_retrieved_date, rejection_reason]
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, onboarding_date, ckyc_identifier, last_kyc_update_date]
+      - src: LOG-KYCUPD
+        fields: [cust_id, updation_date, documents_obtained, ckyc_updated_date]
+    period: Inspection period
+    comparison: Share of customers with a KYC Identifier now against the previous inspection
+    test: |
+      1. New relationships in the period: not uploaded, or uploaded more than 10 days after the start (count days of delay); rejected uploads not corrected.
+      2. KYC Identifier generated but not communicated to the customer.
+      3. Legacy customers updated in the period but not uploaded / updated in CKYCR.
+      4. Updated information uploaded more than 7 days after it was obtained.
+      5. CKYCR update alerts not retrieved and applied to the bank's record.
+      6. Customers onboarded with a KYC Identifier from whom the bank still took the same documents, with no 64(10) reason recorded.
+    not_complied_if:
+      - 1 or more cases in steps 1 to 6.
+    observation: >
+      The bank had not uploaded the KYC records of {n} customers (out of {N} relationships commenced during
+      {period}) onto CKYCR within 10 days of commencement of the account-based relationship, and of {m} customers
+      whose KYC was updated, in contravention of paragraph 64 of {MD}.
+
+  - id: R-KYC-55
+    title: FATCA / CRS registration, reporting and monitoring
+    paras: ["65"]
+    rule: >
+      If the bank is a Reporting Financial Institution under Income Tax Rule 114F, it must register on the Income
+      Tax portal, file Form 61B (or a nil report) with the Designated Director's digital signature, have an IT
+      framework and its audit for due diligence under Rule 114H, and constitute a High-Level Monitoring Committee
+      under the Designated Director.
+    applies_to: Banks that are Reporting Financial Institutions
+    test_type: [register]
+    sources:
+      - src: REG-FATCA
+        fields: [registration_no, reporting_year, filing_date, signed_by, committee_meeting_dates]
+      - src: AUD
+        fields: [report_type, date, kyc_findings]
+    period: Last 2 reporting years
+    test: |
+      1. Registration as a Reporting Financial Institution (or a recorded decision that the bank is not one).
+      2. Form 61B or nil report for each year, signed by the Designated Director.
+      3. IT framework, its audit, and the High-Level Monitoring Committee with meetings.
+    not_complied_if:
+      - Any of steps 1 to 3 missing.
+    observation: >
+      The bank {defect} under the FATCA / CRS reporting framework, in contravention of paragraph 65 of {MD}.
+
+  - id: R-KYC-56
+    title: No payment of cheques or drafts presented after three months
+    paras: ["66"]
+    rule: >
+      The bank must not pay a cheque, draft, pay order or banker's cheque presented more than three months after
+      its date.
+    applies_to: All banks
+    test_type: [data]
+    sources:
+      - src: DUMP-CLG
+        fields: [instrument_no, instrument_date, presented_date, amount, paid_or_collected]
+      - src: DUMP-REMIT
+        fields: [instrument_type, instrument_no, issue_date, paid_date, amount]
+    period: Inspection period
+    test: |
+      1. Exception: paid instruments where presented_date (or paid_date) is more than three months after instrument_date.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank made payment of {n} instruments aggregating ₹{amount} presented beyond three months from the date of
+      the instruments, in contravention of paragraph 66 of {MD}.
+
+  - id: R-KYC-57
+    title: Highly suspicious transactions and accounts identified by objective parameters, with debit holds properly approved
+    paras: ["67(1)", "67(2)", "4(2)(via)", "4(2)(viia)", "4(2)(viib)", "4(2)(ixa)"]
+    amended_by: second_amendment_2026
+    rule: >
+      The bank must have technological or other solutions that identify highly suspicious transactions and
+      accounts (including money mule accounts) on objective parameters while limiting false positives. A debit
+      hold may be placed only on a high degree of suspicion that the transaction or account relates to a
+      scheduled offence, financial fraud or terrorist financing, with approval at an appropriately higher level,
+      and never mechanically at account level.
+    applies_to: All banks
+    test_type: [system, policy, register]
+    sources:
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value, demo_date]
+      - src: POL-OTHER
+        fields: [policy_name, policy_text, approval_date]
+      - src: REG-DEBITHOLD
+        fields: [account_no, hold_type, hold_date, basis, approved_by, approver_level, hold_amount]
+    period: Since 27 November 2026 (date of insertion), up to the reference date
+    test: |
+      1. Solution exists, with written objective parameters (for example the mule indicators in scenario S-KYC-03).
+      2. Each debit hold has a recorded basis of high suspicion and approval at the level the policy sets.
+      3. Exception: account-level holds placed where only a transaction amount was suspicious, or holds placed in bulk on one day for many accounts without individual assessment.
+    not_complied_if:
+      - No solution or parameters, or 1 or more exceptions.
+    observation: >
+      The bank {defect} for identification of highly suspicious transactions / accounts, in contravention of
+      paragraph 67 of {MD2}.
+
+  - id: R-KYC-58
+    title: Debit hold procedure followed within the prescribed timelines, with records kept
+    paras: ["67(3)", "67(4)", "67(5)", "67(6)", "67(7)", "67(8)", "49(1A)", "4(2)(viiia)", "4(2)(ixb)"]
+    amended_by: second_amendment_2026
+    rule: >
+      After a debit hold the bank must notify the customer promptly (digital) or by end of the next working day,
+      giving reasons, the removal process, contact details and seven days to explain. It must decide within seven
+      days of receiving an explanation (remove the hold, or continue it and report to the jurisdictional police
+      authority with reasons); without an explanation in seven days it must continue the hold and report. It must
+      notify every decision, do EDD after reporting, follow any direction of a competent authority, and, with no
+      direction in 30 days of reporting, remove the hold on the 31st day if satisfied with the EDD. All hold
+      details must be kept for five years.
+    applies_to: All banks that placed debit holds
+    test_type: [register]
+    sources:
+      - src: REG-DEBITHOLD
+        fields: [account_no, cust_id, hold_amount, hold_date, customer_notified_date, notice_channel, explanation_due_date, explanation_received_date, decision, decision_date, decision_notified_date, police_reported_date, police_station, edd_done_date, authority_direction_date, release_date, release_notified_date]
+      - src: DUMP-CUST
+        fields: [cust_id, mobile_no, email]
+    period: Holds placed since 27 November 2026
+    test: |
+      1. Notice to customer later than the next working day (or later than same day where digital contact exists), or notice missing reasons / process / contact / 7-day window.
+      2. Decision more than 7 days after the explanation was received.
+      3. No explanation in 7 days, but hold removed or not reported to police.
+      4. Decision not notified to the customer.
+      5. Reported to police but no EDD.
+      6. No direction within 30 days of reporting, and hold neither removed on day 31 nor continued with an unsatisfactory EDD record.
+      7. Any field required by 49(1A) missing from the register.
+    not_complied_if:
+      - 1 or more cases in steps 1 to 7.
+    observation: >
+      In {n} cases of debit hold placed during {period}, the bank {defect} (for instance, the account holder was
+      not notified within the stipulated time in {m} cases), in contravention of paragraph(s) {paras_breached} of
+      {MD2}.
+
+  - id: R-KYC-59
+    title: Grievance redressal for debit hold actions
+    paras: ["67(9)"]
+    amended_by: second_amendment_2026
+    rule: >
+      The bank must designate Nodal Officers for complaints arising from debit hold actions, display their name,
+      number, address and email on its website and in all branches, acknowledge each complaint on receipt,
+      resolve it within 30 calendar days, and keep an MIS to track complaints.
+    applies_to: All banks
+    test_type: [register, process]
+    sources:
+      - src: REG-GRIEV
+        fields: [complaint_id, received_date, acknowledged_date, resolved_date, outcome, nodal_officer]
+      - src: INFO-FORMS
+        fields: [format_name, sample_copy]
+    period: Since 27 November 2026
+    test: |
+      1. Nodal Officers designated; details on the website and at branches (sample branches).
+      2. MIS exists.
+      3. Complaints not acknowledged on receipt, or resolved after 30 days.
+    not_complied_if:
+      - Step 1 or 2 fails, or 1 or more cases in step 3.
+    observation: >
+      The bank {defect} for redressal of complaints arising out of debit holds, in contravention of paragraph
+      67(9) of {MD2}.
+
+  - id: R-KYC-60
+    title: Account payee cheques collected only for the payee
+    paras: ["68"]
+    rule: >
+      The bank must collect an account payee cheque only into the account of the payee. The only exception is
+      cheques up to ₹50,000 for its customers that are co-operative credit societies, where the payee is a member
+      of that society.
+    applies_to: All banks
+    test_type: [data]
+    sources:
+      - src: DUMP-CLG
+        fields: [instrument_no, amount, payee_name, credited_account, credited_account_name, account_payee_flag, paid_or_collected]
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, constitution]
+    period: Inspection period
+    test: |
+      1. Population: account payee cheques collected.
+      2. Exception: payee name does not match the credited account name (fuzzy match, then verify), unless the credited account is a co-operative credit society and the amount is ₹50,000 or less.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank collected {n} account payee cheques aggregating ₹{amount} for persons other than the payee
+      constituent, in contravention of paragraph 68 of {MD}.
+
+  - id: R-KYC-61
+    title: Correspondent banking relationships approved and checked as required
+    paras: ["72", "5(3)(v)(b)"]
+    rule: >
+      The bank must have a policy approved by the Board or a committee headed by the Chairman / CEO / MD for
+      cross-border correspondent relationships. Each relationship needs information on the respondent's business,
+      reputation, supervision and AML / CFT controls, prior senior management approval and post facto Board or
+      committee approval, documented responsibilities, CDD access for payable-through accounts, and no shell
+      banks.
+    applies_to: Banks with correspondent banking relationships (usually Not applicable to UCBs)
+    test_type: [policy, register]
+    sources:
+      - src: POL-OTHER
+        fields: [policy_name, policy_text, approval_authority, approval_date]
+      - src: REG-CORR
+        fields: [respondent_bank, country, start_date, due_diligence_record, senior_mgmt_approval_date, board_post_facto_date, shell_bank_check, aml_controls_assessment]
+    period: Relationships existing on the reference date
+    test: |
+      1. Policy exists and approved at the right level.
+      2. Exception: relationship without due diligence record, senior management approval before start, or post facto Board approval.
+      3. Exception: shell bank relationship, or respondent in a FATF-listed jurisdiction without extra caution recorded.
+    not_complied_if:
+      - No policy, or 1 or more exceptions.
+    observation: >
+      The bank {defect} in respect of {n} correspondent banking relationships, in contravention of paragraph 72 of
+      {MD}.
+
+  - id: R-KYC-62
+    title: Wire transfers carry complete originator and beneficiary information
+    paras: ["73(1)", "73(2)(i)(a)", "73(2)(i)(c)", "73(2)(ii)(a)", "73(2)(ii)(c)", "73(2)(ii)(d)", "73(2)(iii)", "73(2)(iv)", "73(3)(i)"]
+    rule: >
+      Cross-border wire transfers, domestic wire transfers by account holders, and domestic wire transfers of
+      ₹50,000 and above by non-account holders must carry the originator's name, account number (or unique
+      reference), address or ID number or date and place of birth, and the beneficiary's name and account number.
+      The ordering bank must not execute a transfer that lacks this. Intermediary and beneficiary banks must
+      detect transfers missing information and have risk-based policies on what to do. Where unregulated entities
+      are involved, agreements must carry the wire transfer obligations and a termination clause.
+    applies_to: All banks that send or receive wire transfers
+    test_type: [data, policy]
+    sources:
+      - src: DUMP-WIRE
+        fields: [msg_ref, utr, direction, domestic_or_cross_border, txn_date, amount, originator_name, originator_account, originator_address_or_id, beneficiary_name, beneficiary_account, status]
+      - src: POL-OTHER
+        fields: [policy_name, policy_text]
+      - src: AGR
+        fields: [counterparty, agreement_type, obligation_clauses, termination_clause, last_review_date]
+    period: Inspection period
+    test: |
+      1. Outward messages in scope with any required field blank or a placeholder (e.g. "NA", "CASH", branch name as originator).
+      2. Inward messages lacking information that were credited with no follow-up record.
+      3. Policy on executing, rejecting or suspending deficient transfers exists.
+      4. Agreements with unregulated entities in the wire transfer chain lack the obligation or termination clause.
+    not_complied_if:
+      - 1 or more cases in steps 1, 2 or 4, or no policy in step 3.
+    observation: >
+      {n} wire transfers aggregating ₹{amount} effected by the bank during {period} did not contain the required
+      originator / beneficiary information, in contravention of paragraph 73 of {MD}.
+
+  - id: R-KYC-63
+    title: Remittances and products of ₹50,000 and above only by debit to account or cheque, with PAN, and purchaser named on drafts
+    paras: ["74", "76(4)", "76(5)"]
+    rule: >
+      Demand drafts, mail / telegraphic transfers, NEFT, IMPS and other remittances, travellers' cheques, and sales
+      of own or third-party products, card dues and prepaid card loads of ₹50,000 and above must be paid for by
+      debit to the customer's account or by cheque, not cash, and PAN must be obtained and verified for such
+      product sales. Demand drafts, pay orders and banker's cheques must carry the purchaser's name on the face.
+    applies_to: All banks
+    test_type: [data]
+    sources:
+      - src: DUMP-REMIT
+        fields: [instrument_type, instrument_no, issue_date, amount, purchaser_name, purchaser_account, purchaser_pan, payment_mode, walk_in_flag]
+      - src: REG-TPP
+        fields: [sale_date, product, amount, payment_mode, pan, pan_verified_flag]
+    period: Inspection period
+    test: |
+      1. Remittances and instruments of ₹50,000 and above paid in cash.
+      2. Product sales of ₹50,000 and above paid in cash, or without PAN obtained and verified.
+      3. DDs / pay orders / banker's cheques with no purchaser name.
+    not_complied_if:
+      - 1 or more cases.
+    observation: >
+      The bank issued {n} demand drafts / remittances of ₹50,000 and above aggregating ₹{amount} against cash
+      payment, in contravention of paragraph 74(1) of {MD}.
+
+  - id: R-KYC-64
+    title: Third-party product sales monitored by AML software
+    paras: ["76(3)"]
+    rule: >
+      When selling third-party products as agent, the bank must have AML software that captures, generates and
+      analyses alerts on these transactions, including walk-in customers, for CTR and STR filing.
+    applies_to: Banks selling third-party products
+    test_type: [system]
+    sources:
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value]
+      - src: REG-ALERT
+        fields: [alert_id, scenario, generated_date]
+    period: Inspection period
+    test: |
+      1. AML software covers third-party product transactions (demo); alerts generated on them in the period.
+    not_complied_if:
+      - No such coverage.
+    observation: >
+      The AML software of the bank did not capture transactions relating to sale of third-party products for the
+      purpose of filing CTR / STR, in contravention of paragraph 76(3) of {MD}.
+
+  - id: R-KYC-65
+    title: "'At par' cheque facility used only as permitted and monitored"
+    paras: ["77"]
+    rule: >
+      The bank may use the 'at par' cheque facility of a commercial bank only for its own use, for KYC-compliant
+      account holders (with ₹50,000 and above strictly by debit to account), and for walk-in customers against
+      cash below ₹50,000 per person. It must keep records of each cheque (applicant, account, beneficiary, date),
+      keep enough balance with the commercial bank, cross every cheque 'account payee', and review the
+      arrangement for risks.
+    applies_to: Banks using an 'at par' cheque facility
+    test_type: [data, register]
+    sources:
+      - src: REG-ATPAR
+        fields: [cheque_no, issue_date, amount, applicant_name, applicant_account, beneficiary, payment_mode, crossed_account_payee, walk_in_flag]
+      - src: DUMP-CUST
+        fields: [cust_id, kyc_status]
+      - src: AGR
+        fields: [counterparty, agreement_type, last_review_date]
+      - src: MIN-BOARD
+        fields: [meeting_date, agenda_item]
+    period: Inspection period
+    test: |
+      1. Cheques of ₹50,000 and above not by debit to account; walk-in cheques against cash of ₹50,000 and above.
+      2. Cheques issued for account holders whose KYC is not complete.
+      3. Cheques not crossed account payee; register fields missing.
+      4. No review of the arrangement in the period.
+    not_complied_if:
+      - 1 or more cases, or no review.
+    observation: >
+      The bank issued {n} 'at par' cheques in violation of the prescribed conditions ({defect}), in contravention of
+      paragraph 77 of {MD}.

@@ -1,0 +1,173 @@
+# Chapter VI F: Enhanced and Simplified Due Diligence
+chapter: "VI F – Enhanced and Simplified Due Diligence"
+rules:
+
+  - id: R-KYC-40
+    title: Enhanced due diligence for non-face-to-face onboarding
+    paras: ["43"]
+    rule: >
+      For accounts opened non-face-to-face (CKYCR, DigiLocker, e-documents, certified copies for NRIs / PIOs; not
+      OTP e-KYC under paragraph 24), the bank must offer V-CIP first where it has it; allow transactions only from
+      the mobile number used at opening; confirm the current address positively before allowing operations;
+      obtain and verify PAN; ensure the first transaction is a credit from the customer's own KYC-complied bank
+      account; and treat the customer as high risk with enhanced monitoring until identity is verified
+      face-to-face or by V-CIP.
+    applies_to: Banks that onboard customers non-face-to-face
+    test_type: [data]
+    sources:
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, onboarding_mode, open_date]
+      - src: DUMP-CUST
+        fields: [cust_id, onboarding_mode, pan, pan_verified_flag, risk_category, mobile_no]
+      - src: DUMP-TXN
+        fields: [account_no, txn_id, txn_date, txn_time, amount, dr_cr, mode, counterparty_name, counterparty_account, counterparty_ifsc]
+      - src: LOG-KYCUPD
+        fields: [cust_id, address_verified_date]
+      - src: REG-MOBCHG
+        fields: [cust_id, old_mobile, new_mobile, effective_date]
+    period: Accounts opened during the inspection period
+    test: |
+      1. Population: accounts with a non-face-to-face onboarding mode other than OTP e-KYC.
+      2. First transaction is not a credit, or is a credit from an account not in the customer's own name.
+      3. Debits allowed before the address positive confirmation date.
+      4. PAN missing or not verified.
+      5. Mobile used for OTP / alerts differs from the mobile at opening.
+      6. Customer not categorised high risk before face-to-face / V-CIP verification.
+    not_complied_if:
+      - 1 or more cases in steps 2 to 6.
+    observation: >
+      In {n} accounts opened in non-face-to-face mode, the bank did not undertake the enhanced due diligence
+      measures, viz., {measures_missed}, in contravention of paragraph 43 of {MD}.
+
+  - id: R-KYC-41
+    title: Politically exposed persons identified, approved by senior management and monitored
+    paras: ["44"]
+    rule: >
+      The bank must have a system to find out whether a customer or beneficial owner (or a family member or close
+      associate) is a PEP. For a PEP it must establish the source of funds and wealth, get senior management
+      approval to open the account (or to continue it when an existing customer becomes a PEP), and keep the
+      account under enhanced ongoing monitoring.
+    applies_to: All banks
+    test_type: [system, register, data]
+    sources:
+      - src: REG-PEP
+        fields: [cust_id, pep_type, identified_date, source_of_funds_record, approval_type, approved_by, approval_date, monitoring_level]
+      - src: DUMP-CUST
+        fields: [cust_id, cust_name, pep_flag, pep_relative_flag, risk_category, onboarding_date]
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value]
+    period: PEP customers on the reference date; approvals during the inspection period
+    test: |
+      1. A PEP identification method exists (screening against a PEP list or declaration plus checks).
+      2. Exception: PEP (or family / associate) with no senior management approval, or approval dated after the account was opened.
+      3. Exception: existing customer who became a PEP with no approval to continue.
+      4. Exception: no source of funds / wealth record.
+      5. Exception: PEP not under enhanced monitoring (no high-risk tag or no specific alert scenario).
+    not_complied_if:
+      - No identification system, or 1 or more exceptions.
+    observation: >
+      In {n} accounts of Politically Exposed Persons / their family members / close associates, the bank {defect}
+      (senior management approval not obtained in {m} cases), in contravention of paragraph 44 of {MD}.
+
+  - id: R-KYC-42
+    title: Client accounts opened by professional intermediaries
+    paras: ["45(1)", "45(2)", "45(3)", "45(4)"]
+    rule: >
+      When a professional intermediary opens a client account for a single client, the client must be identified.
+      Pooled accounts are allowed for funds such as mutual and pension funds. The bank must not open accounts of
+      intermediaries bound by confidentiality that bars disclosing clients to the bank, and must identify the
+      beneficial owners of sub-accounts or co-mingled funds.
+    applies_to: Banks with accounts opened by professional intermediaries
+    test_type: [register]
+    sources:
+      - src: REG-RELIANCE
+        fields: [cust_id, third_party_name, account_type, sub_account_bo_identified]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, holder_role, product_code]
+    period: Accounts open on the reference date
+    test: |
+      1. Population: intermediary-held client or pooled accounts.
+      2. Exception: single-client account with the client not identified.
+      3. Exception: intermediary that will not disclose its clients.
+      4. Exception: sub-account or co-mingled funds with beneficial owners not identified.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank had not identified the clients / beneficial owners in {n} accounts opened by professional
+      intermediaries, in contravention of paragraph 45 of {MD}.
+
+  - id: R-KYC-43
+    title: Self Help Group accounts opened with CDD of all office bearers
+    paras: ["46"]
+    rule: >
+      For a Self Help Group savings account, CDD of all office bearers is enough (CDD of every member is not
+      needed at opening, and may be done at credit linking).
+    applies_to: Banks with SHG accounts
+    test_type: [data]
+    sources:
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, holder_role, product_code, open_date]
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, kyc_status]
+    period: SHG accounts open on the reference date
+    test: |
+      1. Population: SHG accounts.
+      2. Exception: office bearers not linked, or any linked office bearer without complete CDD.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      The bank had not carried out the CDD of office bearers in {n} accounts of Self Help Groups, in contravention
+      of paragraph 46 of {MD}.
+
+  - id: R-KYC-44
+    title: Foreign student NRO accounts opened and operated within conditions
+    paras: ["47"]
+    rule: >
+      A foreign student's NRO account may be opened on the passport (with visa and immigration endorsement), a
+      photograph and the admission letter. A local address declaration must be obtained and verified within 30
+      days; until then inward remittances are capped at USD 1,000 and withdrawals at ₹50,000 in total. Pakistani
+      nationals need prior RBI approval.
+    applies_to: Banks with foreign student accounts
+    test_type: [data]
+    sources:
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, account_type, open_date]
+      - src: DUMP-CUST
+        fields: [cust_id, nationality, address_current]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr, counterparty_country]
+      - src: LOG-KYCUPD
+        fields: [cust_id, address_verified_date]
+    period: Accounts opened during the inspection period
+    test: |
+      1. Population: NRO accounts of foreign students.
+      2. Exception: local address not declared and verified within 30 days.
+      3. Exception: before verification, foreign remittances above USD 1,000 or withdrawals above ₹50,000.
+      4. Exception: Pakistani national without prior RBI approval.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      In {n} NRO accounts of foreign students, the bank {defect}, in contravention of paragraph 47 of {MD}.
+
+  - id: R-KYC-45
+    title: Foreign Portfolio Investor accounts opened on the prescribed documents
+    paras: ["48"]
+    rule: >
+      FPI accounts under the Portfolio Investment Scheme may be opened on the documents in the table in paragraph
+      48 for the FPI's category, with an undertaking to produce exempted documents on demand.
+    applies_to: Banks with FPI accounts (rare for UCBs; usually Not applicable)
+    test_type: [data]
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, constitution]
+      - src: INFO-FORMS
+        fields: [format_name, sample_copy]
+    period: FPI accounts open on the reference date
+    test: |
+      1. Population: FPI accounts. If none, Not applicable.
+      2. Exception: a document mandatory for the FPI's category missing, or no undertaking for exempted documents.
+    not_complied_if:
+      - 1 or more exceptions.
+    observation: >
+      In {n} accounts of Foreign Portfolio Investors, the bank had not obtained {missing_documents}, in
+      contravention of paragraph 48 of {MD}.

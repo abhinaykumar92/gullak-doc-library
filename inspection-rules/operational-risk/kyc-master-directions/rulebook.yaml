@@ -1,0 +1,61 @@
+# Rulebook header for the KYC Master Directions (UCBs).
+# Rules live in rules/*.yaml, scenarios in scenarios.yaml, evidence sources in sources.yaml.
+# Build and check: python3 inspection-rules/tools/build.py
+
+rulebook:
+  id: KYC
+  version: "1.0-draft"
+  prepared: 2026-12-14
+  status: draft for review by the inspecting officer
+  risk: operational-risk
+  camels_section: S
+  gullak_direction: "25"
+  source_text: docs/text/13014.txt
+  md:
+    title: "Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025"
+    reference: "RBI/DOR/2025-26/291, DOR.AML.REC.No.210/14.01.006/2025-26"
+    dated: "November 28, 2025"
+    updated_as_on: "November 27, 2026"
+    amendments:
+      - "Amendment Directions, 2025 dated December 29, 2025 (Explanation under paragraph 64(10))"
+      - "Amendment Directions, 2026 dated September 18, 2026 (paragraph 4(1)(v))"
+      - "Second Amendment Directions, 2026 dated November 27, 2026 (paragraphs 4(2)(via), 49(1A), 67)"
+  # {MD} in observation text expands to this citation:
+  citation: "the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025"
+  # {MD2} is used for paragraphs inserted by the Second Amendment Directions, 2026:
+  citation_amended: "the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025, as amended by the Second Amendment Directions, 2026 dated November 27, 2026"
+
+outcomes:
+  C: Complied
+  NC: Not complied
+  NA: Not applicable (the bank does not have the activity, for example no V-CIP or no correspondent banking)
+  NV: Not verified (evidence not furnished or incomplete; never treated as Complied, and listed in the report)
+
+workflow:
+  - "Rule run: the test is run on the evidence. Outcome C, NC, NA or NV."
+  - "Finding: every NC creates a finding with the rule ID, the counts, and the list of cases (annex)."
+  - "Validation (human in the loop): the inspector checks a sample of the cases against source records and marks the finding Confirmed or Dropped, with a reason."
+  - "Observation: a Confirmed finding is written up with the rule's observation template, counts filled in."
+
+conventions:
+  reference_date: "Inspection reference date (the 'as on' date of the inspection)."
+  inspection_period: "From the day after the previous inspection reference date to the current reference date."
+  data_flags: "Data tests find prima facie cases. A case is counted in an observation only after validation."
+  paras: "Paragraph references follow the Direction, e.g. 41(1), 26(2)(xv), 4(2)(viia)."
+
+# Paragraphs that carry no testable obligation (title, commencement, definitions used only by other rules,
+# encouragement or 'may' clauses with no duty, repeal and interpretation). The coverage check accepts these.
+no_test:
+  "1": Short title
+  "2": Commencement
+  "3": Applicability (all UCBs)
+  "4": Definitions; definitions that set a test threshold are cited by the rules that use them
+  "6": Cross-reference to paragraph 5
+  "26(1)(vi)": Optional use of AI in V-CIP ('may')
+  "61": Encouragement to use technology for name screening
+  "64(1)": Information (CERSAI notified as CKYCR)
+  "64(3)": Information (CERSAI operational guidelines)
+  "79": Repeal
+  "80": Saving
+  "81": Other laws not barred
+  "82": Interpretation by RBI

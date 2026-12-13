@@ -1,0 +1,281 @@
+# Chapter II: Board, policies, risk assessment, compliance framework, Designated Director and Principal Officer
+chapter: "II – General"
+rules:
+
+  - id: R-KYC-01
+    title: Board-approved KYC policy with its four key elements
+    paras: ["5(1)", "5(2)", "10", "15"]
+    rule: >
+      The bank must have a KYC policy approved by the Board of Directors or by a committee to which the Board has
+      delegated this power. The policy must contain all four key elements: Customer Acceptance Policy, Risk
+      Management, Customer Identification Procedures and Monitoring of Transactions. The bank must also have
+      Board-approved policies, controls and procedures for its risk-based approach to ML / TF risk.
+    applies_to: All banks
+    test_type: [policy]
+    sources:
+      - src: POL-KYC
+        fields: [policy_text, approval_authority, approval_date, board_resolution_ref, delegation_resolution_ref]
+      - src: MIN-BOARD
+        fields: [meeting_date, body, agenda_item, decision]
+    period: Policy in force on the reference date, and every version in force during the inspection period
+    test: |
+      1. Obtain the policy in force and the Board or committee resolution approving it.
+      2. If a committee approved it, check that a Board resolution delegated this power to that committee.
+      3. Check that the policy has a section for each of the four elements in paragraph 5(2).
+      4. Check that Board-approved risk-based approach controls and procedures exist (in the policy or separately).
+    not_complied_if:
+      - No KYC policy, or the approver is neither the Board nor a committee with delegated power.
+      - Any of the four key elements is missing.
+      - No Board-approved risk-based approach controls and procedures.
+    observation:
+      no_policy: >
+        The bank had not put in place a KYC policy approved by its Board of Directors or a committee of the Board
+        to which the power had been delegated, in contravention of paragraph 5(1) of {MD}.
+      elements_missing: >
+        The KYC policy of the bank, approved by {approval_authority} on {approval_date}, did not include
+        {missing_elements} as key element(s), in contravention of paragraph(s) 5(2) {and_15} of {MD}.
+      no_rba: >
+        The bank had not put in place Board-approved policies, controls and procedures for a risk-based approach
+        to mitigation and management of ML / TF risks, in contravention of paragraph 10 of {MD}.
+
+  - id: R-KYC-02
+    title: KYC policy contains every provision the Direction requires
+    paras: ["5(3)", "7", "8", "16", "17", "18", "19(2)", "19(4)", "20(7)", "41(1)", "41(3)(iii)", "41(5)(iv)", "41(5)(v)", "42", "67(2)"]
+    rule: >
+      The Board-approved KYC policy must contain each provision listed in the checklist below. Each missing
+      provision is a separate gap and is reported with its own paragraph.
+    applies_to: All banks (item 2 only if the bank is part of a group)
+    test_type: [policy]
+    sources:
+      - src: POL-KYC
+        fields: [policy_text]
+      - src: INFO-FORMS
+        fields: [format_name, sample_copy]
+    period: Policy in force on the reference date
+    test: |
+      Mark each item Present or Absent in the policy text:
+      1. 5(3)(i) to (iv): periodic updation; exceptional measures for updation; OVD / deemed OVD for change of address; updation at any branch.
+      2. 7: group-wide AML / CFT programme with information-sharing safeguards (only if the bank is part of a group).
+      3. 8: compliance with the PML Act and Rules, and protection against ML, TF and proliferation financing.
+      4. 16(1) to (12): each of the twelve Customer Acceptance Policy items (no anonymous / benami accounts; no account where CDD cannot be applied, with STR consideration; no relationship without CDD; mandatory information at opening and periodic updation; extra information only with consent; CDD at UCIC level; CDD of all joint holders; when a person may act for another; sanctions list matching; PAN, digital signature and GST verification).
+      5. 17: no denial to financially or socially disadvantaged persons and PwDs; reasons for rejection recorded.
+      6. 18: no CDD where it would tip off the customer; file an STR instead.
+      7. 19(2) and 19(4) proviso: principles of risk categorisation; the non-intrusive information collected from each risk category.
+      8. 20(7): no introductions sought for opening accounts. Also check the account opening form has no introducer column.
+      9. 41(1): periodicity of updation (2 / 8 / 10 years or shorter).
+      10. 41(3)(iii): whether a copy of OVD / deemed OVD is required for address at updation (only if the bank requires it).
+      11. 41(5)(iv) and (v): updation at any branch, if offered; additional or exceptional measures adopted.
+      12. 42 proviso: relaxation for customers unable to give PAN / Form 60 due to injury, illness or infirmity, with enhanced monitoring.
+      13. 67(2): debit hold only on a high degree of suspicion, approved at a higher level, no mechanical account-level holds.
+    not_complied_if:
+      - Any applicable item is absent. Each absent item is listed with its paragraph.
+    observation: >
+      The KYC policy of the bank did not provide for {missing_items}, as required under paragraph(s)
+      {missing_paras} of {MD}.
+
+  - id: R-KYC-03
+    title: ML / TF risk assessment carried out, documented, reviewed annually and placed before the Board
+    paras: ["9(1)", "9(2)", "9(3)", "10"]
+    rule: >
+      The bank must carry out and document an ML / TF risk assessment covering clients, geographies, products,
+      services, transactions and delivery channels. The Board (or its delegated committee) must fix its
+      periodicity, it must be reviewed at least once a year, and its outcome must be placed before the Board or
+      the delegated committee. The bank must monitor its controls and strengthen them where needed.
+    applies_to: All banks
+    test_type: [policy, process]
+    sources:
+      - src: INFO-RA
+        fields: [assessment_title, scope, date, approved_by, risk_ratings, mitigation_measures]
+      - src: MIN-BOARD
+        fields: [meeting_date, body, agenda_item, decision]
+    period: Last 2 years (to see two annual cycles)
+    comparison: Current assessment against the previous one, to see whether ratings and controls were updated
+    test: |
+      1. Obtain the last two risk assessments and the minutes where they were placed.
+      2. Check the scope covers all six dimensions in 9(1) and refers to sector vulnerabilities shared by the regulator.
+      3. Check the Board / committee fixed the periodicity and the gap between assessments is 12 months or less.
+      4. Check the outcome was placed before the Board or the delegated committee.
+    not_complied_if:
+      - No documented assessment, or a dimension in 9(1) is not covered.
+      - More than 12 months between two assessments, or none in the last 12 months.
+      - Outcome not placed before the Board or delegated committee.
+    observation:
+      not_done: >
+        The bank had not carried out a Money Laundering (ML) and Terrorist Financing (TF) Risk Assessment
+        exercise during {period}, in contravention of paragraph 9(1) of {MD}.
+      not_reviewed: >
+        The bank had not reviewed its ML / TF Risk Assessment at least annually; the last review was carried out
+        on {last_date}, in contravention of paragraph 9(2) of {MD}.
+      scope_gap: >
+        The ML / TF Risk Assessment of the bank did not cover {missing_dimensions}, in contravention of
+        paragraph 9(1) of {MD}.
+      not_placed: >
+        The outcome of the ML / TF Risk Assessment exercise carried out on {date} was not placed before the Board
+        of Directors or its delegated committee, in contravention of paragraph 9(3) of {MD}.
+
+  - id: R-KYC-04
+    title: ML / TF risk assessed before launching new products, practices or technologies
+    paras: ["71"]
+    rule: >
+      Before launching or using a new product, business practice, delivery mechanism or technology, the bank must
+      assess its ML / TF risk and put in place risk-based mitigation such as EDD and transaction monitoring.
+    applies_to: Banks that launched new products, channels or technologies in the inspection period
+    test_type: [process]
+    sources:
+      - src: INFO-RA
+        fields: [assessment_title, scope, date, approved_by, mitigation_measures]
+      - src: MIN-BOARD
+        fields: [meeting_date, agenda_item, decision]
+      - src: INFO-SYSTEM
+        fields: [system_name, module, demo_date]
+    period: Inspection period
+    test: |
+      1. List products, channels and technologies launched in the period (for example UPI, mobile banking, V-CIP, BC model).
+      2. For each, find an ML / TF risk assessment dated before the launch date.
+    not_complied_if:
+      - Any launch without a prior ML / TF risk assessment.
+    observation: >
+      The bank launched {n} new product(s) / delivery channel(s) ({names}) without undertaking an ML / TF risk
+      assessment prior to their launch, in contravention of paragraph 71 of {MD}.
+
+  - id: R-KYC-05
+    title: KYC compliance framework, audit coverage and no outsourcing of KYC decisions
+    paras: ["11", "12"]
+    rule: >
+      The bank must name its Senior Management for KYC compliance, allocate responsibility for implementation,
+      have an independent evaluation of its compliance function, cover KYC / AML in concurrent or internal audit,
+      and put quarterly audit notes and compliance before the Audit Committee. The decision on whether KYC norms
+      are complied with must not be outsourced.
+    applies_to: All banks
+    test_type: [policy, process]
+    sources:
+      - src: POL-KYC
+        fields: [policy_text]
+      - src: AUD
+        fields: [report_type, period_covered, auditor, date, kyc_findings, compliance_status]
+      - src: MIN-BOARD
+        fields: [meeting_date, body, agenda_item]
+      - src: AGR
+        fields: [counterparty, agreement_type, obligation_clauses]
+    period: Last 4 quarters
+    test: |
+      1. Policy names Senior Management for KYC and allocates responsibility (11(1), 11(2)).
+      2. An independent evaluation of the compliance function exists for the period (11(3)).
+      3. Concurrent / internal audit scope covers KYC / AML (11(4)).
+      4. Audit Committee minutes show audit notes and compliance on KYC in each of the last 4 quarters (11(5)).
+      5. No agreement or practice leaves the KYC compliance decision to a vendor, BC or other third party (12).
+    not_complied_if:
+      - Any of steps 1 to 5 fails. A quarter with no Audit Committee placement counts as one gap.
+    observation:
+      senior_mgmt_or_responsibility: >
+        The bank had not specified the Senior Management for the purpose of KYC compliance and / or allocated
+        responsibility for effective implementation of its KYC policies and procedures, in contravention of
+        paragraph(s) 11(1) and 11(2) of {MD}.
+      no_independent_evaluation: >
+        The bank had not carried out an independent evaluation of its compliance functions with regard to KYC
+        policies and procedures, in contravention of paragraph 11(3) of {MD}.
+      audit_scope: >
+        The concurrent / internal audit system of the bank did not verify compliance with KYC / AML policies and
+        procedures, in contravention of paragraph 11(4) of {MD}.
+      audit_committee: >
+        Quarterly audit notes and compliance on KYC / AML were not submitted to the Audit Committee for {n} of the
+        last four quarters ({quarters}), in contravention of paragraph 11(5) of {MD}.
+      outsourced: >
+        The bank had outsourced the decision-making function of determining compliance with KYC norms to
+        {party}, in contravention of paragraph 12 of {MD}.
+
+  - id: R-KYC-06
+    title: Designated Director and Principal Officer appointed and communicated
+    paras: ["13", "14", "4(1)(vii)", "4(1)(xvii)"]
+    rule: >
+      The Board must nominate a Designated Director (senior management or equivalent) and the bank must have a
+      Principal Officer at management level. The two must be different persons. The name, designation, address
+      and contact details of both must be communicated to FIU-IND and RBI, including after every change.
+    applies_to: All banks
+    test_type: [process]
+    sources:
+      - src: MIN-BOARD
+        fields: [meeting_date, body, decision]
+      - src: COM-AUTH
+        fields: [authority, subject, sent_date, reference_no, acknowledgement]
+    period: Inspection period (every change)
+    test: |
+      1. Board resolution nominating the Designated Director; check the person is senior management or equivalent.
+      2. Appointment of the Principal Officer at management level.
+      3. Designated Director and Principal Officer are not the same person.
+      4. Communication to both FIU-IND and RBI for the current holders and for each change in the period.
+    not_complied_if:
+      - Either post vacant, the same person holds both, or details not communicated to FIU-IND or RBI.
+    observation:
+      not_appointed: >
+        The bank had not nominated a {post} as on {date}, in contravention of paragraph {para} of {MD}.
+      same_person: >
+        The bank had nominated its Principal Officer, {name}, as the Designated Director, in contravention of
+        paragraph 13(3) of {MD}.
+      not_communicated: >
+        The bank had not communicated the name, designation, address and contact details of its {post} to
+        {authority}, in contravention of paragraph {para} of {MD}.
+
+  - id: R-KYC-07
+    title: Robust, Board-approved process for changing the registered mobile number of non-face-to-face accounts
+    paras: ["5(3)(v)(a)", "24(2)", "43(2)"]
+    rule: >
+      The bank must have a Board-approved policy with a robust due diligence process for requests to change the
+      registered mobile number in accounts opened non-face-to-face. Each change must follow that process. In
+      non-face-to-face accounts no alternate mobile number may be linked after CDD for OTPs and alerts, and in
+      Aadhaar OTP e-KYC accounts alerts and OTPs go only to the Aadhaar-registered mobile.
+    applies_to: Banks with accounts opened in non-face-to-face mode
+    test_type: [policy, data]
+    sources:
+      - src: POL-OTHER
+        fields: [policy_name, policy_text, approval_authority, approval_date]
+      - src: REG-MOBCHG
+        fields: [cust_id, account_no, onboarding_mode, old_mobile, new_mobile, request_date, request_channel, verification_steps, approved_by, effective_date]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, onboarding_mode, open_date]
+    period: Inspection period
+    test: |
+      1. Board-approved mobile number change policy exists.
+      2. Population: mobile number changes in accounts with onboarding_mode non-face-to-face (OTP e-KYC, CKYCR, DigiLocker, e-document).
+      3. Exception: a change without the verification steps the policy requires, or approved below the level it requires.
+      4. Exception: a second (alternate) mobile number linked for OTP or alerts in such an account.
+    not_complied_if:
+      - No Board-approved policy, or 1 or more exceptions.
+    observation: >
+      The bank changed the registered mobile number in {n} accounts opened in non-face-to-face mode without
+      following the due diligence process laid down in its Board-approved policy, in contravention of paragraphs
+      5(3)(v)(a) and 43(2) of {MD}.
+
+  - id: R-KYC-08
+    title: Staff screening at hiring and ongoing KYC / AML training
+    paras: ["78"]
+    rule: >
+      The bank must screen staff at recruitment under a Know Your Employee policy and run an ongoing KYC / AML /
+      CFT training programme, with separate focus for frontline, compliance and new-customer staff. The audit
+      function must be staffed with persons trained in KYC / AML.
+    applies_to: All banks
+    test_type: [policy, data]
+    sources:
+      - src: POL-OTHER
+        fields: [policy_name, policy_text, approval_date]
+      - src: REG-HR
+        fields: [employee_id, role, joining_date, screening_done, training_course, training_date]
+    period: Inspection period
+    test: |
+      1. Know Your Employee policy exists and is part of hiring.
+      2. Staff recruited in the period without screening.
+      3. Frontline, compliance and account-opening staff with no KYC / AML training in the period.
+      4. Audit staff with no KYC / AML training.
+    not_complied_if:
+      - No Know Your Employee policy or no training programme.
+      - Any staff in step 2, 3 or 4.
+    observation:
+      no_kye: >
+        The bank had not put in place a screening mechanism, including a Know Your Employee / Staff policy, as a
+        part of its recruitment process, in contravention of paragraph 78(1) of {MD}.
+      not_screened: >
+        {n} of the {N} staff recruited during {period} were not screened as per the bank's Know Your Employee
+        policy, in contravention of paragraph 78(1) of {MD}.
+      not_trained: >
+        {n} staff deployed in frontline / compliance / account opening / audit functions had not been imparted
+        any training on KYC / AML / CFT during {period}, in contravention of paragraph 78(3) of {MD}.

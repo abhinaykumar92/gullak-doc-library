@@ -1,0 +1,564 @@
+# Scenario-based rules: each one joins two or more requirements and tests them together on the same cases.
+# A scenario finds cases a single rule would miss, or shows how one lapse led to another.
+# A scenario is Not complied when any of its legs fails for a case; the observation reports each leg's count.
+scenarios:
+
+  - id: S-KYC-01
+    title: Overdue KYC by risk category, with the notice trail before and after the due date
+    combines: [R-KYC-35, R-KYC-38, R-KYC-36]
+    paras: ["41(1)", "41(2)", "41(7)", "41(5)(iii)"]
+    question: >
+      For customers whose KYC fell due, did the bank update KYC in time for each risk category, and if not, did it
+      at least send three advance intimations (one by letter) before the due date and three reminders (one by
+      letter) after it, recorded against each customer? Where KYC was updated, was the customer told the date?
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, risk_category, last_kyc_update_date, mobile_no, address_current]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, open_date, status, balance]
+      - src: REG-NOTICE
+        fields: [cust_id, notice_kind, channel, sent_date, kyc_due_date, delivery_status, letter_dispatch_ref]
+      - src: LOG-KYCUPD
+        fields: [cust_id, updation_date, intimation_sent_date]
+    period: Customers with a due date from 1 January 2026 to the reference date
+    steps: |
+      1. Compute each customer's due date (2 / 8 / 10 years from opening or last updation; 41(2) relief for low-risk individuals).
+      2. Leg A, overdue: not updated by the reference date. Split by H / M / L, with balances.
+      3. Leg B, advance notices: for every customer in the population (updated or not), count notices sent before the due date; fewer than 3, or no letter, is a failure.
+      4. Leg C, reminders: for customers still not updated after the due date, count reminders after it; fewer than 3, or no letter, is a failure.
+      5. Leg D, timing: notices sent only after the due date (no advance notice at all) are reported separately.
+      6. Leg E, intimation: customers updated in the period with no intimation of the updation date.
+      7. Present a table: risk category x (overdue, no advance notice, no reminder, notice only after due date, no intimation).
+    not_complied_if:
+      - Any case in legs A to E.
+    observation: >
+      The bank had not carried out periodic updation of KYC in respect of {n_H} high-risk, {n_M} medium-risk and
+      {n_L} low-risk customers within the mandated periodicity of two, eight and ten years respectively, as on
+      {date}, in contravention of paragraph 41(1) of {MD}. Further, in respect of {n_adv} customers the bank had
+      not given the requisite three advance intimations, including one by letter, prior to the due date, and in
+      respect of {n_rem} customers it had not given three reminders after the due date, in contravention of
+      paragraph 41(7) of {MD}.
+
+  - id: S-KYC-02
+    title: High-risk customers without the higher care the Direction expects
+    combines: [R-KYC-18, R-KYC-19, R-KYC-35, R-KYC-33]
+    paras: ["19(1)", "40(1)", "41(1)", "38", "54"]
+    question: >
+      Are high-risk customers actually treated as high risk: is their KYC updated within two years, is their
+      categorisation reviewed every six months, and does the monitoring system apply tighter scenarios to them?
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, risk_category, risk_category_date, risk_review_date, last_kyc_update_date, occupation_or_business]
+      - src: REG-ALERT
+        fields: [alert_id, scenario, cust_id, generated_date, disposition]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr, mode]
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value]
+    period: Inspection period; as on the reference date for KYC status
+    steps: |
+      1. Population: customers categorised high risk.
+      2. Leg A: KYC overdue (2-year rule).
+      3. Leg B: risk review older than six months.
+      4. Leg C: no alert ever generated in the period although the account had credits above the bank's own high-risk threshold (or any cash credits above ₹10 lakh in a month where the bank has no threshold, as an inspection default the inspector can change).
+      5. Report customers failing two or more legs as priority cases.
+    not_complied_if:
+      - Any case in legs A to C.
+    observation: >
+      Of the {N} customers categorised by the bank as high risk, KYC was not updated within two years in {a}
+      cases, the risk categorisation was not reviewed in the last six months in {b} cases, and {c} accounts were
+      not subjected to enhanced monitoring despite {pattern}, in contravention of paragraphs 41(1), 40(1) and 38 of
+      {MD}.
+
+  - id: S-KYC-03
+    title: Money mule indicators in accounts the bank did not flag
+    combines: [R-KYC-33, R-KYC-57, R-KYC-48, R-KYC-18]
+    paras: ["4(2)(ixa)", "4(2)(viia)", "38", "39(1)", "39(3)", "54", "67(1)", "51"]
+    question: >
+      Do accounts show the pattern of money mule accounts (pass-through of funds from many unrelated senders,
+      quickly withdrawn or moved out) while the bank's monitoring raised no alert, filed no STR and took no
+      action under the highly suspicious account SOP?
+    sources:
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, open_date, account_type, onboarding_mode, branch_code, balance, debit_hold_flag]
+      - src: DUMP-CUST
+        fields: [cust_id, occupation_or_business, annual_income, risk_category, mobile_no, email, address_current, date_of_birth, staff_flag]
+      - src: DUMP-TXN
+        fields: [txn_id, account_no, txn_date, txn_time, amount, dr_cr, mode, channel, counterparty_name, counterparty_account, counterparty_ifsc, narration]
+      - src: REG-MOBCHG
+        fields: [cust_id, account_no, request_date, new_mobile]
+      - src: REG-ALERT
+        fields: [alert_id, account_no, generated_date, disposition, str_ref]
+      - src: REG-FIU
+        fields: [report_type, accounts_covered, filing_date]
+      - src: REG-DEBITHOLD
+        fields: [account_no, hold_date]
+    period: Inspection period, with monthly turnover per account
+    comparison: Account turnover against the customer's declared annual income and against the account's own average in its first months
+    steps: |
+      Score each account on these indicators (each is a data test; the inspector sets the weights and cut-offs):
+      1. Young account: opened in the last 6 months.
+      2. Turnover mismatch: credits in the period exceed the declared annual income, or credit turnover is many times the average balance (39(3)).
+      3. Pass-through: 80% or more of credits leave within 24 hours, leaving a low balance.
+      4. Many senders: credits from a large number of distinct counterparties (UPI / IMPS), most of them small and round.
+      5. Rapid cash-out: ATM / cash / transfer-out soon after credits, often from distant locations.
+      6. Shared identifiers: mobile, email or address shared with other unrelated customers, or with staff.
+      7. Mobile changed soon after opening.
+      8. Profile: student, homemaker, labourer or no income declared, with high-value flows.
+      Then for accounts above the inspector's cut-off:
+      9. Leg A: no alert generated (monitoring failure, paragraphs 38, 39, 54).
+      10. Leg B: alert generated but closed without STR or without rationale (paragraph 51).
+      11. Leg C: not identified as highly suspicious / no debit hold decision under the SOP (paragraph 67(1)).
+      12. Leg D: still categorised low risk.
+      The output is a ranked case list; each case is a lead for validation, not yet a finding.
+    not_complied_if:
+      - Any validated case in legs A to D.
+    observation: >
+      Scrutiny of the transaction data revealed that {n} accounts (aggregate credits of ₹{amount} during {period})
+      exhibited characteristics of money mule accounts, viz., {indicators}. The bank's transaction monitoring
+      system did not generate alerts in {a} of these accounts, STRs were not filed in {b} accounts, and the
+      accounts were not identified as highly suspicious accounts, in contravention of paragraphs 38, 39, 51 and
+      54 of {MD} and paragraph 67(1) of {MD2}.
+
+  - id: S-KYC-04
+    title: Mobile numbers and contact details shared by unrelated customers or with staff
+    combines: [R-KYC-24, R-KYC-09, R-KYC-07, R-KYC-40]
+    paras: ["23(9)", "16(1)", "43(2)", "5(3)(v)(a)"]
+    question: >
+      Is the same mobile number or email registered for many unrelated customers, or for a staff member, which
+      suggests accounts opened or controlled by someone other than the account holder?
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_name, mobile_no, email, address_current, staff_flag, onboarding_mode]
+      - src: LOG-DKYC
+        fields: [caf_no, cust_id, officer_id, customer_otp_mobile, officer_mobile]
+      - src: REG-MOBCHG
+        fields: [cust_id, new_mobile, effective_date, approved_by]
+      - src: REG-HR
+        fields: [employee_id, role]
+    period: Reference date; mobile changes in the inspection period
+    steps: |
+      1. Group customers by mobile number and by email; keep groups with customers of different surnames and addresses (family members excluded where the same address and surname).
+      2. Match customer mobile numbers against the staff mobile list.
+      3. Leg A: digital KYC OTP sent to an officer's mobile (23(9)).
+      4. Leg B: non-face-to-face accounts where the shared number was linked through a mobile change (43(2), 5(3)(v)(a)).
+      5. Leg C: groups whose accounts also show the mule indicators of S-KYC-03.
+    not_complied_if:
+      - Any validated case in legs A to C, or groups in step 1 the bank cannot explain.
+    observation: >
+      The same mobile number / email ID was registered against {n} unrelated customers in {g} groups, and the
+      mobile numbers of bank staff were registered in {m} customer accounts, raising concerns about the
+      genuineness of the accounts and the effectiveness of the bank's CDD, in contravention of paragraphs 16(1)
+      and 23(9) of {MD}.
+
+  - id: S-KYC-05
+    title: Non-face-to-face accounts that skipped one or more EDD safeguards
+    combines: [R-KYC-40, R-KYC-13, R-KYC-18, R-KYC-07]
+    paras: ["43(2)", "43(3)", "43(4)", "43(5)", "43(6)"]
+    question: >
+      For every account opened non-face-to-face, were all five safeguards met together: first credit from the
+      customer's own KYC-complied account, address confirmed before operations, PAN verified, high-risk tag, and
+      no alternate mobile?
+    sources:
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, onboarding_mode, open_date]
+      - src: DUMP-CUST
+        fields: [cust_id, cust_name, pan_verified_flag, risk_category, mobile_no]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, txn_time, amount, dr_cr, counterparty_name, counterparty_account]
+      - src: LOG-KYCUPD
+        fields: [cust_id, address_verified_date]
+      - src: REG-MOBCHG
+        fields: [cust_id, effective_date]
+    period: Accounts opened during the inspection period
+    steps: |
+      1. Population: non-face-to-face accounts (other than OTP e-KYC).
+      2. For each account, test the five safeguards and record which failed.
+      3. Report counts per safeguard and the accounts failing two or more.
+    not_complied_if:
+      - Any account failing any safeguard.
+    observation: >
+      Of the {N} accounts opened in non-face-to-face mode during {period}, the first transaction was not a credit
+      from the customer's KYC-complied account in {a} accounts, operations were allowed before positive
+      confirmation of address in {b} accounts, PAN was not verified in {c} accounts and {d} customers were not
+      categorised as high risk, in contravention of paragraph 43 of {MD}.
+
+  - id: S-KYC-06
+    title: OTP e-KYC accounts that crossed limits or the one-year window
+    combines: [R-KYC-25, R-KYC-54]
+    paras: ["24(3)", "24(4)", "24(5)", "24(6)", "24(7)", "24(8)", "24(9)"]
+    question: >
+      Did any Aadhaar OTP e-KYC account cross the balance, credit or loan limits, or run beyond one year without
+      full CDD, and did the bank's alerts catch it? Were these accounts flagged as OTP e-KYC in CKYCR?
+    sources:
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, account_type, onboarding_mode, open_date, status, balance, sanction_amount, operation_ceased_flag, close_date]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr]
+      - src: REG-ALERT
+        fields: [alert_id, scenario, account_no, generated_date]
+      - src: LOG-CKYC
+        fields: [cust_id, upload_date, nftf_otp_flag]
+    period: Last 2 financial years
+    steps: |
+      1. Leg A: limit breaches (balance above ₹1 lakh, credits above ₹2 lakh in a financial year, non-term or above-₹50,000 loans).
+      2. Leg B: accounts past one year without full CDD that were not closed (deposit) or still debited (loan).
+      3. Leg C: breaches with no alert generated.
+      4. Leg D: CKYCR upload without the OTP e-KYC flag.
+    not_complied_if:
+      - Any case in legs A to D.
+    observation: >
+      In {n} accounts opened through Aadhaar OTP based e-KYC, the bank allowed {breaches}; its monitoring system did
+      not generate alerts in {m} of these cases, in contravention of paragraphs 24(3) to 24(9) of {MD}.
+
+  - id: S-KYC-07
+    title: Small accounts that outgrew their limits and stayed open
+    combines: [R-KYC-28, R-KYC-33]
+    paras: ["27(1)", "27(2)", "27(3)", "27(4)"]
+    question: >
+      Did small accounts receive more, hold more or pay out more than allowed, receive foreign remittances, or
+      stay open beyond 12 / 24 months without full KYC, and were they converted or stopped?
+    sources:
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, product_code, open_date, status, balance]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr, counterparty_country, narration]
+      - src: DUMP-CUST
+        fields: [cust_id, kyc_status]
+    period: Inspection period, monthly and by financial year
+    steps: |
+      1. Leg A: limit breaches (credits, monthly withdrawals, balance).
+      2. Leg B: foreign remittance credited.
+      3. Leg C: still operational beyond the permitted period without full KYC.
+      4. Leg D: after a breach, account neither converted to a regular account with full CDD nor restricted to permitted withdrawals.
+    not_complied_if:
+      - Any case in legs A to D.
+    observation: >
+      In {n} small accounts, the bank allowed transactions beyond the prescribed limits / operation beyond the
+      permitted period and did not complete the CDD, in contravention of paragraph 27 of {MD}.
+
+  - id: S-KYC-08
+    title: PEPs without approval, high-risk tag or enhanced monitoring
+    combines: [R-KYC-41, R-KYC-18, R-KYC-33]
+    paras: ["44", "19(3)", "38"]
+    question: >
+      Are there customers who are PEPs (or their family / close associates) by any available source, but who were
+      not flagged, not approved by senior management, not high risk, or not monitored more closely?
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_name, occupation_or_business, pep_flag, pep_relative_flag, risk_category]
+      - src: REG-PEP
+        fields: [cust_id, approval_date, source_of_funds_record]
+      - src: REG-ALERT
+        fields: [cust_id, scenario, generated_date]
+    period: Reference date
+    steps: |
+      1. Find likely PEPs: occupation text (MLA, MP, minister, corporator, sarpanch where the policy treats them as PEPs, senior officer, judge, PSU head), the bank's own PEP list, and directors of the bank where the policy covers them.
+      2. Leg A: likely PEP not flagged.
+      3. Leg B: flagged PEP without senior management approval or source of funds.
+      4. Leg C: flagged PEP not high risk, or no PEP-specific monitoring.
+    not_complied_if:
+      - Any validated case in legs A to C.
+    observation: >
+      {n} accounts of Politically Exposed Persons / their family members were not identified as such, and in
+      {m} PEP accounts senior management approval was not obtained / enhanced monitoring was not carried out, in
+      contravention of paragraph 44 of {MD}.
+
+  - id: S-KYC-09
+    title: Debit hold cases traced from placement to release, against every timeline
+    combines: [R-KYC-57, R-KYC-58, R-KYC-59]
+    paras: ["67(2)", "67(3)", "67(4)", "67(5)", "67(6)", "67(8)", "67(9)", "49(1A)"]
+    question: >
+      For each debit hold, were approval, customer notice, explanation window, decision, police report, EDD,
+      30-day wait and release all done in order and on time, and was any complaint handled within 30 days?
+    sources:
+      - src: REG-DEBITHOLD
+        fields: [account_no, hold_date, approved_by, approver_level, customer_notified_date, explanation_received_date, decision_date, decision_notified_date, police_reported_date, edd_done_date, authority_direction_date, release_date, release_notified_date]
+      - src: REG-GRIEV
+        fields: [complaint_id, received_date, acknowledged_date, resolved_date]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr]
+    period: Holds placed since 27 November 2026
+    steps: |
+      1. Build a timeline per hold and measure each interval against the SOP limit.
+      2. Leg A: approval missing or at a lower level.
+      3. Leg B: any interval breached (notice, decision, release on day 31).
+      4. Leg C: debits allowed in held amount / account while the hold was on.
+      5. Leg D: related complaints not resolved in 30 days.
+    not_complied_if:
+      - Any case in legs A to D.
+    observation: >
+      In {n} out of {N} cases of debit hold, the bank did not adhere to the timelines prescribed in the Standard
+      Operating Procedure ({intervals_breached}), in contravention of paragraph 67 of {MD2}.
+
+  - id: S-KYC-10
+    title: Sanctions list change followed through to screening, reporting and freezing
+    combines: [R-KYC-49, R-KYC-50]
+    paras: ["55(2)", "55(3)", "55(4)", "56(3)", "56(4)", "57"]
+    question: >
+      Each time a list changed, did the bank pick up the change within a day, re-screen its customers, dispose of
+      the hits, report true matches and act on freeze orders without delay?
+    sources:
+      - src: REG-SCREEN
+        fields: [list_name, list_version_date, list_downloaded_date, run_date, hits, hit_cust_id, disposition, reported_to, reported_date]
+      - src: REG-FREEZE
+        fields: [order_date, account_no, action_date]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr]
+    period: Inspection period
+    steps: |
+      1. For every list update in the period: days to download, days to re-screen.
+      2. Hits not disposed of, or disposed of without rationale.
+      3. True matches not reported, or reported late.
+      4. Debits after a freeze order date.
+    not_complied_if:
+      - Any delay or any case in steps 2 to 4.
+    observation: >
+      The bank took {d} days to take into account {k} modifications to the sanctions lists during {period} and did
+      not report / act on {n} matches, in contravention of paragraphs 55 and 56 of {MD}.
+
+  - id: S-KYC-11
+    title: CKYCR lifecycle from account opening to periodic updation
+    combines: [R-KYC-54, R-KYC-35, R-KYC-36]
+    paras: ["64(2)", "64(7)", "64(8)", "64(9)", "64(10)", "41(1)"]
+    question: >
+      For each customer, was the KYC uploaded within 10 days, the KYC Identifier shared, legacy records uploaded at
+      updation, updates sent within 7 days, and was the customer not asked again for documents already in CKYCR?
+    sources:
+      - src: LOG-CKYC
+        fields: [cust_id, relationship_start_date, upload_date, ckyc_identifier, identifier_communicated_date, update_obtained_date, update_uploaded_date]
+      - src: DUMP-CUST
+        fields: [cust_id, onboarding_date, ckyc_identifier, last_kyc_update_date]
+      - src: LOG-KYCUPD
+        fields: [cust_id, updation_date, documents_obtained, ckyc_updated_date]
+    period: Inspection period
+    comparison: Share of customers with a KYC Identifier against the previous inspection
+    steps: |
+      1. Leg A: new relationships uploaded late or not at all (days of delay distribution).
+      2. Leg B: identifier not communicated.
+      3. Leg C: legacy customers updated in the period but not uploaded.
+      4. Leg D: updates not sent within 7 days.
+      5. Leg E: documents collected again from customers onboarded with a KYC Identifier, without a 64(10) reason.
+    not_complied_if:
+      - Any case in legs A to E.
+    observation: >
+      The bank delayed / did not upload the KYC records of {a} new customers onto CKYCR within 10 days, did not
+      upload the records of {b} existing customers at the time of periodic updation, and did not communicate the
+      KYC Identifier to {c} customers, in contravention of paragraph 64 of {MD}.
+
+  - id: S-KYC-12
+    title: Cash transactions split to stay below ₹50,000
+    combines: [R-KYC-21, R-KYC-63, R-KYC-11]
+    paras: ["20(5)", "20(6)", "73(2)(i)(b)", "74(1)", "70"]
+    question: >
+      Do walk-in customers or account holders buy drafts, remittances or products in cash in amounts just under
+      ₹50,000, on the same or consecutive days, so that together they cross ₹50,000 without identification or
+      debit to account?
+    sources:
+      - src: DUMP-REMIT
+        fields: [instrument_type, issue_date, amount, purchaser_name, purchaser_account, purchaser_pan, payment_mode, walk_in_flag, id_document_ref]
+      - src: DUMP-WIRE
+        fields: [txn_date, amount, originator_name, originator_account, originator_address_or_id]
+      - src: REG-TPP
+        fields: [sale_date, cust_id_or_walk_in_id, amount, payment_mode]
+    period: Inspection period
+    steps: |
+      1. Group cash transactions by purchaser (name, phone, PAN or ID) over rolling 1 to 3 days.
+      2. Leg A: groups of two or more transactions each below ₹50,000 adding up to ₹50,000 or more (structuring).
+      3. Leg B: no identification obtained for the group.
+      4. Leg C: frequent walk-in purchasers with no UCIC.
+      5. Leg D: no STR considered for groups with a clear pattern.
+    not_complied_if:
+      - Any validated group in legs A to D.
+    observation: >
+      {n} walk-in customers had purchased demand drafts / remitted funds in cash through {m} transactions, each
+      below ₹50,000 but aggregating ₹{amount} on the same / consecutive days, indicating structuring of
+      transactions; the bank had neither identified these customers nor examined them for STR, in contravention
+      of paragraphs 20(6) and 73(2)(i)(b) of {MD}.
+
+  - id: S-KYC-13
+    title: Cash transactions above the CTR threshold missing from the Cash Transaction Reports
+    combines: [R-KYC-48, R-KYC-33]
+    paras: ["51", "53", "39(1)"]
+    question: >
+      Re-computing cash transactions per account per month, are there accounts that should have been in the CTR
+      but were not, or were reported late?
+    sources:
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr, mode]
+      - src: REG-FIU
+        fields: [report_type, period_or_trigger_date, due_date, filing_date, accounts_covered]
+    period: Inspection period, month by month
+    comparison: Number of accounts in CTR per month against the re-computed number
+    steps: |
+      1. Aggregate cash credits and cash debits per account per month; apply the Rule 3 threshold and the integrally-connected rule of the PML Rules.
+      2. Leg A: accounts over the threshold not in that month's CTR.
+      3. Leg B: CTR filed after the due date (days of delay).
+    not_complied_if:
+      - Any case in legs A and B.
+    observation: >
+      The bank did not include {n} accounts with cash transactions aggregating ₹{amount} in its Cash Transaction
+      Reports to FIU-IND for {months}, and filed the CTRs for {k} months with delays of {d1} to {d2} days, in
+      contravention of paragraphs 51 and 53 of {MD}.
+
+  - id: S-KYC-14
+    title: Third-party cheques deposited and cashed out quickly
+    combines: [R-KYC-33, R-KYC-60]
+    paras: ["39(4)", "68"]
+    question: >
+      Are third-party cheques or drafts deposited (especially in new accounts) and followed soon by large cash
+      withdrawals, and were any account payee cheques collected for someone other than the payee?
+    sources:
+      - src: DUMP-CLG
+        fields: [instrument_no, amount, payee_name, credited_account, credited_account_name, account_payee_flag, paid_or_collected]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr, mode]
+      - src: DUMP-ACCT
+        fields: [account_no, open_date]
+      - src: REG-ALERT
+        fields: [account_no, scenario, generated_date]
+    period: Inspection period
+    steps: |
+      1. Cheques collected where the payee name differs from the account name (third-party).
+      2. Leg A: account payee cheques among them (paragraph 68), excluding the co-operative credit society exception.
+      3. Leg B: cash withdrawal of most of the amount within a few days after the credit, especially in accounts opened in the last 6 months.
+      4. Leg C: no alert raised for leg B cases.
+    not_complied_if:
+      - Any validated case in legs A to C.
+    observation: >
+      In {n} accounts, third-party cheques / drafts aggregating ₹{amount} were deposited and followed by large cash
+      withdrawals, which the bank did not monitor, and {m} account payee cheques were collected for persons other
+      than the payee, in contravention of paragraphs 39(4) and 68 of {MD}.
+
+  - id: S-KYC-15
+    title: AML alerts that went nowhere
+    combines: [R-KYC-33, R-KYC-48, R-KYC-17]
+    paras: ["38", "51", "53", "54"]
+    question: >
+      Were alerts reviewed in time, closed with reasons, and did suspicious ones lead to an STR within the time
+      limit?
+    sources:
+      - src: REG-ALERT
+        fields: [alert_id, scenario, account_no, generated_date, reviewed_by, closed_date, disposition, rationale, str_ref]
+      - src: REG-FIU
+        fields: [report_type, suspicion_concluded_date, filing_date, accounts_covered]
+    period: Inspection period
+    comparison: Alerts generated and closed per quarter, last 4 quarters
+    steps: |
+      1. Leg A: alerts pending beyond the bank's closure timeline (ageing buckets).
+      2. Leg B: alerts closed without rationale, or closed in bulk by one user on one day.
+      3. Leg C: alerts marked suspicious but no STR, or STR filed after the Rule 8 limit.
+      4. Leg D: the same account alerted three or more times and each closed as not suspicious.
+    not_complied_if:
+      - Any case in legs A to D.
+    observation: >
+      Of the {N} alerts generated during {period}, {a} were pending for more than {k} days, {b} were closed without
+      recording reasons, and in {c} cases found suspicious no STR was filed / STR was filed with delay, in
+      contravention of paragraphs 38, 51 and 53 of {MD}.
+
+  - id: S-KYC-16
+    title: Accounts opened as minors not refreshed on majority
+    combines: [R-KYC-36, R-KYC-35]
+    paras: ["41(3)(v)", "41(1)"]
+    question: >
+      For customers who turned 18, did the bank obtain a fresh photograph and current-standard CDD documents, and
+      did their KYC stay within the periodicity?
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, date_of_birth, minor_flag, risk_category, last_kyc_update_date]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, open_date]
+      - src: LOG-KYCUPD
+        fields: [cust_id, updation_date, documents_obtained]
+    period: Customers who turned 18 before the reference date
+    steps: |
+      1. Population: accounts opened when the customer was under 18, customer now 18 or over.
+      2. Leg A: no updation after the 18th birthday with fresh photo and CDD documents.
+      3. Leg B: still flagged minor in CBS (guardian still operating).
+    not_complied_if:
+      - Any case in legs A and B.
+    observation: >
+      In {n} accounts opened when the customers were minors, the bank had not obtained fresh photographs and CDD
+      documents on the customers attaining majority, in contravention of paragraph 41(3)(v) of {MD}.
+
+  - id: S-KYC-17
+    title: Legal entities with missing beneficial owners and stale KYC
+    combines: [R-KYC-32, R-KYC-31, R-KYC-37, R-KYC-35]
+    paras: ["37", "32", "33", "34", "35", "36", "41(4)", "41(1)"]
+    question: >
+      Do legal entity customers have their beneficial owners identified and verified, all constitution documents,
+      and KYC (with beneficial ownership) refreshed at periodic updation?
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, constitution, pan, risk_category, last_kyc_update_date]
+      - src: DUMP-ACCT
+        fields: [account_no, cust_id, holder_role]
+      - src: LOG-KYCUPD
+        fields: [cust_id, updation_date, change_type, self_declaration_ref]
+    period: Reference date
+    steps: |
+      1. Population: non-individual customers (not listed entities).
+      2. Leg A: no beneficial owner or senior managing official linked.
+      3. Leg B: required constitution documents missing (sample).
+      4. Leg C: KYC overdue, or updated without beneficial ownership confirmation.
+    not_complied_if:
+      - Any case in legs A to C.
+    observation: >
+      In {n} accounts of legal entities, the beneficial owners were not identified ({a} cases) and periodic
+      updation of KYC including beneficial ownership information was not carried out ({b} cases), in
+      contravention of paragraphs 37 and 41(4) of {MD}.
+
+  - id: S-KYC-18
+    title: Non-profit organisations receiving foreign or high-value funds without DARPAN, FCRA or EDD
+    combines: [R-KYC-47, R-KYC-53, R-KYC-18, R-KYC-51]
+    paras: ["50", "63", "19(3)", "60"]
+    question: >
+      Are NPO customers registered on DARPAN, receiving foreign contributions only through FCRA-permitted
+      accounts, categorised by risk, and given EDD for flows from FATF-listed jurisdictions?
+    sources:
+      - src: DUMP-CUST
+        fields: [cust_id, cust_type, constitution, npo_flag, darpan_id, risk_category]
+      - src: DUMP-TXN
+        fields: [account_no, txn_date, amount, dr_cr, counterparty_country, narration]
+      - src: REG-FIU
+        fields: [report_type, period_or_trigger_date, filing_date]
+    period: Inspection period
+    steps: |
+      1. Population: NPO customers.
+      2. Leg A: no DARPAN registration.
+      3. Leg B: foreign inward credits to accounts not permitted under FCRA.
+      4. Leg C: inward credits from FATF-listed jurisdictions without EDD record.
+      5. Leg D: NPO transaction reports (NTR) not filed for the months with reportable NPO transactions.
+    not_complied_if:
+      - Any case in legs A to D.
+    observation: >
+      Of {N} accounts of non-profit organisations, {a} were not registered on the DARPAN portal and {b} received
+      foreign contributions aggregating ₹{amount} in accounts not permitted under FCRA, in contravention of
+      paragraphs 50 and 63 of {MD}.
+
+  - id: S-KYC-19
+    title: Wire transfers by walk-in customers without identification or complete information
+    combines: [R-KYC-62, R-KYC-21, R-KYC-49]
+    paras: ["73(1)", "73(2)(i)(a)", "73(2)(i)(c)", "20(5)", "73(3)(ii)"]
+    question: >
+      For NEFT / RTGS / IMPS sent for non-account holders, was the customer identified at ₹50,000 and above,
+      did the message carry full originator information, and were cross-border ones screened?
+    sources:
+      - src: DUMP-WIRE
+        fields: [msg_ref, direction, domestic_or_cross_border, txn_date, amount, originator_name, originator_account, originator_address_or_id, beneficiary_name, beneficiary_account]
+      - src: DUMP-REMIT
+        fields: [instrument_type, issue_date, amount, purchaser_name, payment_mode, walk_in_flag, id_document_ref]
+      - src: REG-SCREEN
+        fields: [run_date, hits, disposition]
+    period: Inspection period
+    steps: |
+      1. Population: outward wires where the originator is not an account holder.
+      2. Leg A: ₹50,000 and above with no identification record.
+      3. Leg B: originator information incomplete.
+      4. Leg C: cross-border wires not screened against the designated lists.
+    not_complied_if:
+      - Any case in legs A to C.
+    observation: >
+      The bank effected {n} wire transfers aggregating ₹{amount} on behalf of walk-in customers without identifying
+      the originators / without complete originator information, in contravention of paragraphs 20(5) and 73 of
+      {MD}.
