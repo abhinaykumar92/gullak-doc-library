@@ -1,0 +1,374 @@
+# Gullak inspection rulebook: KYC sample (draft v0.1, 13 Dec 2026)
+# Status: SAMPLE FOR REVIEW. Not approved. Not committed to any repository.
+# Source: Reserve Bank of India (Urban Co-operative Banks - Know Your Customer) Directions, 2025
+#         RBI/DOR/2025-26/291, DOR.AML.REC.No.210/14.01.006/2025-26, 28 Nov 2025, updated as on 27 Nov 2026
+#         Text: gullak-doc-library docs/text/13014.txt (Gullak Direction 25)
+# Scope of this sample: paras 5(1)-(2), 15 to 19 (Chapters III and IV) and para 41(1)-(2) (periodic updation).
+# The observation wording is a placeholder until the inspection report format is shared.
+
+schema_version: 0.1
+rulebook:
+  area_code: KYC            # one code per Master Direction / risk area: KYC, CRAR, GOV, INV, ...
+  gullak_direction: "25"
+  camels_section: S         # Systems and control
+  md_title: "Reserve Bank of India (Urban Co-operative Banks - Know Your Customer) Directions, 2025"
+  md_reference: "RBI/DOR/2025-26/291, DOR.AML.REC.No.210/14.01.006/2025-26"
+  md_as_on: 2026-11-27
+  md_short: "the KYC Directions"   # how the observation text names the MD
+
+outcome_scale:
+  C:  "Complied"
+  PC: "Partially complied"
+  NC: "Not complied"
+  NA: "Not applicable"            # e.g. bank has no GST-registered customers
+  NV: "Not verified"              # evidence not furnished; never counted as Complied
+
+# Default thresholds for data tests. Open question for the inspecting officer: keep, change, or drop PC for data tests.
+defaults:
+  data_test:
+    C:  "0 exceptions"
+    PC: "exceptions > 0 and exception rate <= 1% of the tested population, with no case in the high-risk segment"
+    NC: "exception rate > 1%, or any case in the high-risk segment, or the system / field does not exist"
+  policy_test:
+    C:  "all required elements present and the policy is approved by the Board or a delegated committee"
+    PC: "policy approved but one or more required elements missing"
+    NC: "no policy, or policy not approved by the Board / delegated committee"
+
+evidence_types:
+  POL:  "Board-approved policy / procedure document"
+  DUMP: "Data dump from CBS (customer master, account master, transactions)"
+  REG:  "Register or log kept by the bank (rejections, STR, screening, notices)"
+  AGR:  "Agreement / contract"
+  INFO: "Other compliance information (returns, certificates, audit reports, system demo)"
+
+# Standard field names the data tests use. The bank's CBS field names are mapped to these once per bank.
+data_dictionary:
+  customer_master:
+    - cust_id            # UCIC / CIF
+    - cust_name
+    - cust_type          # individual, sole proprietor, company, partnership, trust, ...
+    - pan
+    - pan_verified_flag
+    - pan_verified_date
+    - gstin
+    - gstin_verified_flag
+    - ovd_type
+    - ovd_number_masked  # Aadhaar kept masked / as reference number only
+    - date_of_birth
+    - risk_category      # L / M / H
+    - risk_category_date
+    - pep_flag
+    - occupation_or_business
+    - kyc_status         # complete / incomplete / pending
+    - last_kyc_update_date
+    - sanctions_screened_flag
+    - sanctions_screened_date
+  account_master:
+    - account_no
+    - cust_id
+    - holder_role        # primary / joint / authorised signatory / mandate holder
+    - product_code
+    - open_date
+    - status             # active / dormant / frozen / closed
+  transactions:
+    - account_no
+    - txn_date
+    - amount
+    - dr_cr
+    - channel
+  rejection_register:
+    - application_id
+    - application_type   # onboarding / periodic updation
+    - date
+    - rejected_by
+    - rejection_reason
+
+rules:
+
+  - id: R-KYC-01
+    title: Board-approved KYC policy with a Customer Acceptance Policy
+    source_paras: ["5(1)", "5(2)(i)", "15"]
+    source_text: >
+      5(1) The bank shall have a KYC policy. The Board of Directors of the bank, or any committee to which the
+      power has been delegated shall duly approve the KYC policy. 5(2) The KYC policy shall include ... (i)
+      Customer Acceptance Policy ... 15. The bank shall frame a Customer Acceptance Policy.
+    requirement: The bank has a KYC policy approved by the Board (or a delegated committee) that contains a Customer Acceptance Policy.
+    test_type: policy
+    evidence: [POL]
+    data_fields: [policy_document, approval_authority, approval_date, cap_section_present]
+    test_logic: |
+      1. Policy exists.
+      2. Approved by the Board or by a committee to which the Board has delegated the power (check the delegation resolution).
+      3. Contains a section that is the Customer Acceptance Policy.
+    outcome:
+      C:  all three hold
+      PC: policy approved, but no separate Customer Acceptance Policy (acceptance rules scattered or partial)
+      NC: no policy, or not approved by the Board / delegated committee
+    observation:
+      NC: >
+        The bank had not put in place a KYC policy approved by its Board of Directors or a committee of the Board
+        to which the power had been delegated, in contravention of paragraph 5(1) of {md_short}.
+      PC: >
+        The KYC policy of the bank, approved by {approval_authority} on {approval_date}, did not contain a
+        Customer Acceptance Policy, as required under paragraphs 5(2)(i) and 15 of {md_short}.
+
+  - id: R-KYC-02
+    title: Customer Acceptance Policy covers the mandatory elements
+    source_paras: ["16(1)", "16(2)", "16(3)", "16(4)", "16(5)", "16(6)", "16(7)", "16(8)", "16(9)", "16(10)", "16(11)", "16(12)", "17", "18"]
+    requirement: The Customer Acceptance Policy provides for each of the twelve items in para 16, the non-denial and recorded-reason requirement in para 17, and the tipping-off provision in para 18.
+    test_type: policy
+    evidence: [POL]
+    data_fields: [policy_text]
+    test_logic: |
+      Check the policy against this list and mark each item present / absent:
+      16(1) no anonymous, fictitious or benami accounts; 16(2) no account where CDD cannot be applied, consider STR;
+      16(3) no transaction or relationship without CDD; 16(4) mandatory information for opening and periodic updation;
+      16(5) additional information only with explicit consent; 16(6) CDD at UCIC level; 16(7) CDD for all joint holders;
+      16(8) when a person may act for another; 16(9) sanctions list matching system; 16(10) PAN verification;
+      16(11) digital signature verification; 16(12) GST verification;
+      17 no denial to disadvantaged persons / PwDs, reasons for rejection recorded; 18 no CDD where it would tip off, file STR.
+    outcome:
+      C:  all 14 items present
+      PC: 1 or more items absent
+      NC: no Customer Acceptance Policy (see R-KYC-01)
+    observation:
+      PC: >
+        The Customer Acceptance Policy of the bank did not provide for {missing_items_list}, as required under
+        paragraph(s) {missing_paras} of {md_short}.
+
+  - id: R-KYC-03
+    title: No account in anonymous, fictitious or benami name
+    source_paras: ["16(1)"]
+    requirement: No account in the customer master is held in an anonymous, fictitious or benami name.
+    test_type: data
+    evidence: [DUMP]
+    data_fields: [cust_id, cust_name, pan, ovd_number_masked, date_of_birth, account_no, status]
+    test_logic: |
+      Flag a customer when any of these holds:
+      a. cust_name blank, one character, numeric only, or a placeholder (TEST, DUMMY, XXX, CASH, SUNDRY, UNKNOWN, NA).
+      b. The same PAN or the same OVD number sits under two or more customers with different names.
+      c. Name and date of birth match another customer but the identity numbers differ.
+      Flags are prima facie. The inspecting officer verifies a sample against account opening forms before a case is counted.
+    outcome:
+      C:  0 confirmed cases
+      PC: not used; any confirmed case is NC
+      NC: 1 or more confirmed cases
+    observation:
+      NC: >
+        The bank maintained {n} account(s) in fictitious / benami names (details in Annex {annex}), in
+        contravention of paragraph 16(1) of {md_short}.
+
+  - id: R-KYC-04
+    title: No account or transaction without CDD
+    source_paras: ["16(2)", "16(3)"]
+    requirement: Every active account has completed CDD before the relationship began, and no transaction runs in an account whose CDD is incomplete.
+    test_type: data
+    evidence: [DUMP]
+    data_fields: [cust_id, account_no, open_date, kyc_status, ovd_type, pan, last_kyc_update_date, txn_date]
+    test_logic: |
+      Population: accounts with status active or dormant.
+      Exception A: kyc_status not complete, or ovd_type blank, at open_date.
+      Exception B: any transaction (txn_date) while kyc_status was incomplete.
+      Exclude accounts opened under the small account / simplified provisions; those get their own rule later.
+    outcome: default data_test
+    observation:
+      NC: >
+        The bank had opened {n} account(s) without completing the customer due diligence procedure and allowed
+        transactions in {m} of them, in contravention of paragraphs 16(2) and 16(3) of {md_short}.
+
+  - id: R-KYC-05
+    title: One customer, one UCIC
+    source_paras: ["16(6)"]
+    requirement: CDD is applied at UCIC level, so one customer has one customer ID.
+    test_type: data
+    evidence: [DUMP]
+    data_fields: [cust_id, cust_name, pan, ovd_number_masked, date_of_birth]
+    test_logic: |
+      Group customers by PAN, then by OVD number, then by (name + date of birth).
+      Any group with more than one cust_id is an exception. Count customers, not accounts.
+    outcome: default data_test
+    observation:
+      PC: >
+        The bank had allotted multiple customer IDs to {n} customers (covering {m} customer IDs), indicating that
+        customer due diligence was not applied at the UCIC level as required under paragraph 16(6) of {md_short}.
+      NC: >
+        The bank had allotted multiple customer IDs to {n} customers (covering {m} customer IDs), in contravention
+        of paragraph 16(6) of {md_short}.
+
+  - id: R-KYC-06
+    title: CDD for every joint account holder
+    source_paras: ["16(7)"]
+    requirement: Every holder of a joint account has completed CDD.
+    test_type: data
+    evidence: [DUMP]
+    data_fields: [account_no, cust_id, holder_role, kyc_status]
+    test_logic: |
+      Population: accounts with more than one cust_id where holder_role is primary or joint.
+      Exception: any holder whose kyc_status is not complete. Count accounts and holders.
+    outcome: default data_test
+    observation:
+      NC: >
+        In {n} joint account(s), the customer due diligence procedure had not been followed for {m} joint
+        holder(s), in contravention of paragraph 16(7) of {md_short}.
+
+  - id: R-KYC-07
+    title: Sanctions list screening system
+    source_paras: ["16(9)"]
+    requirement: The bank has a system that checks every customer against the sanctions lists named in Chapter IX, at onboarding and when the lists change.
+    test_type: system + data
+    evidence: [INFO, REG, DUMP]
+    data_fields: [cust_id, cust_name, sanctions_screened_flag, sanctions_screened_date, screening_log]
+    test_logic: |
+      1. System check: tool or process exists; see a live demo or screening log.
+      2. Coverage: customers with sanctions_screened_flag not set, or screened before the latest list update.
+      3. Re-run: match the customer master against the current lists (fuzzy name match); any unresolved hit is reported at once.
+    outcome:
+      C:  system exists, all customers screened, no unresolved hit
+      PC: system exists but some customers not screened or not re-screened after a list update
+      NC: no system, or an unresolved true match
+    observation:
+      NC: >
+        The bank had not put in place a system to ensure that the identity of its customers did not match with
+        any person or entity in the sanctions lists, in contravention of paragraph 16(9) of {md_short}.
+      PC: >
+        {n} customers of the bank had not been screened against the sanctions lists (or not re-screened after the
+        update of {list_date}), indicating gaps in compliance with paragraph 16(9) of {md_short}.
+
+  - id: R-KYC-08
+    title: PAN verified from the issuing authority
+    source_paras: ["16(10)"]
+    requirement: Every PAN obtained is verified from the verification facility of the issuing authority.
+    test_type: data
+    evidence: [DUMP]
+    data_fields: [cust_id, pan, pan_verified_flag, pan_verified_date]
+    test_logic: |
+      Population: customers with pan not blank.
+      Exception: pan_verified_flag not set, or pan fails the format check (5 letters, 4 digits, 1 letter).
+    outcome: default data_test
+    observation:
+      NC: >
+        The bank had not verified the PAN of {n} customers (out of {N} customers whose PAN was obtained) from the
+        verification facility of the issuing authority, in contravention of paragraph 16(10) of {md_short}.
+
+  - id: R-KYC-09
+    title: GST number verified where available
+    source_paras: ["16(12)"]
+    requirement: Where GST details are available, the GSTIN is verified from the issuing authority's search / verification facility.
+    test_type: data
+    evidence: [DUMP]
+    data_fields: [cust_id, cust_type, gstin, gstin_verified_flag]
+    test_logic: |
+      Population: customers with gstin not blank.
+      Exception: gstin_verified_flag not set, or gstin fails the 15-character format check, or its embedded PAN differs from pan.
+      If the population is empty, outcome NA.
+    outcome: default data_test
+    observation:
+      NC: >
+        The bank had not verified the GST number of {n} customers from the verification facility of the issuing
+        authority, in contravention of paragraph 16(12) of {md_short}.
+
+  - id: R-KYC-10
+    title: Reasons recorded when KYC applications are rejected
+    source_paras: ["17"]
+    requirement: Every rejection of an onboarding or periodic updation application has the reason recorded by the officer concerned.
+    test_type: data
+    evidence: [REG]
+    data_fields: [application_id, application_type, date, rejected_by, rejection_reason]
+    test_logic: |
+      1. Register exists (if not, NC).
+      2. Exception: rejection_reason blank or generic ("not eligible", "rejected", "as per policy") or rejected_by blank.
+    outcome: default data_test
+    observation:
+      NC: >
+        The bank did not record the reasons for rejection in {n} out of {N} applications for onboarding / periodic
+        updation of KYC rejected during {period}, in contravention of paragraph 17 of {md_short}.
+
+  - id: R-KYC-11
+    title: Every customer is risk-categorised
+    source_paras: ["19(1)"]
+    requirement: Every customer is placed in the low, medium or high risk category.
+    test_type: data
+    evidence: [DUMP]
+    data_fields: [cust_id, risk_category, risk_category_date]
+    test_logic: |
+      Population: all customers with at least one active or dormant account.
+      Exception: risk_category blank or not one of L / M / H.
+    outcome: default data_test
+    observation:
+      NC: >
+        The bank had not categorised {n} customers (out of {N}) into low, medium or high risk categories, in
+        contravention of paragraph 19(1) of {md_short}.
+
+  - id: R-KYC-12
+    title: Risk categorisation follows the prescribed parameters
+    source_paras: ["19(3)"]
+    requirement: Risk categorisation uses the parameters in para 19(3), and customers that meet the bank's own high-risk criteria are not shown as low or medium risk.
+    test_type: policy + data
+    evidence: [POL, DUMP]
+    data_fields: [cust_id, cust_type, occupation_or_business, pep_flag, risk_category, product_code, channel]
+    test_logic: |
+      1. Policy: the categorisation method names the 19(3) parameters (identity, social / financial status, nature
+         of business, location, geography of customer and transactions, products, delivery channel, transaction types).
+      2. Data: take the high-risk criteria from the bank's own policy (e.g. PEP, certain business types, non-face-to-face
+         onboarding). Exception: a customer meeting a criterion but with risk_category L or M.
+    outcome:
+      C:  parameters covered and 0 data exceptions
+      PC: parameters partly covered, or data exceptions within the default threshold
+      NC: no defined method, or data exceptions above the threshold
+    observation:
+      NC: >
+        {n} customers meeting the bank's own criteria for high-risk categorisation ({criteria}) were categorised
+        as low / medium risk, indicating that the risk categorisation was not based on the parameters prescribed
+        under paragraph 19(3) of {md_short}.
+
+  - id: R-KYC-13
+    title: Risk category kept confidential
+    source_paras: ["19(4)"]
+    requirement: The risk category and the reasons for it are not revealed to the customer.
+    test_type: process
+    evidence: [INFO]
+    data_fields: [passbook_format, statement_format, mobile_app_screen, customer_letters]
+    test_logic: |
+      Inspect customer-facing outputs (passbook, statement, app / net banking screens, letters, SMS templates).
+      Exception: any output that shows the risk category or the reason.
+    outcome:
+      C:  no output shows it
+      PC: not used
+      NC: any output shows it
+    observation:
+      NC: >
+        The bank disclosed the risk categorisation of its customers in {channel}, in contravention of paragraph
+        19(4) of {md_short}.
+
+  - id: R-KYC-14
+    title: Periodic updation of KYC within the mandated periodicity
+    source_paras: ["41(1)", "41(2)"]
+    source_text: >
+      41(1) ... the bank shall carry out periodic updation at least once in every two years for high-risk
+      customers, once in every eight years for medium risk customers and once in every 10 years for low-risk
+      customers from the date of opening of the account / last KYC updation. 41(2) ... in respect of an individual
+      customer who is categorised as low-risk, the bank shall allow all transactions and ensure the updation of KYC
+      within one year of its falling due for KYC or up to June 30, 2026, whichever is later.
+    requirement: Every customer's KYC is updated within 2 years (high risk), 8 years (medium) or 10 years (low) from account opening or the last updation.
+    test_type: data
+    evidence: [DUMP, POL]
+    data_fields: [cust_id, cust_type, risk_category, open_date, last_kyc_update_date, inspection_ref_date]
+    test_logic: |
+      base_date = last_kyc_update_date, or the earliest open_date of the customer when no updation is recorded.
+      period = 2 years (H), 8 years (M), 10 years (L).
+      due_date = base_date + period.
+      Overdue when inspection_ref_date > due_date.
+      Low-risk individuals (41(2)): count as a breach only when inspection_ref_date > max(due_date + 1 year, 30 Jun 2026).
+      Report counts separately for H, M and L, with the oldest overdue case.
+      Policy part: the periodicity is documented in the Board-approved KYC policy (41(1), last sentence).
+    outcome:
+      C:  0 overdue cases and periodicity in the policy
+      PC: overdue cases only in M / L, within the default threshold
+      NC: any overdue high-risk case, or overdue rate above the threshold, or periodicity not in the policy
+    observation:
+      NC: >
+        The bank had not carried out periodic updation of KYC in respect of {n_H} high-risk customers (out of
+        {N_H}), {n_M} medium-risk customers (out of {N_M}) and {n_L} low-risk customers (out of {N_L}) within the
+        mandated periodicity of two, eight and ten years respectively, as on {inspection_ref_date}, in
+        contravention of paragraph 41(1) of {md_short}. In {n_old} cases, the updation was overdue by more than
+        {k} years.
