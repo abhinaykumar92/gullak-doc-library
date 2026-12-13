@@ -147,6 +147,7 @@ def main() -> None:
         print(f"=== {q} ===")
         for i, r in enumerate(res, 1):
             print(f"  {i}. [{r['docId']} para {r['para']}] (score={r['score']}) {r['heading'] or r['chapter'][:50]} :: {r['snippet'][:120]}")
+    Path("/tmp/rbi_cache").mkdir(parents=True, exist_ok=True)
     Path("/tmp/rbi_cache/test_queries.json").write_text(
         json.dumps(all_out, indent=2, ensure_ascii=False), encoding="utf-8"
     )
