@@ -41,7 +41,8 @@ Conventions:
     2. If a committee approved it, check that a Board resolution delegated this power to that committee.
     3. Check that the policy has a section for each of the four elements in paragraph 5(2).
     4. Check that Board-approved risk-based approach controls and procedures exist (in the policy or separately).
-- **Not complied if:** No KYC policy, or the approver is neither the Board nor a committee with delegated power. Any of the four key elements is missing. No Board-approved risk-based approach controls and procedures.
+    5. Evidence that the bank monitors how the controls work and strengthened them where gaps were found (compliance or audit reports, Board notes) (10).
+- **Not complied if:** No KYC policy, or the approver is neither the Board nor a committee with delegated power. Any of the four key elements is missing. No Board-approved risk-based approach controls and procedures. Step 5 shows no monitoring of the controls (sub-item check).
 - **Observation (no policy):** The bank had not put in place a KYC policy approved by its Board of Directors or a committee of the Board to which the power had been delegated, in contravention of paragraph 5(1) of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (elements missing):** The KYC policy of the bank, approved by {approval_authority} on {approval_date}, did not include {missing_elements} as key element(s), in contravention of paragraph(s) 5(2) {and_15} of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (no rba):** The bank had not put in place Board-approved policies, controls and procedures for a risk-based approach to mitigation and management of ML / TF risks, in contravention of paragraph 10 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
@@ -85,12 +86,14 @@ Conventions:
 - **Evidence and fields:**
     - INFO-RA (INFO): assessment_title, scope, date, approved_by, risk_ratings, mitigation_measures
     - MIN-BOARD (MIN): meeting_date, body, agenda_item, decision
+    - COM-AUTH (COM): authority, subject, sent_date
 - **Test:**
     1. Obtain the last two risk assessments and the minutes where they were placed.
     2. Check the scope covers all six dimensions in 9(1) and refers to sector vulnerabilities shared by the regulator.
     3. Check the Board / committee fixed the periodicity and the gap between assessments is 12 months or less.
     4. Check the outcome was placed before the Board or the delegated committee.
-- **Not complied if:** No documented assessment, or a dimension in 9(1) is not covered. More than 12 months between two assessments, or none in the last 12 months. Outcome not placed before the Board or delegated committee.
+    5. Check the outcome was made available to competent authorities and self-regulating bodies when they asked for it (9(3)).
+- **Not complied if:** No documented assessment, or a dimension in 9(1) is not covered. More than 12 months between two assessments, or none in the last 12 months. Outcome not placed before the Board or delegated committee. Step 5 fails or finds 1 or more cases (sub-item check).
 - **Observation (not done):** The bank had not carried out a Money Laundering (ML) and Terrorist Financing (TF) Risk Assessment exercise during {period}, in contravention of paragraph 9(1) of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (not reviewed):** The bank had not reviewed its ML / TF Risk Assessment at least annually; the last review was carried out on {last_date}, in contravention of paragraph 9(2) of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (scope gap):** The ML / TF Risk Assessment of the bank did not cover {missing_dimensions}, in contravention of paragraph 9(1) of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
@@ -106,11 +109,12 @@ Conventions:
 - **Evidence and fields:**
     - INFO-RA (INFO): assessment_title, scope, date, approved_by, mitigation_measures
     - MIN-BOARD (MIN): meeting_date, agenda_item, decision
-    - INFO-SYSTEM (INFO): system_name, module, demo_date
+    - INFO-SYSTEM (INFO): system_name, module, demo_date, parameter, value
 - **Test:**
     1. List products, channels and technologies launched in the period (for example UPI, mobile banking, V-CIP, BC model).
     2. For each, find an ML / TF risk assessment dated before the launch date.
-- **Not complied if:** Any launch without a prior ML / TF risk assessment.
+    3. For each new product or channel, check the EDD measures and monitoring scenarios that the assessment called for were put in place (71(2)).
+- **Not complied if:** Any launch without a prior ML / TF risk assessment. Step 3 fails or finds 1 or more cases (sub-item check).
 - **Observation:** The bank launched {n} new product(s) / delivery channel(s) ({names}) without undertaking an ML / TF risk assessment prior to their launch, in contravention of paragraph 71 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-05 KYC compliance framework, audit coverage and no outsourcing of KYC decisions
@@ -148,12 +152,14 @@ Conventions:
 - **Evidence and fields:**
     - MIN-BOARD (MIN): meeting_date, body, decision
     - COM-AUTH (COM): authority, subject, sent_date, reference_no, acknowledgement
+    - POL-KYC (POL): policy_text
 - **Test:**
     1. Board resolution nominating the Designated Director; check the person is senior management or equivalent.
     2. Appointment of the Principal Officer at management level.
     3. Designated Director and Principal Officer are not the same person.
     4. Communication to both FIU-IND and RBI for the current holders and for each change in the period.
-- **Not complied if:** Either post vacant, the same person holds both, or details not communicated to FIU-IND or RBI.
+    5. The Principal Officer's responsibilities (compliance, transaction monitoring, sharing and reporting information) are written in the policy or the appointment order (14(1)).
+- **Not complied if:** Either post vacant, the same person holds both, or details not communicated to FIU-IND or RBI. Step 5 fails or finds 1 or more cases (sub-item check).
 - **Observation (not appointed):** The bank had not nominated a {post} as on {date}, in contravention of paragraph {para} of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (same person):** The bank had nominated its Principal Officer, {name}, as the Designated Director, in contravention of paragraph 13(3) of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (not communicated):** The bank had not communicated the name, designation, address and contact details of its {post} to {authority}, in contravention of paragraph {para} of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
@@ -192,7 +198,8 @@ Conventions:
     2. Staff recruited in the period without screening.
     3. Frontline, compliance and account-opening staff with no KYC / AML training in the period.
     4. Audit staff with no KYC / AML training.
-- **Not complied if:** No Know Your Employee policy or no training programme. Any staff in step 2, 3 or 4.
+    5. Staff posted to KYC / AML / CFT work (Principal Officer's cell, alert review team) were selected on recorded criteria such as integrity and KYC / AML knowledge; training differs for frontline, compliance and new-customer staff, and front desk staff are trained on customer-education issues (78(2), 78(3)).
+- **Not complied if:** No Know Your Employee policy or no training programme. Any staff in step 2, 3 or 4. Step 5 fails or finds 1 or more cases (sub-item check).
 - **Observation (no kye):** The bank had not put in place a screening mechanism, including a Know Your Employee / Staff policy, as a part of its recruitment process, in contravention of paragraph 78(1) of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (not screened):** {n} of the {N} staff recruited during {period} were not screened as per the bank's Know Your Employee policy, in contravention of paragraph 78(1) of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (not trained):** {n} staff deployed in frontline / compliance / account opening / audit functions had not been imparted any training on KYC / AML / CFT during {period}, in contravention of paragraph 78(3) of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
@@ -221,23 +228,28 @@ Conventions:
 
 #### R-KYC-10 CDD completed and mandatory documents obtained before an account is opened or operated (individuals)
 
-- **Paragraphs:** 16(2), 16(3), 16(4), 20(1), 22, 75, 4(2)(v)
+- **Paragraphs:** 16(2), 16(3), 16(4), 20(1), 22, 75, 4(2)(v), 4(1)(xiv), 16(5)
 - **Rule:** The bank must complete CDD before it opens an account or allows any transaction. For an individual (and for a beneficial owner, authorised signatory or power of attorney holder of an entity) it must hold: Aadhaar number, proof of possession of Aadhaar, an OVD or equivalent e-document, or a KYC Identifier with consent; and PAN, its equivalent e-document, or Form 60; and the mandatory information its own policy specifies.
 - **Applies to:** All banks; small accounts (R-KYC-28) and OTP e-KYC accounts (R-KYC-25) have their own conditions
 - **Test type:** data
 - **Period:** Accounts opened during the inspection period; transactions during the inspection period
 - **Evidence and fields:**
-    - DUMP-CUST (DUMP): cust_id, cust_type, ovd_type, ovd_number_masked, aadhaar_reference, ckyc_identifier, pan, form60_flag, kyc_status, onboarding_date, occupation_or_business, annual_income, address_current
+    - DUMP-CUST (DUMP): cust_id, cust_type, ovd_type, ovd_number_masked, aadhaar_reference, ckyc_identifier, pan, form60_flag, kyc_status, onboarding_date, occupation_or_business, annual_income, address_current, ckyc_consent_flag, ckyc_download_ref, deemed_ovd_flag, ovd_current_address_date, nationality
     - DUMP-ACCT (DUMP): account_no, cust_id, holder_role, open_date, account_type, status
     - DUMP-TXN (DUMP): account_no, txn_date, amount, dr_cr
     - POL-KYC (POL): policy_text
+    - INFO-FILES (INFO): cust_id, file_type, file_contents
+    - INFO-FORMS (INFO): format_name, sample_copy
 - **Test:**
     1. Population: individual customers (and individual signatories / POA holders) of accounts opened in the period, excluding small and OTP e-KYC accounts.
     2. Exception A (identity): no Aadhaar number, proof of possession of Aadhaar, OVD / e-document or KYC Identifier on record.
     3. Exception B (PAN): neither PAN, e-PAN nor Form 60 on record.
     4. Exception C (policy fields): any field the bank's own policy lists as mandatory is blank (16(4)).
     5. Exception D (operations): a transaction posted while kyc_status was incomplete.
-- **Not complied if:** 1 or more exceptions in A to D.
+    6. Exception E (KYC Identifier): customer onboarded on a KYC Identifier with no record of the explicit consent to download, or no CKYCR download reference (22(4), 22(6) first proviso (v)).
+    7. Exception F (deemed OVD): address proved by a deemed OVD (utility bill, property or municipal tax receipt, pension payment order, employer's allotment letter) and no OVD with the current address within three months; utility bill more than two months old on the opening date; on a sample of files, a foreign national's address document not issued by a foreign government department or without the embassy letter, or an OVD in a changed name without a marriage certificate or gazette notification (4(1)(xiv) proviso and Explanation).
+    8. Account opening form asks for information beyond the policy's mandatory list with no consent line for it (16(5); form review).
+- **Not complied if:** 1 or more exceptions in A to D. Any of steps 6 to 8 fails or finds 1 or more cases (sub-item checks).
 - **Observation:** The bank had opened {n} account(s) during {period} without obtaining {missing_items} as part of the customer due diligence procedure, and allowed transactions in {m} of them, in contravention of paragraphs 16(3), 22 {and_75} of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-11 One customer, one UCIC, and UCIC for frequent walk-in customers
@@ -428,12 +440,14 @@ Conventions:
     - DUMP-REMIT (DUMP): instrument_type, issue_date, amount, purchaser_name, purchaser_pan, payment_mode, walk_in_flag, id_document_ref
     - REG-TPP (REG): sale_date, product, customer_type, cust_id_or_walk_in_id, amount, pan
     - DUMP-WIRE (DUMP): txn_date, amount, originator_name, originator_account, originator_address_or_id, domestic_or_cross_border
+    - DUMP-CUST (DUMP): id_doubt_date, reidentification_date
 - **Test:**
     1. Walk-in transactions of ₹50,000 or more with no identification record.
     2. Connected walk-in transactions: same purchaser (name + PAN / phone / ID) on the same or consecutive days adding up to ₹50,000 or more, each below ₹50,000, with no identification.
     3. Cross-border transfers for non-account holders with no identification.
     4. Product sales above ₹50,000 with no identification.
-- **Not complied if:** 1 or more cases.
+    5. Customers where the bank recorded a doubt about identity data (returned mail, failed PAN or Aadhaar verification, name mismatch, fraud report) and did not identify the customer again (20(3)).
+- **Not complied if:** 1 or more cases. Step 5 fails or finds 1 or more cases (sub-item check).
 - **Observation:** The bank had undertaken {n} transactions aggregating ₹{amount} for walk-in customers, each / together amounting to ₹50,000 and above (including {m} cases of transactions apparently structured below ₹50,000), without identifying the customers, in contravention of paragraph(s) {paras_breached} of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-22 Reliance on CDD by a third party or intermediary only within the conditions
@@ -444,13 +458,15 @@ Conventions:
 - **Test type:** register
 - **Period:** Inspection period
 - **Evidence and fields:**
-    - REG-RELIANCE (REG): cust_id, third_party_name, third_party_regulator, third_party_country, records_obtained_date
-    - DUMP-CUST (DUMP): cust_id, onboarding_date, onboarding_mode
+    - REG-RELIANCE (REG): cust_id, third_party_name, third_party_regulator, third_party_country, records_obtained_date, undertaking_ref, edd_done_date
+    - DUMP-CUST (DUMP): cust_id, onboarding_date, onboarding_mode, risk_category, pep_flag
 - **Test:**
     1. Population: customers onboarded relying on third-party CDD.
     2. Exception: records obtained after the onboarding date or not at all.
     3. Exception: third party not regulated, or located in a FATF-listed jurisdiction.
-- **Not complied if:** 1 or more exceptions.
+    4. No undertaking or arrangement that the third party will give copies of identification data and other CDD documents on request without delay (21(2)).
+    5. Customers onboarded on third-party CDD who carry high-risk indicators (PEP, high-risk country, high risk category) with no EDD of the bank's own (21(5), 45(6)).
+- **Not complied if:** 1 or more exceptions. Any of steps 4 to 5 fails or finds 1 or more cases (sub-item checks).
 - **Observation:** In {n} cases, the bank relied on customer due diligence done by third parties without {condition_failed}, in contravention of paragraph 21 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 ### Chapter VI A – CDD Procedure in case of Individuals
@@ -466,12 +482,14 @@ Conventions:
     - DUMP-CUST (DUMP): cust_id, aadhaar_reference, ovd_type, onboarding_mode, onboarding_date
     - REG-EXCEPT (REG): cust_id, exception_date, grounds, method_used, authorising_official, concurrent_audit_date
     - INFO-SYSTEM (INFO): system_name, module, parameter, value
+    - REG-REJECT (REG): application_id, date, rejection_reason
 - **Test:**
     1. Customers with an Aadhaar number on record and no e-KYC authentication reference.
     2. Proof of possession of Aadhaar accepted with no offline verification and no digital KYC record.
     3. Full 12-digit Aadhaar numbers stored in CBS fields or document images where authentication was not required (scan text fields for 12-digit patterns; sample images).
     4. Exception database exists; each exception case has grounds, customer details and authorising official, and was covered by concurrent audit.
-- **Not complied if:** 1 or more cases in steps 1 to 3, or step 4 fails.
+    5. Account refused or delayed because the customer did not give an Aadhaar number, where the customer did not seek a benefit or subsidy under section 7 of the Aadhaar Act (22(6) Explanation 4; check the rejection register and the policy).
+- **Not complied if:** 1 or more cases in steps 1 to 3, or step 4 fails. Step 5 fails or finds 1 or more cases (sub-item check).
 - **Observation (not authenticated):** The bank had not carried out authentication of the Aadhaar number of {n} customers using UIDAI's e-KYC authentication facility / offline verification, in contravention of paragraph 22 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (not redacted):** The bank was storing the full Aadhaar number of {n} customers in its records without redaction, though authentication was not required, in contravention of Explanation 1 to paragraph 22 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (exception db):** The bank had not recorded {n} cases of exception handling in a centralised exception database / had not subjected them to concurrent audit, in contravention of paragraph 22 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
@@ -487,13 +505,17 @@ Conventions:
     - LOG-DKYC (REG): caf_no, cust_id, officer_id, gps, capture_timestamp, customer_otp_mobile, officer_mobile, officer_declaration_otp_time, activation_officer, activation_date, transaction_ref_id
     - INFO-SYSTEM (INFO): system_name, module, parameter, value, demo_date
     - DUMP-CUST (DUMP): cust_id, mobile_no, staff_flag
+    - INFO-FILES (INFO): cust_id, file_type, file_contents
 - **Test:**
     1. System demo: login-id plus password or OTP access; live capture only (no upload of saved photos); watermark fields present.
     2. Exception A: customer OTP sent to a mobile number registered to a bank officer or staff member (match against staff mobile list).
     3. Exception B: CAF with no officer declaration OTP, no GPS or no watermark.
     4. Exception C: account activated by the same officer who captured the KYC (no activation request to a separate officer), or before the CAF was signed and uploaded.
     5. Where a relative's mobile was used, check it is noted on the CAF.
-- **Not complied if:** Step 1 fails, or 1 or more exceptions.
+    6. Sample CAFs: the GPS co-ordinates in the watermark do not match the branch or the recorded visit location, or the document image is of a photocopy or a screen rather than the original OVD (23(3), 23(6)).
+    7. Sample photographs: customer photo not live, background not white, customer or document not clearly readable, document not photographed from above (23(5) to 23(7)).
+    8. Sample CAFs: entries differ from the document image, mandatory fields blank, the officer's check under 23(12) not recorded, or the CAF not digitally signed by the officer and not scanned and uploaded with the customer's signature or thumb impression (23(8), 23(12), 23(13)).
+- **Not complied if:** Step 1 fails, or 1 or more exceptions. Any of steps 6 to 8 fails or finds 1 or more cases (sub-item checks).
 - **Observation:** In {n} cases of digital KYC, {defect} (for instance, the OTP for customer signature was sent to the mobile number of the bank's authorised officer in {m} cases), in contravention of paragraph 23 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-25 Aadhaar OTP e-KYC (non-face-to-face) accounts kept within limits and converted within one year
@@ -506,7 +528,7 @@ Conventions:
 - **Evidence and fields:**
     - DUMP-ACCT (DUMP): account_no, cust_id, account_type, onboarding_mode, open_date, status, balance, sanction_amount, close_date, operation_ceased_flag
     - DUMP-TXN (DUMP): account_no, txn_date, amount, dr_cr
-    - DUMP-CUST (DUMP): cust_id, onboarding_mode, last_kyc_update_date
+    - DUMP-CUST (DUMP): cust_id, onboarding_mode, last_kyc_update_date, aadhaar_linked_mobile, mobile_no
     - LOG-CKYC (REG): cust_id, upload_date, nftf_otp_flag
     - INFO-SYSTEM (INFO): system_name, module, parameter, value
 - **Test:**
@@ -517,7 +539,8 @@ Conventions:
     5. One year: accounts older than one year with no full CDD; deposit account not closed, or loan account allowed a debit.
     6. Consent and no-other-account declaration missing; CKYCR upload without the OTP e-KYC flag.
     7. System: alerts exist for these limits.
-- **Not complied if:** 1 or more cases in steps 2 to 6, or no alert system (step 7).
+    8. Transaction alerts or OTPs sent to a mobile number other than the one registered with Aadhaar (24(2)).
+- **Not complied if:** 1 or more cases in steps 2 to 6, or no alert system (step 7). Step 8 fails or finds 1 or more cases (sub-item check).
 - **Observation:** In {n} accounts opened using Aadhaar OTP based e-KYC in non-face-to-face mode, the bank {breach} (balance / credit limits breached in {a} accounts; accounts continued beyond one year without CDD in {b} accounts), in contravention of paragraph 24 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-26 V-CIP infrastructure meets the minimum standards
@@ -531,26 +554,32 @@ Conventions:
     - INFO-SYSTEM (INFO): system_name, module, parameter, value, demo_date
     - AUD (AUD): report_type, period_covered, auditor, date, kyc_findings, compliance_status
     - AGR (AGR): counterparty, agreement_type, data_ownership_clause, date
+    - LOG-VCIP (REG): session_id, consent_record_ref
+    - INFO-FILES (INFO): cust_id, file_type, file_contents
 - **Test:**
     1. Hosting and network: in-house; cloud contract gives data ownership to the bank and immediate transfer.
     2. VAPT and security audit by a CERT-In empanelled auditor before roll-out and at the periodicity the bank's policy sets; critical gaps closed before go-live.
     3. Functional and performance testing of the application and APIs before go-live.
     4. Demo: IP geo-fencing, GPS and time stamp on video, liveness and face-match.
     5. Forged identity cases detected through V-CIP reported as cyber events.
-- **Not complied if:** Any of steps 1 to 5 fails.
+    6. End-to-end encryption standard documented; customer consent recorded in an auditable, alteration-proof form (sample sessions) (26(1)(ii)).
+    7. Sample recordings: video quality does not allow identification beyond doubt; liveness check turned down a customer only for being unable to make gestures, ignoring special needs (26(1)(iv), 26(1)(v) Explanation).
+- **Not complied if:** Any of steps 1 to 5 fails. Any of steps 6 to 7 fails or finds 1 or more cases (sub-item checks).
 - **Observation:** The V-CIP infrastructure of the bank did not meet the minimum standards in that {defect}, in contravention of paragraph 26(1) of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-27 V-CIP sessions follow the procedure, and records are kept in India
 
-- **Paragraphs:** 26(2), 26(3)
+- **Paragraphs:** 26(2), 26(3), 25(1)
 - **Rule:** Each V-CIP must follow the bank's SOP and be done by trained officials. Aadhaar XML / QR must not be older than three working days, the video must be within three working days of obtaining identity data, a clear PAN image must be captured and PAN verified (no printed e-documents), prompting must lead to rejection, and BC assistance must be recorded. Accounts opened by V-CIP become operational only after concurrent audit. Recordings and data must be stored in India with activity logs.
 - **Applies to:** Banks that use V-CIP
 - **Test type:** data, policy
 - **Period:** Inspection period
 - **Evidence and fields:**
-    - LOG-VCIP (REG): session_id, cust_id, official_id, session_date, id_method, aadhaar_xml_or_qr_date, ckyc_download_date, pan_image_flag, pan_verified_flag, bc_assisted_flag, bc_id, result, concurrent_audit_date, account_activation_date, storage_location
+    - LOG-VCIP (REG): session_id, cust_id, official_id, session_date, id_method, aadhaar_xml_or_qr_date, ckyc_download_date, pan_image_flag, pan_verified_flag, bc_assisted_flag, bc_id, result, concurrent_audit_date, account_activation_date, storage_location, video_file_count, call_dropped_flag, fresh_session_flag, negative_list_check_flag, current_address_record_flag, economic_profile_confirmed_flag, recording_timestamp_flag, activity_log_ref
     - POL-OTHER (POL): policy_name, policy_text, approval_date
     - REG-HR (REG): employee_id, role, training_course, training_date
+    - INFO-FILES (INFO): cust_id, file_type, file_contents
+    - DUMP-CUST (DUMP): constitution
 - **Test:**
     1. SOP for V-CIP exists; officials who ran sessions are trained.
     2. Aadhaar XML / QR date more than 3 working days before the session.
@@ -558,8 +587,15 @@ Conventions:
     4. No PAN image (unless e-PAN) or PAN not verified.
     5. Account activated before the concurrent audit date, or no concurrent audit.
     6. BC-assisted sessions without BC details.
-    7. Recordings stored outside India, or no activity log.
-- **Not complied if:** Step 1 fails, or 1 or more cases in steps 2 to 7.
+    7. Recordings stored outside India, without date and time stamp, or not retrievable by date; no activity log with the official's credentials (26(3)).
+    8. Sessions with more than one video file that were not restarted as a fresh session, or a call drop not followed by a fresh session (26(2)(ii)).
+    9. Sample recordings: the same fixed question set in every session, or prompting at the customer end that did not lead to rejection (26(2)(iii), 26(2)(iv)).
+    10. Approved sessions with no check of existing customer, earlier rejection or negative list in the workflow (26(2)(v)).
+    11. Session with no audio-video recording or customer photograph, or identification by a mode other than the four permitted: OTP e-KYC, offline Aadhaar, CKYCR download, equivalent e-document or DigiLocker (26(2)(vi)).
+    12. Current address differs from the OVD with no record of the current address; economic and financial profile not confirmed in the session (26(2)(x)).
+    13. Sample recordings: printed copy of an e-document or e-PAN shown; photograph or identification details in Aadhaar / OVD and PAN not matching the customer (26(2)(xii), 26(2)(xiii)).
+    14. Proprietorship firms onboarded by V-CIP without equivalent e-documents of the activity proofs (25(1) proviso).
+- **Not complied if:** Step 1 fails, or 1 or more cases in steps 2 to 7. Any of steps 8 to 14 fails or finds 1 or more cases (sub-item checks).
 - **Observation:** In {n} accounts opened through V-CIP, the bank {defect} (for instance, {m} accounts were made operational before concurrent audit), in contravention of paragraph 26(2) of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-28 Small accounts operated within limits and conditions
@@ -570,10 +606,11 @@ Conventions:
 - **Test type:** data, system
 - **Period:** Inspection period, by financial year and by month
 - **Evidence and fields:**
-    - DUMP-ACCT (DUMP): account_no, cust_id, product_code, account_type, branch_code, open_date, status, balance
+    - DUMP-ACCT (DUMP): account_no, cust_id, product_code, account_type, branch_code, open_date, status, balance, prisoner_flag, jail_address_proof_date
     - DUMP-TXN (DUMP): account_no, txn_date, amount, dr_cr, mode, counterparty_country, narration
     - DUMP-CUST (DUMP): cust_id, kyc_status, ovd_type
     - INFO-SYSTEM (INFO): system_name, module, parameter, value
+    - REG-ALERT (REG): account_no, disposition, str_ref
 - **Test:**
     1. Population: accounts with the small account product code.
     2. Credits above ₹1,00,000 in a financial year; debits above ₹10,000 in a calendar month; balance above ₹50,000 on any day (excluding Government grant / welfare / procurement credits).
@@ -581,7 +618,9 @@ Conventions:
     4. Still operational more than 12 months after opening with no OVD-application evidence, or more than 24 months without full CDD.
     5. Opened at a non-CBS branch; no photo or officer certificate (sample).
     6. System: transactions are blocked before a limit is breached.
-- **Not complied if:** 1 or more cases in steps 2 to 5, or step 6 fails.
+    7. Accounts of prisoners: no certificate of the officer-in-charge of the jail, or account operated after a year without the annual address proof from the jail (27(4)(ii) proviso).
+    8. Small accounts with an alert or STR (suspicion) where identity was not then established under paragraph 22 or by V-CIP (27(4)(viii)).
+- **Not complied if:** 1 or more cases in steps 2 to 5, or step 6 fails. Any of steps 7 to 8 fails or finds 1 or more cases (sub-item checks).
 - **Observation:** In {n} small accounts, the bank allowed {breach} (credits beyond ₹1 lakh in {a}, monthly withdrawals beyond ₹10,000 in {b}, balance beyond ₹50,000 in {c}, operation beyond the permitted period in {d} accounts), in contravention of paragraph 27 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-29 Account transferred between branches only with KYC complete and not due
@@ -628,7 +667,7 @@ Conventions:
 - **Test type:** data
 - **Period:** Accounts opened during the inspection period; document check on a sample of files
 - **Evidence and fields:**
-    - DUMP-CUST (DUMP): cust_id, cust_type, constitution, pan, form60_flag, address_current, kyc_status
+    - DUMP-CUST (DUMP): cust_id, cust_type, constitution, pan, form60_flag, address_current, kyc_status, trustee_status_declared_flag
     - DUMP-ACCT (DUMP): account_no, cust_id, holder_role, open_date
     - INFO-FORMS (INFO): format_name, sample_copy
 - **Test:**
@@ -636,7 +675,8 @@ Conventions:
     2. Exception: entity with no PAN (or Form 60 where the paragraph allows it).
     3. Exception: no authorised signatory / POA holder linked with complete CDD.
     4. Sample of files: any listed document missing.
-- **Not complied if:** 1 or more exceptions.
+    5. Trust accounts, and transactions by trustees under 20(2), (5) and (6), with no declaration by the trustees of their status at the start (36(3) proviso).
+- **Not complied if:** 1 or more exceptions. Step 5 fails or finds 1 or more cases (sub-item check).
 - **Observation:** The bank had opened {n} accounts of legal entities without obtaining {missing_documents}, in contravention of paragraph(s) {paras_breached} of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-32 Beneficial owners of legal persons identified and verified
@@ -647,15 +687,18 @@ Conventions:
 - **Test type:** data
 - **Period:** Non-individual customers with accounts open on the reference date
 - **Evidence and fields:**
-    - DUMP-CUST (DUMP): cust_id, cust_type, constitution, kyc_status
+    - DUMP-CUST (DUMP): cust_id, cust_type, constitution, kyc_status, listed_entity_flag, listing_evidence_ref
     - DUMP-ACCT (DUMP): account_no, cust_id, holder_role
     - REG-RELIANCE (REG): cust_id, account_type, sub_account_bo_identified
+    - INFO-FILES (INFO): cust_id, file_type, file_contents
 - **Test:**
     1. Population: non-individual customers that are not listed entities or their subsidiaries.
     2. Exception: no beneficial owner linked (holder_role BO), and no senior managing official recorded.
     3. Exception: beneficial owner linked but without complete CDD.
     4. Intermediary / pooled accounts where beneficial owners of sub-accounts are not identified.
-- **Not complied if:** 1 or more exceptions.
+    5. Customers treated as exempt from beneficial owner identification as listed entities or their subsidiaries, with no evidence of the listing (37(1)).
+    6. Trust, nominee or fiduciary accounts with no evidence of the identity of the trustee / nominee / intermediary and of the persons for whom they act, or no details of the arrangement (37(2); sample of files).
+- **Not complied if:** 1 or more exceptions. Any of steps 5 to 6 fails or finds 1 or more cases (sub-item checks).
 - **Observation:** The bank had not identified / verified the beneficial owners in respect of {n} accounts of legal entities (out of {N}), in contravention of paragraph 37 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-33 Ongoing due diligence through a transaction monitoring system that covers the mandated patterns
@@ -729,7 +772,7 @@ Conventions:
 - **Test type:** data
 - **Period:** Updations done during the inspection period
 - **Evidence and fields:**
-    - LOG-KYCUPD (REG): cust_id, updation_date, mode, channel, change_type, self_declaration_ref, documents_obtained, ack_given_date, intimation_sent_date, address_verified_date, processed_by
+    - LOG-KYCUPD (REG): cust_id, updation_date, mode, channel, change_type, self_declaration_ref, documents_obtained, ack_given_date, intimation_sent_date, address_verified_date, processed_by, declaration_source_contact, bc_id, biometric_auth_ref
     - DUMP-CUST (DUMP): cust_id, date_of_birth, minor_flag, ovd_type, ovd_expiry_date, mobile_no
 - **Test:**
     1. Address-change updations with no positive confirmation, or confirmation more than 2 months after the declaration.
@@ -738,7 +781,9 @@ Conventions:
     4. Customers who turned 18 before the reference date, account opened as minor, with no fresh photo / CDD after turning major.
     5. e-KYC updations where the authenticating mobile differs from the profile mobile.
     6. Self-declarations received through BCs not recorded in the bank's system.
-- **Not complied if:** 1 or more cases in steps 1 to 6.
+    7. Self-declarations received through a channel that 41(3)(i) and (ii) do not allow, such as an email or mobile number not registered with the bank (41(3)(i), 41(3)(ii)).
+    8. Updations through a BC with no biometric e-KYC authentication record (where the electronic option exists), or no acknowledgement given to the customer (41(3)(iv)).
+- **Not complied if:** 1 or more cases in steps 1 to 6. Any of steps 7 to 8 fails or finds 1 or more cases (sub-item checks).
 - **Observation:** In {n} cases of updation / periodic updation of KYC carried out during {period}, the bank {defect}, in contravention of paragraph(s) {paras_breached} of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-37 Updation of non-individual customers, with beneficial ownership refreshed
@@ -786,7 +831,7 @@ Conventions:
 - **Test type:** data
 - **Period:** Inspection period, after the notified date
 - **Evidence and fields:**
-    - DUMP-CUST (DUMP): cust_id, pan, form60_flag, risk_category
+    - DUMP-CUST (DUMP): cust_id, pan, form60_flag, risk_category, pan_refusal_date
     - DUMP-ACCT (DUMP): account_no, cust_id, account_type, status, operation_ceased_flag, close_date, close_reason
     - DUMP-TXN (DUMP): account_no, txn_date, amount, dr_cr
     - COM-AUTH (COM): subject, sent_date
@@ -795,7 +840,8 @@ Conventions:
     2. Exception: operations not ceased (debits in deposit accounts, debits in loan accounts), unless covered by the policy relaxation.
     3. Exception: operations ceased with no prior notice and hearing record.
     4. Exception: relaxation accounts not under enhanced monitoring.
-- **Not complied if:** 1 or more exceptions.
+    5. Customers who said in writing that they will not give PAN or Form 60, whose account was not closed after settling obligations and identifying the customer (42 second proviso).
+- **Not complied if:** 1 or more exceptions. Step 5 fails or finds 1 or more cases (sub-item check).
 - **Observation:** The bank allowed operations in {n} accounts of existing customers who had not submitted PAN / Form No. 60 by the notified date, in contravention of paragraph 42 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 ### Chapter VI F – Enhanced and Simplified Due Diligence
@@ -813,6 +859,7 @@ Conventions:
     - DUMP-TXN (DUMP): account_no, txn_id, txn_date, txn_time, amount, dr_cr, mode, counterparty_name, counterparty_account, counterparty_ifsc
     - LOG-KYCUPD (REG): cust_id, address_verified_date
     - REG-MOBCHG (REG): cust_id, old_mobile, new_mobile, effective_date
+    - INFO-SYSTEM (INFO): system_name, module, parameter, value, demo_date
 - **Test:**
     1. Population: accounts with a non-face-to-face onboarding mode other than OTP e-KYC.
     2. First transaction is not a credit, or is a credit from an account not in the customer's own name.
@@ -820,7 +867,8 @@ Conventions:
     4. PAN missing or not verified.
     5. Mobile used for OTP / alerts differs from the mobile at opening.
     6. Customer not categorised high risk before face-to-face / V-CIP verification.
-- **Not complied if:** 1 or more cases in steps 2 to 6.
+    7. Where the bank has V-CIP, the remote onboarding journey does not offer it as the first option (43(1); demo).
+- **Not complied if:** 1 or more cases in steps 2 to 6. Step 7 fails or finds 1 or more cases (sub-item check).
 - **Observation:** In {n} accounts opened in non-face-to-face mode, the bank did not undertake the enhanced due diligence measures, viz., {measures_missed}, in contravention of paragraph 43 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-41 Politically exposed persons identified, approved by senior management and monitored
@@ -889,12 +937,14 @@ Conventions:
     - DUMP-CUST (DUMP): cust_id, nationality, address_current
     - DUMP-TXN (DUMP): account_no, txn_date, amount, dr_cr, counterparty_country
     - LOG-KYCUPD (REG): cust_id, address_verified_date
+    - INFO-FILES (INFO): cust_id, file_type, file_contents
 - **Test:**
     1. Population: NRO accounts of foreign students.
     2. Exception: local address not declared and verified within 30 days.
     3. Exception: before verification, foreign remittances above USD 1,000 or withdrawals above ₹50,000.
     4. Exception: Pakistani national without prior RBI approval.
-- **Not complied if:** 1 or more exceptions.
+    5. Account opened without a passport with visa and immigration endorsement, a photograph, or the admission letter of the Indian institution (47(1); sample of files).
+- **Not complied if:** 1 or more exceptions. Step 5 fails or finds 1 or more cases (sub-item check).
 - **Observation:** In {n} NRO accounts of foreign students, the bank {defect}, in contravention of paragraph 47 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-45 Foreign Portfolio Investor accounts opened on the prescribed documents
@@ -928,12 +978,14 @@ Conventions:
     - DUMP-CUST (DUMP): cust_id, ovd_type
     - DUMP-TXN (DUMP): txn_id, account_no, txn_date, amount, mode, counterparty_name, narration
     - COM-AUTH (COM): authority, subject, sent_date, acknowledgement
+    - DUMP-WIRE (DUMP): msg_ref, bank_role, inward_msg_ref, txn_date
 - **Test:**
-    1. Retrieval drill: ask for a random sample of transactions from 5 years ago and identification records of accounts closed 4 to 5 years ago; time the retrieval.
+    1. Retrieval drill: ask for a random sample of transactions from 5 years ago (including wire transfer messages and third-party product sales) and identification records of accounts closed 4 to 5 years ago, including account files and business correspondence; time the retrieval.
     2. Check the transaction record carries nature, amount, currency, date and both parties.
     3. Exception: any sampled record not produced, or produced without the four elements.
     4. Requests from competent authorities in the period answered late or not at all.
-- **Not complied if:** 1 or more exceptions in steps 3 and 4.
+    5. Where the bank acted as intermediary and technical limits stopped cross-border information travelling with the domestic leg, no five-year record of all the information received (73(2)(ii)(b)).
+- **Not complied if:** 1 or more exceptions in steps 3 and 4. Step 5 fails or finds 1 or more cases (sub-item check).
 - **Observation:** The bank could not produce the {record_type} in respect of {n} out of {N} sample cases called for, indicating that records were not maintained / preserved as required under paragraph 49 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-47 Non-profit organisation customers registered on NITI Aayog DARPAN
@@ -949,7 +1001,8 @@ Conventions:
 - **Test:**
     1. Population: NPO customers (by flag, constitution trust / society / section 8, or name keywords such as trust, foundation, samiti, mandir, masjid, church, educational society; verify).
     2. Exception: no DARPAN ID on record.
-- **Not complied if:** 1 or more exceptions.
+    3. Closed NPO accounts: DARPAN registration records not kept for five years after the relationship ended or the account was closed (sample).
+- **Not complied if:** 1 or more exceptions. Step 3 fails or finds 1 or more cases (sub-item check).
 - **Observation:** The bank had not registered the details of {n} customers who are non-profit organisations on the DARPAN portal of NITI Aayog, in contravention of paragraph 50 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-48 Reports to FIU-IND filed fully and on time, kept confidential, and no account restricted only because of an STR
@@ -961,17 +1014,20 @@ Conventions:
 - **Period:** Inspection period, month by month
 - **Comparison:** Count of CTRs and STRs per month against the same months last year
 - **Evidence and fields:**
-    - REG-FIU (REG): report_type, period_or_trigger_date, suspicion_concluded_date, due_date, filing_date, ack_no, accounts_covered, rectification_date
+    - REG-FIU (REG): report_type, period_or_trigger_date, suspicion_concluded_date, due_date, filing_date, ack_no, accounts_covered, rectification_date, validation_status
     - DUMP-TXN (DUMP): account_no, txn_date, amount, dr_cr, mode, counterparty_country
     - DUMP-ACCT (DUMP): account_no, debit_hold_flag, freeze_flag, operation_ceased_flag
     - REG-ALERT (REG): alert_id, closed_date, disposition, str_ref
+    - AUD (AUD): report_type, kyc_findings
 - **Test:**
     1. For each month, check a CTR was filed and record the days of delay against the Rule 8 time limit.
     2. Re-perform CTR coverage: aggregate cash transactions per account per month against the Rule 3 threshold and find accounts missing from the CTR filed.
     3. STRs: days from the date of concluding suspicion (alert disposition) to filing, against the Rule 8 limit.
     4. NTR and CCR filed where the bank had NPO transactions or counterfeit notes.
     5. Accounts restricted (hold, freeze, ceased) where the only reason on record is an STR.
-- **Not complied if:** Any late or missing report, any account omitted from a CTR, or any account restricted only because of an STR.
+    6. Reports rejected by FIU-IND validation and not rectified, or rectified late (each day of delay counts); reports not in FIU-IND formats; for any non-computerised branch, no Principal Officer arrangement to feed its data into the electronic utility (52, 53).
+    7. Instances where the fact of a CTR / STR or of record maintenance was disclosed to the customer or a third party, from complaints, vigilance and audit records (53, confidentiality).
+- **Not complied if:** Any late or missing report, any account omitted from a CTR, or any account restricted only because of an STR. Any of steps 6 to 7 fails or finds 1 or more cases (sub-item checks).
 - **Observation (delay):** The bank delayed the filing of {n} {report_type}(s) with FIU-IND by {d1} to {d2} days during {period}, each day of delay constituting a separate violation, in contravention of paragraphs 51 and 53 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (omission):** The bank did not report {n} cash transactions aggregating ₹{amount} in its Cash Transaction Reports to FIU-IND for {months}, in contravention of paragraph 51 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (restriction):** The bank restricted operations in {n} accounts merely on the basis of the STRs filed, in contravention of paragraph 53 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
@@ -988,13 +1044,15 @@ Conventions:
     - DUMP-CUST (DUMP): cust_id, cust_name, date_of_birth, nationality, onboarding_date, sanctions_screened_date
     - DUMP-WIRE (DUMP): msg_ref, direction, domestic_or_cross_border, txn_date, originator_name, beneficiary_name
     - INFO-SYSTEM (INFO): system_name, module, parameter, value, demo_date
+    - DUMP-TXN (DUMP): counterparty_name, txn_date, amount
 - **Test:**
     1. Screening tool covers every list named in paragraphs 55 to 58 (list the ones missing).
     2. Days in the period with no list check; changes to a list taken into account more than one day late.
     3. Customers onboarded with no screening on or before the onboarding date.
     4. Customers not re-screened after a list update.
     5. Re-run: screen the full customer master and the cross-border wire originators / beneficiaries against current lists; any unresolved match is reported at once.
-- **Not complied if:** Any list missing, any day without a check, 1 or more cases in steps 3 and 4, or any true match in step 5.
+    6. Transactions put through for a customer or counterparty whose particulars match the designated lists (56(2)).
+- **Not complied if:** Any list missing, any day without a check, 1 or more cases in steps 3 and 4, or any true match in step 5. Step 6 fails or finds 1 or more cases (sub-item check).
 - **Observation (coverage):** The sanctions screening mechanism of the bank did not cover {lists_missing}, in contravention of paragraph(s) {paras_breached} of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (not daily):** The bank did not verify the sanctions lists on a daily basis; no verification was carried out on {n} days during {period}, in contravention of paragraphs 55(2) and 57 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 - **Observation (not screened):** {n} customers onboarded during {period} were not screened against the sanctions lists before the establishment of the relationship, in contravention of paragraphs 16(9) and 56(3) of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
@@ -1008,14 +1066,15 @@ Conventions:
 - **Period:** Inspection period
 - **Evidence and fields:**
     - REG-SCREEN (REG): hit_cust_id, disposition, reported_to, reported_date, run_date
-    - REG-FREEZE (REG): order_ref, order_date, authority, cust_id, account_no, action_taken, action_date, unfreeze_application_date, forwarded_to_cno_date
+    - REG-FREEZE (REG): order_ref, order_date, authority, cust_id, account_no, action_taken, action_date, unfreeze_application_date, forwarded_to_cno_date, trigger_type
     - COM-AUTH (COM): authority, subject, sent_date, reference_no
     - DUMP-TXN (DUMP): account_no, txn_date, amount, dr_cr
 - **Test:**
     1. True or probable matches: reported to FIU-IND and MHA (UAPA) or the CNO, SNO and RBI (WMD); days taken.
     2. Freeze orders: action date against order date; any debit after the order date.
     3. Unfreeze applications: forwarded to the CNO within 2 working days.
-- **Not complied if:** Any match not reported, any delay, or any debit after a freeze order.
+    4. Cases where the bank had reason to believe that funds fall under section 12A(2) of the WMD Act and did not stop the customer from transacting, or did not inform the CNO by email, fax and post (56(7)).
+- **Not complied if:** Any match not reported, any delay, or any debit after a freeze order. Step 4 fails or finds 1 or more cases (sub-item check).
 - **Observation:** The bank {defect} in respect of {n} accounts resembling individuals / entities in the designated lists, in contravention of paragraph(s) {paras_breached} of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-51 Enhanced due diligence for persons from FATF-listed jurisdictions, and countermeasures applied
@@ -1030,11 +1089,13 @@ Conventions:
     - DUMP-TXN (DUMP): account_no, txn_date, amount, counterparty_country, mode
     - DUMP-WIRE (DUMP): msg_ref, domestic_or_cross_border, txn_date, amount, originator_name, beneficiary_name
     - COM-AUTH (COM): authority, subject, sent_date
+    - POL-OTHER (POL): policy_name, policy_text
 - **Test:**
     1. Customers whose nationality or residence is a FATF-listed jurisdiction, and transactions with such jurisdictions.
     2. Exception: customer not high risk or no EDD record.
     3. Exception: transaction with no written examination of background and purpose.
-- **Not complied if:** 1 or more exceptions.
+    4. Countermeasures called for by FATF or another body India belongs to and circulated by the Government or RBI in the period: each one applied (59).
+- **Not complied if:** 1 or more exceptions. Step 4 fails or finds 1 or more cases (sub-item check).
 - **Observation:** The bank did not apply enhanced due diligence / examine the background and purpose of {n} transactions aggregating ₹{amount} with persons from jurisdictions included in FATF statements, in contravention of paragraph 60 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 ### Chapter X – Other Instructions
@@ -1106,11 +1167,13 @@ Conventions:
 - **Evidence and fields:**
     - REG-FATCA (REG): registration_no, reporting_year, filing_date, signed_by, committee_meeting_dates
     - AUD (AUD): report_type, date, kyc_findings
+    - POL-OTHER (POL): policy_name, policy_text
 - **Test:**
     1. Registration as a Reporting Financial Institution (or a recorded decision that the bank is not one).
     2. Form 61B or nil report for each year, signed by the Designated Director.
     3. IT framework, its audit, and the High-Level Monitoring Committee with meetings.
-- **Not complied if:** Any of steps 1 to 3 missing.
+    4. Due diligence and account closures follow the current CBDT guidance note and the Rule 114H(8) press release on closure of financial accounts (sample of reportable accounts) (65(6)).
+- **Not complied if:** Any of steps 1 to 3 missing. Step 4 fails or finds 1 or more cases (sub-item check).
 - **Observation:** The bank {defect} under the FATCA / CRS reporting framework, in contravention of paragraph 65 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-56 No payment of cheques or drafts presented after three months
@@ -1154,7 +1217,7 @@ Conventions:
 - **Test type:** register
 - **Period:** Holds placed since 27 November 2026
 - **Evidence and fields:**
-    - REG-DEBITHOLD (REG): account_no, cust_id, hold_amount, hold_date, customer_notified_date, notice_channel, explanation_due_date, explanation_received_date, decision, decision_date, decision_notified_date, police_reported_date, police_station, edd_done_date, authority_direction_date, release_date, release_notified_date
+    - REG-DEBITHOLD (REG): account_no, cust_id, hold_amount, hold_date, customer_notified_date, notice_channel, explanation_due_date, explanation_received_date, decision, decision_date, decision_notified_date, police_reported_date, police_station, edd_done_date, authority_direction_date, release_date, release_notified_date, direction_complied_date, direction_notified_date
     - DUMP-CUST (DUMP): cust_id, mobile_no, email
 - **Test:**
     1. Notice to customer later than the next working day (or later than same day where digital contact exists), or notice missing reasons / process / contact / 7-day window.
@@ -1164,7 +1227,8 @@ Conventions:
     5. Reported to police but no EDD.
     6. No direction within 30 days of reporting, and hold neither removed on day 31 nor continued with an unsatisfactory EDD record.
     7. Any field required by 49(1A) missing from the register.
-- **Not complied if:** 1 or more cases in steps 1 to 7.
+    8. Directions from the police, a court or another competent authority received during the hold: not complied with, or the account holder not told within the time allowed (67(7)).
+- **Not complied if:** 1 or more cases in steps 1 to 7. Step 8 fails or finds 1 or more cases (sub-item check).
 - **Observation:** In {n} cases of debit hold placed during {period}, the bank {defect} (for instance, the account holder was not notified within the stipulated time in {m} cases), in contravention of paragraph(s) {paras_breached} of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025, as amended by the Second Amendment Directions, 2026 dated November 27, 2026.
 
 #### R-KYC-59 Grievance redressal for debit hold actions
@@ -1209,12 +1273,16 @@ Conventions:
 - **Period:** Relationships existing on the reference date
 - **Evidence and fields:**
     - POL-OTHER (POL): policy_name, policy_text, approval_authority, approval_date
-    - REG-CORR (REG): respondent_bank, country, start_date, due_diligence_record, senior_mgmt_approval_date, board_post_facto_date, shell_bank_check, aml_controls_assessment
+    - REG-CORR (REG): respondent_bank, country, start_date, due_diligence_record, senior_mgmt_approval_date, board_post_facto_date, shell_bank_check, aml_controls_assessment, payable_through_flag, aml_responsibilities_documented, shell_bank_use_confirmation, respondent_kyc_policy_obtained
 - **Test:**
     1. Policy exists and approved at the right level.
     2. Exception: relationship without due diligence record, senior management approval before start, or post facto Board approval.
     3. Exception: shell bank relationship, or respondent in a FATF-listed jurisdiction without extra caution recorded.
-- **Not complied if:** No policy, or 1 or more exceptions.
+    4. Due diligence file of a respondent lacks an element of 72(1) and (2): nature of business, reputation, quality of supervision, past ML / TF investigations or action, management, major business, purpose of the account, third parties that will use it, AML / CFT controls.
+    5. AML / CFT responsibilities of each institution not documented (72(4)).
+    6. Payable-through accounts: no evidence that the respondent does CDD and ongoing due diligence on customers with direct access, and can give CDD information immediately on request (72(5), 72(6)).
+    7. No confirmation that the respondent does not let shell banks use its accounts; respondent's KYC / AML policies and EDD for transactions through the correspondent account not obtained (72(8), 72(10)).
+- **Not complied if:** No policy, or 1 or more exceptions. Any of steps 4 to 7 fails or finds 1 or more cases (sub-item checks).
 - **Observation:** The bank {defect} in respect of {n} correspondent banking relationships, in contravention of paragraph 72 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-62 Wire transfers carry complete originator and beneficiary information
@@ -1225,15 +1293,20 @@ Conventions:
 - **Test type:** data, policy
 - **Period:** Inspection period
 - **Evidence and fields:**
-    - DUMP-WIRE (DUMP): msg_ref, utr, direction, domestic_or_cross_border, txn_date, amount, originator_name, originator_account, originator_address_or_id, beneficiary_name, beneficiary_account, status
+    - DUMP-WIRE (DUMP): msg_ref, utr, direction, domestic_or_cross_border, txn_date, amount, originator_name, originator_account, originator_address_or_id, beneficiary_name, beneficiary_account, status, bank_role, batch_ref, inward_msg_ref, info_request_date, info_requested_by, info_provided_date
     - POL-OTHER (POL): policy_name, policy_text
     - AGR (AGR): counterparty, agreement_type, obligation_clauses, termination_clause, last_review_date
+    - REG-FIU (REG): report_type, filing_date
 - **Test:**
     1. Outward messages in scope with any required field blank or a placeholder (e.g. "NA", "CASH", branch name as originator).
     2. Inward messages lacking information that were credited with no follow-up record.
     3. Policy on executing, rejecting or suspending deficient transfers exists.
     4. Agreements with unregulated entities in the wire transfer chain lack the obligation or termination clause.
-- **Not complied if:** 1 or more cases in steps 1, 2 or 4, or no policy in step 3.
+    5. Batch transfers: an individual transfer without the originator's account number or unique reference, or a batch file without full originator and beneficiary information (73(1)(ii)).
+    6. Information requests from an intermediary or beneficiary bank or an authority answered more than 3 working days later; requests from law enforcement or FIU-IND not answered immediately (73(1)(iv), 73(1)(v)).
+    7. As intermediary bank: originator or beneficiary information dropped from the onward message (compare inward and onward messages) (73(2)(ii)(a)).
+    8. Where the bank controls both the ordering and beneficiary side (for example as an MTSS agent), STR decisions do not use the information from both sides, or a suspicious transfer was not reported (73(2)(iv)).
+- **Not complied if:** 1 or more cases in steps 1, 2 or 4, or no policy in step 3. Any of steps 5 to 8 fails or finds 1 or more cases (sub-item checks).
 - **Observation:** {n} wire transfers aggregating ₹{amount} effected by the bank during {period} did not contain the required originator / beneficiary information, in contravention of paragraph 73 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 #### R-KYC-63 Remittances and products of ₹50,000 and above only by debit to account or cheque, with PAN, and purchaser named on drafts
@@ -1276,16 +1349,18 @@ Conventions:
 - **Test type:** data, register
 - **Period:** Inspection period
 - **Evidence and fields:**
-    - REG-ATPAR (REG): cheque_no, issue_date, amount, applicant_name, applicant_account, beneficiary, payment_mode, crossed_account_payee, walk_in_flag
+    - REG-ATPAR (REG): cheque_no, issue_date, amount, applicant_name, applicant_account, beneficiary, payment_mode, crossed_account_payee, walk_in_flag, dishonoured_flag
     - DUMP-CUST (DUMP): cust_id, kyc_status
-    - AGR (AGR): counterparty, agreement_type, last_review_date
+    - AGR (AGR): counterparty, agreement_type, last_review_date, obligation_clauses
     - MIN-BOARD (MIN): meeting_date, agenda_item
 - **Test:**
     1. Cheques of ₹50,000 and above not by debit to account; walk-in cheques against cash of ₹50,000 and above.
     2. Cheques issued for account holders whose KYC is not complete.
     3. Cheques not crossed account payee; register fields missing.
     4. No review of the arrangement in the period.
-- **Not complied if:** 1 or more cases, or no review.
+    5. Arrangement for sub-member co-operative banks or societies using the facility does not keep the right to verify their KYC / AML records (77(2)).
+    6. At-par cheques dishonoured for want of balance or drawing arrangement with the commercial bank (77(3)(ii)(b)).
+- **Not complied if:** 1 or more cases, or no review. Any of steps 5 to 6 fails or finds 1 or more cases (sub-item checks).
 - **Observation:** The bank issued {n} 'at par' cheques in violation of the prescribed conditions ({defect}), in contravention of paragraph 77 of the Reserve Bank of India (Urban Co-operative Banks – Know Your Customer) Directions, 2025 dated November 28, 2025.
 
 ## Scenario-based rules
@@ -1651,48 +1726,59 @@ Most evidence is called for as database extracts: one table per source, one row 
 
 | Table | Source | Fields | Extract window | Used by |
 | --- | --- | --- | --- | --- |
-| customer_master | DUMP-CUST: Customer master (CBS), all customers with at least one account open at any time in the inspection period | cust_id, cust_name, cust_type, constitution, date_of_birth, minor_flag, nationality, residence_country, pan, form60_flag, pan_verified_flag, pan_verified_date, gstin, gstin_verified_flag, ovd_type, ovd_number_masked, ovd_expiry_date, aadhaar_reference, ckyc_identifier, mobile_no, email, address_current, occupation_or_business, annual_income, risk_category, risk_category_date, risk_review_date, pep_flag, pep_relative_flag, npo_flag, darpan_id, staff_flag, onboarding_mode, onboarding_date, kyc_status, last_kyc_update_date, sanctions_screened_date | last 5 years | R-KYC-09, R-KYC-10, R-KYC-11, R-KYC-12, R-KYC-13, R-KYC-14, R-KYC-15, R-KYC-18, R-KYC-19, R-KYC-22, R-KYC-23, R-KYC-24, R-KYC-25, R-KYC-28, R-KYC-29, R-KYC-30, R-KYC-31, R-KYC-32, R-KYC-33, R-KYC-34, R-KYC-35, R-KYC-36, R-KYC-37, R-KYC-38, R-KYC-39, R-KYC-40, R-KYC-41, R-KYC-43, R-KYC-44, R-KYC-45, R-KYC-46, R-KYC-47, R-KYC-49, R-KYC-51, R-KYC-53, R-KYC-54, R-KYC-58, R-KYC-60, R-KYC-65, S-KYC-01, S-KYC-02, S-KYC-03, S-KYC-04, S-KYC-05, S-KYC-07, S-KYC-08, S-KYC-11, S-KYC-16, S-KYC-17, S-KYC-18 |
-| account_master | DUMP-ACCT: Account master (CBS), all accounts open at any time in the inspection period, with holders and operators | account_no, cust_id, holder_role, product_code, account_type, branch_code, open_date, onboarding_mode, status, close_date, close_reason, balance, sanction_amount, transfer_from_branch, transfer_date, debit_hold_flag, freeze_flag, operation_ceased_flag | last 5 years | R-KYC-07, R-KYC-09, R-KYC-10, R-KYC-12, R-KYC-18, R-KYC-25, R-KYC-28, R-KYC-29, R-KYC-30, R-KYC-31, R-KYC-32, R-KYC-35, R-KYC-39, R-KYC-40, R-KYC-42, R-KYC-43, R-KYC-44, R-KYC-46, R-KYC-47, R-KYC-48, S-KYC-01, S-KYC-03, S-KYC-05, S-KYC-06, S-KYC-07, S-KYC-14, S-KYC-16, S-KYC-17 |
-| transactions | DUMP-TXN: Transactions (CBS), all debit and credit transactions in the inspection period | txn_id, account_no, txn_date, txn_time, amount, dr_cr, mode, channel, instrument_no, counterparty_name, counterparty_account, counterparty_ifsc, counterparty_country, narration | last 2 years, or the inspection period if longer | R-KYC-10, R-KYC-25, R-KYC-28, R-KYC-33, R-KYC-34, R-KYC-39, R-KYC-40, R-KYC-44, R-KYC-46, R-KYC-48, R-KYC-50, R-KYC-51, R-KYC-53, S-KYC-02, S-KYC-03, S-KYC-05, S-KYC-06, S-KYC-07, S-KYC-09, S-KYC-10, S-KYC-13, S-KYC-14, S-KYC-18 |
+| customer_master | DUMP-CUST: Customer master (CBS), all customers with at least one account open at any time in the inspection period | cust_id, cust_name, cust_type, constitution, date_of_birth, minor_flag, nationality, residence_country, pan, form60_flag, pan_verified_flag, pan_verified_date, gstin, gstin_verified_flag, ovd_type, ovd_number_masked, ovd_expiry_date, aadhaar_reference, ckyc_identifier, mobile_no, email, address_current, occupation_or_business, annual_income, risk_category, risk_category_date, risk_review_date, pep_flag, pep_relative_flag, npo_flag, darpan_id, staff_flag, onboarding_mode, onboarding_date, kyc_status, last_kyc_update_date, sanctions_screened_date, deemed_ovd_flag, ovd_current_address_date, ckyc_download_ref, ckyc_consent_flag, id_doubt_date, reidentification_date, aadhaar_linked_mobile, trustee_status_declared_flag, listed_entity_flag, listing_evidence_ref, pan_refusal_date | last 5 years | R-KYC-09, R-KYC-10, R-KYC-11, R-KYC-12, R-KYC-13, R-KYC-14, R-KYC-15, R-KYC-18, R-KYC-19, R-KYC-21, R-KYC-22, R-KYC-23, R-KYC-24, R-KYC-25, R-KYC-27, R-KYC-28, R-KYC-29, R-KYC-30, R-KYC-31, R-KYC-32, R-KYC-33, R-KYC-34, R-KYC-35, R-KYC-36, R-KYC-37, R-KYC-38, R-KYC-39, R-KYC-40, R-KYC-41, R-KYC-43, R-KYC-44, R-KYC-45, R-KYC-46, R-KYC-47, R-KYC-49, R-KYC-51, R-KYC-53, R-KYC-54, R-KYC-58, R-KYC-60, R-KYC-65, S-KYC-01, S-KYC-02, S-KYC-03, S-KYC-04, S-KYC-05, S-KYC-07, S-KYC-08, S-KYC-11, S-KYC-16, S-KYC-17, S-KYC-18 |
+| account_master | DUMP-ACCT: Account master (CBS), all accounts open at any time in the inspection period, with holders and operators | account_no, cust_id, holder_role, product_code, account_type, branch_code, open_date, onboarding_mode, status, close_date, close_reason, balance, sanction_amount, transfer_from_branch, transfer_date, debit_hold_flag, freeze_flag, operation_ceased_flag, prisoner_flag, jail_address_proof_date | last 5 years | R-KYC-07, R-KYC-09, R-KYC-10, R-KYC-12, R-KYC-18, R-KYC-25, R-KYC-28, R-KYC-29, R-KYC-30, R-KYC-31, R-KYC-32, R-KYC-35, R-KYC-39, R-KYC-40, R-KYC-42, R-KYC-43, R-KYC-44, R-KYC-46, R-KYC-47, R-KYC-48, S-KYC-01, S-KYC-03, S-KYC-05, S-KYC-06, S-KYC-07, S-KYC-14, S-KYC-16, S-KYC-17 |
+| transactions | DUMP-TXN: Transactions (CBS), all debit and credit transactions in the inspection period | txn_id, account_no, txn_date, txn_time, amount, dr_cr, mode, channel, instrument_no, counterparty_name, counterparty_account, counterparty_ifsc, counterparty_country, narration | last 2 years, or the inspection period if longer | R-KYC-10, R-KYC-25, R-KYC-28, R-KYC-33, R-KYC-34, R-KYC-39, R-KYC-40, R-KYC-44, R-KYC-46, R-KYC-48, R-KYC-49, R-KYC-50, R-KYC-51, R-KYC-53, S-KYC-02, S-KYC-03, S-KYC-05, S-KYC-06, S-KYC-07, S-KYC-09, S-KYC-10, S-KYC-13, S-KYC-14, S-KYC-18 |
 | remittances_instruments | DUMP-REMIT: Remittances and instruments issued or paid (DD, pay order, banker's cheque, NEFT / RTGS / IMPS outward for walk-in customers, travellers' cheques, at-par cheques) | instrument_type, instrument_no, issue_date, amount, purchaser_name, purchaser_account, purchaser_pan, payment_mode, paid_date, walk_in_flag, id_document_ref | inspection period | R-KYC-11, R-KYC-21, R-KYC-56, R-KYC-63, S-KYC-12, S-KYC-19 |
-| wire_transfers | DUMP-WIRE: Wire transfer messages (NEFT, RTGS, IMPS, cross-border), outward and inward, with originator and beneficiary fields | msg_ref, utr, direction, domestic_or_cross_border, txn_date, amount, originator_name, originator_account, originator_address_or_id, beneficiary_name, beneficiary_account, status | inspection period | R-KYC-21, R-KYC-49, R-KYC-51, R-KYC-62, S-KYC-12, S-KYC-19 |
+| wire_transfers | DUMP-WIRE: Wire transfer messages (NEFT, RTGS, IMPS, cross-border), outward and inward, with originator and beneficiary fields | msg_ref, utr, direction, domestic_or_cross_border, txn_date, amount, originator_name, originator_account, originator_address_or_id, beneficiary_name, beneficiary_account, status, bank_role, batch_ref, inward_msg_ref, info_request_date, info_requested_by, info_provided_date | inspection period | R-KYC-21, R-KYC-46, R-KYC-49, R-KYC-51, R-KYC-62, S-KYC-12, S-KYC-19 |
 | cheques_clearing | DUMP-CLG: Cheques collected (inward to customers) and paid, with payee details | instrument_no, instrument_date, presented_date, amount, payee_name, credited_account, credited_account_name, account_payee_flag, paid_or_collected | inspection period | R-KYC-56, R-KYC-60, S-KYC-14 |
-| kyc_updation_log | LOG-KYCUPD: KYC updation and periodic updation log (CBS or KYC module) | cust_id, updation_date, due_date, mode, channel, change_type, self_declaration_ref, documents_obtained, ack_given_date, intimation_sent_date, address_verified_date, pan_verified_date, ckyc_updated_date, processed_by | inspection period | R-KYC-13, R-KYC-35, R-KYC-36, R-KYC-37, R-KYC-40, R-KYC-44, R-KYC-54, S-KYC-01, S-KYC-05, S-KYC-11, S-KYC-16, S-KYC-17 |
+| kyc_updation_log | LOG-KYCUPD: KYC updation and periodic updation log (CBS or KYC module) | cust_id, updation_date, due_date, mode, channel, change_type, self_declaration_ref, documents_obtained, ack_given_date, intimation_sent_date, address_verified_date, pan_verified_date, ckyc_updated_date, processed_by, bc_id, biometric_auth_ref, declaration_source_contact | inspection period | R-KYC-13, R-KYC-35, R-KYC-36, R-KYC-37, R-KYC-40, R-KYC-44, R-KYC-54, S-KYC-01, S-KYC-05, S-KYC-11, S-KYC-16, S-KYC-17 |
 | kyc_notice_log | REG-NOTICE: Log of KYC due intimations and reminders sent to customers (SMS, email, app, letter), as recorded in the bank's system | cust_id, notice_kind, channel, sent_date, kyc_due_date, delivery_status, letter_dispatch_ref | inspection period | R-KYC-38, S-KYC-01 |
-| rejected_applications | REG-REJECT: Register of rejected account opening and KYC updation applications | application_id, application_type, applicant_name, date, rejected_by, rejection_reason | inspection period | R-KYC-16, R-KYC-17 |
+| rejected_applications | REG-REJECT: Register of rejected account opening and KYC updation applications | application_id, application_type, applicant_name, date, rejected_by, rejection_reason | inspection period | R-KYC-16, R-KYC-17, R-KYC-23 |
 | mobile_change_requests | REG-MOBCHG: Register of requests to change the registered mobile number | cust_id, account_no, onboarding_mode, old_mobile, new_mobile, request_date, request_channel, verification_steps, approved_by, effective_date | inspection period | R-KYC-07, R-KYC-40, S-KYC-03, S-KYC-04, S-KYC-05 |
 | aadhaar_exception_db | REG-EXCEPT: Centralised exception database for Aadhaar e-KYC exception handling | cust_id, exception_date, grounds, method_used, authorising_official, concurrent_audit_date | inspection period | R-KYC-23 |
 | digital_kyc_log | LOG-DKYC: Digital KYC application records (CAF, watermarked live photographs, OTP logs, officer declarations, activation) | caf_no, cust_id, officer_id, gps, capture_timestamp, customer_otp_mobile, officer_mobile, officer_declaration_otp_time, activation_officer, activation_date, transaction_ref_id | inspection period | R-KYC-24, S-KYC-04 |
-| vcip_sessions | LOG-VCIP: V-CIP session records (recordings, activity logs, identification method, audit) | session_id, cust_id, official_id, session_date, id_method, aadhaar_xml_or_qr_date, ckyc_download_date, pan_image_flag, pan_verified_flag, bc_assisted_flag, bc_id, result, concurrent_audit_date, account_activation_date, storage_location | inspection period | R-KYC-27 |
+| vcip_sessions | LOG-VCIP: V-CIP session records (recordings, activity logs, identification method, audit) | session_id, cust_id, official_id, session_date, id_method, aadhaar_xml_or_qr_date, ckyc_download_date, pan_image_flag, pan_verified_flag, bc_assisted_flag, bc_id, result, concurrent_audit_date, account_activation_date, storage_location, consent_record_ref, video_file_count, call_dropped_flag, fresh_session_flag, negative_list_check_flag, current_address_record_flag, economic_profile_confirmed_flag, recording_timestamp_flag, activity_log_ref | last 12 months, or the inspection period if longer | R-KYC-26, R-KYC-27 |
 | sanctions_screening_log | REG-SCREEN: Sanctions and designated list screening log (list downloads and every screening run, with hits and their disposition) | list_name, list_version_date, list_downloaded_date, run_date, run_type, customers_screened, hits, hit_cust_id, disposition, disposed_by, reported_to, reported_date | inspection period | R-KYC-49, R-KYC-50, S-KYC-10, S-KYC-19 |
-| freeze_orders | REG-FREEZE: Register of freeze / unfreeze orders and actions under UAPA section 51A and WMD Act section 12A | order_ref, order_date, authority, cust_id, account_no, action_taken, action_date, unfreeze_application_date, forwarded_to_cno_date | inspection period | R-KYC-50, S-KYC-10 |
-| fiu_reports | REG-FIU: FIU-IND reports filed (CTR, STR, NTR, CCR, CBWTR) with due dates and acknowledgements | report_type, period_or_trigger_date, suspicion_concluded_date, due_date, filing_date, ack_no, accounts_covered, rectification_date | inspection period | R-KYC-17, R-KYC-48, S-KYC-03, S-KYC-13, S-KYC-15, S-KYC-18 |
-| aml_alerts | REG-ALERT: AML alert register (alerts from the transaction monitoring software and manual red flags) | alert_id, scenario, account_no, cust_id, generated_date, reviewed_by, closed_date, disposition, rationale, str_ref | last 2 years, or the inspection period if longer | R-KYC-19, R-KYC-33, R-KYC-48, R-KYC-64, S-KYC-02, S-KYC-03, S-KYC-06, S-KYC-08, S-KYC-14, S-KYC-15 |
-| debit_holds | REG-DEBITHOLD: Register of debit holds on highly suspicious transactions / accounts | account_no, cust_id, hold_amount, hold_type, hold_date, basis, approved_by, approver_level, customer_notified_date, notice_channel, explanation_due_date, explanation_received_date, decision, decision_date, decision_notified_date, police_reported_date, police_station, edd_done_date, authority_direction_date, release_date, release_notified_date | inspection period | R-KYC-57, R-KYC-58, S-KYC-03, S-KYC-09 |
+| freeze_orders | REG-FREEZE: Register of freeze / unfreeze orders and actions under UAPA section 51A and WMD Act section 12A | order_ref, order_date, authority, cust_id, account_no, action_taken, action_date, unfreeze_application_date, forwarded_to_cno_date, trigger_type | inspection period | R-KYC-50, S-KYC-10 |
+| fiu_reports | REG-FIU: FIU-IND reports filed (CTR, STR, NTR, CCR, CBWTR) with due dates and acknowledgements | report_type, period_or_trigger_date, suspicion_concluded_date, due_date, filing_date, ack_no, accounts_covered, rectification_date, validation_status | inspection period | R-KYC-17, R-KYC-48, R-KYC-62, S-KYC-03, S-KYC-13, S-KYC-15, S-KYC-18 |
+| aml_alerts | REG-ALERT: AML alert register (alerts from the transaction monitoring software and manual red flags) | alert_id, scenario, account_no, cust_id, generated_date, reviewed_by, closed_date, disposition, rationale, str_ref | last 2 years, or the inspection period if longer | R-KYC-19, R-KYC-28, R-KYC-33, R-KYC-48, R-KYC-64, S-KYC-02, S-KYC-03, S-KYC-06, S-KYC-08, S-KYC-14, S-KYC-15 |
+| debit_holds | REG-DEBITHOLD: Register of debit holds on highly suspicious transactions / accounts | account_no, cust_id, hold_amount, hold_type, hold_date, basis, approved_by, approver_level, customer_notified_date, notice_channel, explanation_due_date, explanation_received_date, decision, decision_date, decision_notified_date, police_reported_date, police_station, edd_done_date, authority_direction_date, release_date, release_notified_date, direction_complied_date, direction_notified_date | inspection period | R-KYC-57, R-KYC-58, S-KYC-03, S-KYC-09 |
 | debit_hold_complaints | REG-GRIEV: MIS of complaints under the highly suspicious transaction / account SOP, and Nodal Officer details | complaint_id, received_date, acknowledged_date, resolved_date, outcome, nodal_officer | inspection period | R-KYC-59, S-KYC-09 |
 | ckyc_log | LOG-CKYC: CKYCR upload and download log | cust_id, cust_type, relationship_start_date, upload_date, upload_type, ckyc_identifier, identifier_generated_date, identifier_communicated_date, update_obtained_date, update_uploaded_date, ckycr_update_alert_date, record_retrieved_date, nftf_otp_flag, rejection_reason | last 2 years, or the inspection period if longer | R-KYC-25, R-KYC-54, S-KYC-06, S-KYC-11 |
 | pep_register | REG-PEP: PEP register with senior management approvals and source of funds / wealth records | cust_id, pep_type, identified_date, source_of_funds_record, approval_type, approved_by, approval_date, monitoring_level | inspection period | R-KYC-41, S-KYC-08 |
-| third_party_reliance | REG-RELIANCE: Register of cases where the bank relied on CDD by a third party or a professional intermediary, and of intermediary / pooled accounts | cust_id, third_party_name, third_party_regulator, third_party_country, records_obtained_date, account_type, sub_account_bo_identified | inspection period | R-KYC-22, R-KYC-32, R-KYC-42 |
-| correspondent_relationships | REG-CORR: Correspondent banking and similar relationships | respondent_bank, country, start_date, due_diligence_record, senior_mgmt_approval_date, board_post_facto_date, shell_bank_check, aml_controls_assessment | as on the reference date | R-KYC-61 |
+| third_party_reliance | REG-RELIANCE: Register of cases where the bank relied on CDD by a third party or a professional intermediary, and of intermediary / pooled accounts | cust_id, third_party_name, third_party_regulator, third_party_country, records_obtained_date, account_type, sub_account_bo_identified, undertaking_ref, edd_done_date | inspection period | R-KYC-22, R-KYC-32, R-KYC-42 |
+| correspondent_relationships | REG-CORR: Correspondent banking and similar relationships | respondent_bank, country, start_date, due_diligence_record, senior_mgmt_approval_date, board_post_facto_date, shell_bank_check, aml_controls_assessment, payable_through_flag, aml_responsibilities_documented, shell_bank_use_confirmation, respondent_kyc_policy_obtained | as on the reference date | R-KYC-61 |
 | product_sales | REG-TPP: Sales of third-party products and the bank's own products of ₹50,000 and above | sale_date, product, customer_type, cust_id_or_walk_in_id, amount, payment_mode, pan, pan_verified_flag | inspection period | R-KYC-21, R-KYC-63, S-KYC-12 |
-| at_par_cheques | REG-ATPAR: Register of 'at par' cheques issued and the drawing arrangement with the sponsor commercial bank | cheque_no, issue_date, amount, applicant_name, applicant_account, beneficiary, payment_mode, crossed_account_payee, walk_in_flag | inspection period | R-KYC-65 |
+| at_par_cheques | REG-ATPAR: Register of 'at par' cheques issued and the drawing arrangement with the sponsor commercial bank | cheque_no, issue_date, amount, applicant_name, applicant_account, beneficiary, payment_mode, crossed_account_payee, walk_in_flag, dishonoured_flag | inspection period | R-KYC-65 |
 | fatca_crs_filings | REG-FATCA: FATCA / CRS registration, Form 61B or nil reports, and High-Level Monitoring Committee records | registration_no, reporting_year, filing_date, signed_by, committee_meeting_dates | last 2 years, or the inspection period if longer | R-KYC-55 |
 | staff_screening_training | REG-HR: Staff screening at recruitment and KYC / AML training records | employee_id, role, joining_date, screening_done, training_course, training_date | inspection period | R-KYC-08, R-KYC-27, S-KYC-04 |
 | information_disclosures | REG-DISCLOSE: Register of customer information requests from agencies and disclosures made | request_date, requesting_agency, legal_basis, information_given, approved_by | inspection period | R-KYC-52 |
-| system_parameters | INFO-SYSTEM: System demonstration and configuration (CBS parameters, AML software scenarios and thresholds, screening tool, digital KYC and V-CIP applications, access logs) | system_name, module, parameter, value, demo_date | last 2 years, or the inspection period if longer | R-KYC-04, R-KYC-14, R-KYC-18, R-KYC-19, R-KYC-23, R-KYC-24, R-KYC-25, R-KYC-26, R-KYC-28, R-KYC-33, R-KYC-41, R-KYC-46, R-KYC-49, R-KYC-57, R-KYC-64, S-KYC-02 |
+| system_parameters | INFO-SYSTEM: System demonstration and configuration (CBS parameters, AML software scenarios and thresholds, screening tool, digital KYC and V-CIP applications, access logs) | system_name, module, parameter, value, demo_date | last 2 years, or the inspection period if longer | R-KYC-04, R-KYC-14, R-KYC-18, R-KYC-19, R-KYC-23, R-KYC-24, R-KYC-25, R-KYC-26, R-KYC-28, R-KYC-33, R-KYC-40, R-KYC-41, R-KYC-46, R-KYC-49, R-KYC-57, R-KYC-64, S-KYC-02 |
 
 ### B. Documents (only what is not in a database)
 
 | Source | What to call for | What the inspector reads from it | Used by |
 | --- | --- | --- | --- |
-| POL-KYC | KYC / AML / CFT policy approved by the Board or a delegated committee, with the Customer Acceptance Policy, risk categorisation, CIP, transaction monitoring and periodic updation sections | policy_text, approval_authority, approval_date, board_resolution_ref, delegation_resolution_ref | R-KYC-01, R-KYC-02, R-KYC-05, R-KYC-10, R-KYC-12, R-KYC-18, R-KYC-35 |
-| POL-OTHER | Other Board-approved policies and SOPs on KYC matters (mobile number change, debit hold / highly suspicious accounts SOP, V-CIP SOP, correspondent banking, Know Your Employee, risk-based approach controls) | policy_name, policy_text, approval_authority, approval_date | R-KYC-07, R-KYC-08, R-KYC-27, R-KYC-57, R-KYC-61, R-KYC-62 |
+| POL-KYC | KYC / AML / CFT policy approved by the Board or a delegated committee, with the Customer Acceptance Policy, risk categorisation, CIP, transaction monitoring and periodic updation sections | policy_text, approval_authority, approval_date, board_resolution_ref, delegation_resolution_ref | R-KYC-01, R-KYC-02, R-KYC-05, R-KYC-06, R-KYC-10, R-KYC-12, R-KYC-18, R-KYC-35 |
+| POL-OTHER | Other Board-approved policies and SOPs on KYC matters (mobile number change, debit hold / highly suspicious accounts SOP, V-CIP SOP, correspondent banking, Know Your Employee, risk-based approach controls) | policy_name, policy_text, approval_authority, approval_date | R-KYC-07, R-KYC-08, R-KYC-27, R-KYC-51, R-KYC-55, R-KYC-57, R-KYC-61, R-KYC-62 |
 | MIN-BOARD | Minutes and agenda notes of the Board, Audit Committee and other committees on KYC / AML items | meeting_date, body, agenda_item, decision | R-KYC-01, R-KYC-03, R-KYC-04, R-KYC-05, R-KYC-06, R-KYC-65 |
-| AUD | Audit and assessment reports on KYC / AML (concurrent audit, internal audit, independent compliance evaluation, statutory audit LFAR remarks, IS audit, VAPT and security audit of V-CIP) | report_type, period_covered, auditor, date, kyc_findings, compliance_status | R-KYC-05, R-KYC-26, R-KYC-55 |
-| COM-AUTH | Communications with FIU-IND, RBI, MHA, the Central Nodal Officer and police (letters, emails, portal acknowledgements) | authority, subject, sent_date, reference_no, acknowledgement | R-KYC-06, R-KYC-34, R-KYC-39, R-KYC-46, R-KYC-50, R-KYC-51, R-KYC-53 |
+| AUD | Audit and assessment reports on KYC / AML (concurrent audit, internal audit, independent compliance evaluation, statutory audit LFAR remarks, IS audit, VAPT and security audit of V-CIP) | report_type, period_covered, auditor, date, kyc_findings, compliance_status | R-KYC-05, R-KYC-26, R-KYC-48, R-KYC-55 |
+| COM-AUTH | Communications with FIU-IND, RBI, MHA, the Central Nodal Officer and police (letters, emails, portal acknowledgements) | authority, subject, sent_date, reference_no, acknowledgement | R-KYC-03, R-KYC-06, R-KYC-34, R-KYC-39, R-KYC-46, R-KYC-50, R-KYC-51, R-KYC-53 |
 | INFO-RA | ML / TF risk assessment documents (bank-wide and for new products, practices and technologies) | assessment_title, scope, date, approved_by, risk_ratings, mitigation_measures | R-KYC-03, R-KYC-04 |
-| INFO-FORMS | Customer-facing formats and system outputs (account opening forms, passbook and statement formats, mobile app and internet banking screens, SMS and letter templates, branch and website notices) | format_name, version_date, sample_copy | R-KYC-02, R-KYC-20, R-KYC-30, R-KYC-31, R-KYC-38, R-KYC-45, R-KYC-52, R-KYC-59 |
+| INFO-FORMS | Customer-facing formats and system outputs (account opening forms, passbook and statement formats, mobile app and internet banking screens, SMS and letter templates, branch and website notices) | format_name, version_date, sample_copy | R-KYC-02, R-KYC-10, R-KYC-20, R-KYC-30, R-KYC-31, R-KYC-38, R-KYC-45, R-KYC-52, R-KYC-59 |
+| INFO-FILES | Sample of customer files and records that the inspector selects (account opening forms and KYC documents, digital KYC CAFs and photographs, V-CIP recordings) | cust_id, file_type, file_contents | R-KYC-10, R-KYC-24, R-KYC-26, R-KYC-27, R-KYC-32, R-KYC-44 |
 | AGR | Agreements and arrangements (unregulated entities in wire transfers, BC agreements, V-CIP and cloud technology providers, third-party product tie-ups, at-par cheque arrangement) | counterparty, agreement_type, date, obligation_clauses, termination_clause, data_ownership_clause, last_review_date | R-KYC-05, R-KYC-26, R-KYC-52, R-KYC-62, R-KYC-65 |
+
+## Sub-item trace
+
+The Direction text breaks into 660 units: every paragraph, clause, sub-clause, item, proviso, explanation, illustration and table row. trace.yaml tags each unit to the rule or scenario step that tests it (for example R-KYC-27.5 is step 5 of R-KYC-27), or gives the reason it carries no testable requirement. The build fails on any untagged unit or any tag that points to a step that does not exist.
+
+- Tested by a named step: 447
+- Lead-in text, tested through its sub-items: 60
+- No testable requirement (definitions, options, explanations, repeal and savings): 153
+
+coverage.csv lists every unit with its steps or reason.
 
 ## Paragraph coverage
 
@@ -1701,9 +1787,9 @@ Most evidence is called for as database extracts: one table per source, one row 
 | 1 |  | Short title |
 | 2 |  | Commencement |
 | 3 |  | Applicability (all UCBs) |
-| 4(1) | R-KYC-06, R-KYC-28, R-KYC-32, R-KYC-47 | Definitions; definitions that set a test threshold are cited by the rules that use them |
-| 4(2) | R-KYC-10, R-KYC-57, R-KYC-58, S-KYC-03 | Definitions; definitions that set a test threshold are cited by the rules that use them |
-| 4(3) |  | Definitions; definitions that set a test threshold are cited by the rules that use them |
+| 4(1) | R-KYC-06, R-KYC-10, R-KYC-28, R-KYC-32, R-KYC-47 | Definitions; definitions that set a test threshold are cited by the rules that use them, and the operative parts of the OVD definition (deemed OVD proviso, name-change explanation) are tagged to R-KYC-10 step 7 in trace.yaml |
+| 4(2) | R-KYC-10, R-KYC-57, R-KYC-58, S-KYC-03 | Definitions; definitions that set a test threshold are cited by the rules that use them, and the operative parts of the OVD definition (deemed OVD proviso, name-change explanation) are tagged to R-KYC-10 step 7 in trace.yaml |
+| 4(3) |  | Definitions; definitions that set a test threshold are cited by the rules that use them, and the operative parts of the OVD definition (deemed OVD proviso, name-change explanation) are tagged to R-KYC-10 step 7 in trace.yaml |
 | 5(1) | R-KYC-01 |  |
 | 5(2) | R-KYC-01 |  |
 | 5(3) | R-KYC-02, R-KYC-07, R-KYC-61, S-KYC-04 |  |
@@ -1730,7 +1816,7 @@ Most evidence is called for as database extracts: one table per source, one row 
 | 16(2) | R-KYC-02, R-KYC-10, R-KYC-17 |  |
 | 16(3) | R-KYC-02, R-KYC-10 |  |
 | 16(4) | R-KYC-02, R-KYC-10 |  |
-| 16(5) | R-KYC-02 |  |
+| 16(5) | R-KYC-02, R-KYC-10 |  |
 | 16(6) | R-KYC-02, R-KYC-11 |  |
 | 16(7) | R-KYC-02, R-KYC-12 |  |
 | 16(8) | R-KYC-02, R-KYC-12 |  |
@@ -1785,7 +1871,7 @@ Most evidence is called for as database extracts: one table per source, one row 
 | 24(7) | R-KYC-25, S-KYC-06 |  |
 | 24(8) | R-KYC-25, S-KYC-06 |  |
 | 24(9) | R-KYC-25, S-KYC-06 |  |
-| 25(1) | R-KYC-26 |  |
+| 25(1) | R-KYC-26, R-KYC-27 |  |
 | 25(2) | R-KYC-26 |  |
 | 25(3) | R-KYC-26 |  |
 | 26(1) | R-KYC-26 |  |

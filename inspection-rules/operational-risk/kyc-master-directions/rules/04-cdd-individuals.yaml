@@ -20,14 +20,18 @@ rules:
         fields: [cust_id, exception_date, grounds, method_used, authorising_official, concurrent_audit_date]
       - src: INFO-SYSTEM
         fields: [system_name, module, parameter, value]
+      - src: REG-REJECT
+        fields: [application_id, date, rejection_reason]
     period: Customers onboarded during the inspection period
     test: |
       1. Customers with an Aadhaar number on record and no e-KYC authentication reference.
       2. Proof of possession of Aadhaar accepted with no offline verification and no digital KYC record.
       3. Full 12-digit Aadhaar numbers stored in CBS fields or document images where authentication was not required (scan text fields for 12-digit patterns; sample images).
       4. Exception database exists; each exception case has grounds, customer details and authorising official, and was covered by concurrent audit.
+      5. Account refused or delayed because the customer did not give an Aadhaar number, where the customer did not seek a benefit or subsidy under section 7 of the Aadhaar Act (22(6) Explanation 4; check the rejection register and the policy).
     not_complied_if:
       - 1 or more cases in steps 1 to 3, or step 4 fails.
+      - Step 5 fails or finds 1 or more cases (sub-item check).
     observation:
       not_authenticated: >
         The bank had not carried out authentication of the Aadhaar number of {n} customers using UIDAI's e-KYC
@@ -56,6 +60,8 @@ rules:
         fields: [system_name, module, parameter, value, demo_date]
       - src: DUMP-CUST
         fields: [cust_id, mobile_no, staff_flag]
+      - src: INFO-FILES
+        fields: [cust_id, file_type, file_contents]
     period: Inspection period
     test: |
       1. System demo: login-id plus password or OTP access; live capture only (no upload of saved photos); watermark fields present.
@@ -63,8 +69,12 @@ rules:
       3. Exception B: CAF with no officer declaration OTP, no GPS or no watermark.
       4. Exception C: account activated by the same officer who captured the KYC (no activation request to a separate officer), or before the CAF was signed and uploaded.
       5. Where a relative's mobile was used, check it is noted on the CAF.
+      6. Sample CAFs: the GPS co-ordinates in the watermark do not match the branch or the recorded visit location, or the document image is of a photocopy or a screen rather than the original OVD (23(3), 23(6)).
+      7. Sample photographs: customer photo not live, background not white, customer or document not clearly readable, document not photographed from above (23(5) to 23(7)).
+      8. Sample CAFs: entries differ from the document image, mandatory fields blank, the officer's check under 23(12) not recorded, or the CAF not digitally signed by the officer and not scanned and uploaded with the customer's signature or thumb impression (23(8), 23(12), 23(13)).
     not_complied_if:
       - Step 1 fails, or 1 or more exceptions.
+      - Any of steps 6 to 8 fails or finds 1 or more cases (sub-item checks).
     observation: >
       In {n} cases of digital KYC, {defect} (for instance, the OTP for customer signature was sent to the mobile
       number of the bank's authorised officer in {m} cases), in contravention of paragraph 23 of {MD}.
@@ -87,7 +97,7 @@ rules:
       - src: DUMP-TXN
         fields: [account_no, txn_date, amount, dr_cr]
       - src: DUMP-CUST
-        fields: [cust_id, onboarding_mode, last_kyc_update_date]
+        fields: [cust_id, onboarding_mode, last_kyc_update_date, aadhaar_linked_mobile, mobile_no]
       - src: LOG-CKYC
         fields: [cust_id, upload_date, nftf_otp_flag]
       - src: INFO-SYSTEM
@@ -101,8 +111,10 @@ rules:
       5. One year: accounts older than one year with no full CDD; deposit account not closed, or loan account allowed a debit.
       6. Consent and no-other-account declaration missing; CKYCR upload without the OTP e-KYC flag.
       7. System: alerts exist for these limits.
+      8. Transaction alerts or OTPs sent to a mobile number other than the one registered with Aadhaar (24(2)).
     not_complied_if:
       - 1 or more cases in steps 2 to 6, or no alert system (step 7).
+      - Step 8 fails or finds 1 or more cases (sub-item check).
     observation: >
       In {n} accounts opened using Aadhaar OTP based e-KYC in non-face-to-face mode, the bank {breach} (balance /
       credit limits breached in {a} accounts; accounts continued beyond one year without CDD in {b} accounts),
@@ -127,6 +139,10 @@ rules:
         fields: [report_type, period_covered, auditor, date, kyc_findings, compliance_status]
       - src: AGR
         fields: [counterparty, agreement_type, data_ownership_clause, date]
+      - src: LOG-VCIP
+        fields: [session_id, consent_record_ref]
+      - src: INFO-FILES
+        fields: [cust_id, file_type, file_contents]
     period: Since V-CIP was rolled out; tests in the last 12 months
     test: |
       1. Hosting and network: in-house; cloud contract gives data ownership to the bank and immediate transfer.
@@ -134,15 +150,18 @@ rules:
       3. Functional and performance testing of the application and APIs before go-live.
       4. Demo: IP geo-fencing, GPS and time stamp on video, liveness and face-match.
       5. Forged identity cases detected through V-CIP reported as cyber events.
+      6. End-to-end encryption standard documented; customer consent recorded in an auditable, alteration-proof form (sample sessions) (26(1)(ii)).
+      7. Sample recordings: video quality does not allow identification beyond doubt; liveness check turned down a customer only for being unable to make gestures, ignoring special needs (26(1)(iv), 26(1)(v) Explanation).
     not_complied_if:
       - Any of steps 1 to 5 fails.
+      - Any of steps 6 to 7 fails or finds 1 or more cases (sub-item checks).
     observation: >
       The V-CIP infrastructure of the bank did not meet the minimum standards in that {defect}, in contravention
       of paragraph 26(1) of {MD}.
 
   - id: R-KYC-27
     title: V-CIP sessions follow the procedure, and records are kept in India
-    paras: ["26(2)", "26(3)"]
+    paras: ["26(2)", "26(3)", "25(1)"]
     rule: >
       Each V-CIP must follow the bank's SOP and be done by trained officials. Aadhaar XML / QR must not be older
       than three working days, the video must be within three working days of obtaining identity data, a clear
@@ -153,11 +172,15 @@ rules:
     test_type: [data, policy]
     sources:
       - src: LOG-VCIP
-        fields: [session_id, cust_id, official_id, session_date, id_method, aadhaar_xml_or_qr_date, ckyc_download_date, pan_image_flag, pan_verified_flag, bc_assisted_flag, bc_id, result, concurrent_audit_date, account_activation_date, storage_location]
+        fields: [session_id, cust_id, official_id, session_date, id_method, aadhaar_xml_or_qr_date, ckyc_download_date, pan_image_flag, pan_verified_flag, bc_assisted_flag, bc_id, result, concurrent_audit_date, account_activation_date, storage_location, video_file_count, call_dropped_flag, fresh_session_flag, negative_list_check_flag, current_address_record_flag, economic_profile_confirmed_flag, recording_timestamp_flag, activity_log_ref]
       - src: POL-OTHER
         fields: [policy_name, policy_text, approval_date]
       - src: REG-HR
         fields: [employee_id, role, training_course, training_date]
+      - src: INFO-FILES
+        fields: [cust_id, file_type, file_contents]
+      - src: DUMP-CUST
+        fields: [constitution]
     period: Inspection period
     test: |
       1. SOP for V-CIP exists; officials who ran sessions are trained.
@@ -166,9 +189,17 @@ rules:
       4. No PAN image (unless e-PAN) or PAN not verified.
       5. Account activated before the concurrent audit date, or no concurrent audit.
       6. BC-assisted sessions without BC details.
-      7. Recordings stored outside India, or no activity log.
+      7. Recordings stored outside India, without date and time stamp, or not retrievable by date; no activity log with the official's credentials (26(3)).
+      8. Sessions with more than one video file that were not restarted as a fresh session, or a call drop not followed by a fresh session (26(2)(ii)).
+      9. Sample recordings: the same fixed question set in every session, or prompting at the customer end that did not lead to rejection (26(2)(iii), 26(2)(iv)).
+      10. Approved sessions with no check of existing customer, earlier rejection or negative list in the workflow (26(2)(v)).
+      11. Session with no audio-video recording or customer photograph, or identification by a mode other than the four permitted: OTP e-KYC, offline Aadhaar, CKYCR download, equivalent e-document or DigiLocker (26(2)(vi)).
+      12. Current address differs from the OVD with no record of the current address; economic and financial profile not confirmed in the session (26(2)(x)).
+      13. Sample recordings: printed copy of an e-document or e-PAN shown; photograph or identification details in Aadhaar / OVD and PAN not matching the customer (26(2)(xii), 26(2)(xiii)).
+      14. Proprietorship firms onboarded by V-CIP without equivalent e-documents of the activity proofs (25(1) proviso).
     not_complied_if:
       - Step 1 fails, or 1 or more cases in steps 2 to 7.
+      - Any of steps 8 to 14 fails or finds 1 or more cases (sub-item checks).
     observation: >
       In {n} accounts opened through V-CIP, the bank {defect} (for instance, {m} accounts were made operational
       before concurrent audit), in contravention of paragraph 26(2) of {MD}.
@@ -187,13 +218,15 @@ rules:
     test_type: [data, system]
     sources:
       - src: DUMP-ACCT
-        fields: [account_no, cust_id, product_code, account_type, branch_code, open_date, status, balance]
+        fields: [account_no, cust_id, product_code, account_type, branch_code, open_date, status, balance, prisoner_flag, jail_address_proof_date]
       - src: DUMP-TXN
         fields: [account_no, txn_date, amount, dr_cr, mode, counterparty_country, narration]
       - src: DUMP-CUST
         fields: [cust_id, kyc_status, ovd_type]
       - src: INFO-SYSTEM
         fields: [system_name, module, parameter, value]
+      - src: REG-ALERT
+        fields: [account_no, disposition, str_ref]
     period: Inspection period, by financial year and by month
     test: |
       1. Population: accounts with the small account product code.
@@ -202,8 +235,11 @@ rules:
       4. Still operational more than 12 months after opening with no OVD-application evidence, or more than 24 months without full CDD.
       5. Opened at a non-CBS branch; no photo or officer certificate (sample).
       6. System: transactions are blocked before a limit is breached.
+      7. Accounts of prisoners: no certificate of the officer-in-charge of the jail, or account operated after a year without the annual address proof from the jail (27(4)(ii) proviso).
+      8. Small accounts with an alert or STR (suspicion) where identity was not then established under paragraph 22 or by V-CIP (27(4)(viii)).
     not_complied_if:
       - 1 or more cases in steps 2 to 5, or step 6 fails.
+      - Any of steps 7 to 8 fails or finds 1 or more cases (sub-item checks).
     observation: >
       In {n} small accounts, the bank allowed {breach} (credits beyond ₹1 lakh in {a}, monthly withdrawals beyond
       ₹10,000 in {b}, balance beyond ₹50,000 in {c}, operation beyond the permitted period in {d} accounts), in

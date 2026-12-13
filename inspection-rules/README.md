@@ -19,9 +19,10 @@ inspection-rules/
       sources.yaml              evidence sources: database tables (CBS extracts and registers) or documents, with fields
       rules/NN-<chapter>.yaml   combined rules, one file per chapter
       scenarios.yaml            scenario-based rules that test two or more rules together
+      trace.yaml                every sub-item of the Direction tagged to the rule step that tests it, or a no-test reason
       rulebook.md               built: the readable rulebook
       indent.csv                built: the indent, one row per field, database tables first, then documents
-      coverage.csv              built: every paragraph of the Direction and the rules that cite it
+      coverage.csv              built: every unit of the Direction (down to sub-items, provisos, explanations) and its steps
 ```
 
 Risk areas are top-level folders, for example `operational-risk/`. Each Direction gets a folder under its risk
@@ -91,7 +92,14 @@ python3 inspection-rules/tools/build.py
 The script fails if a rule misses a required field, cites an unknown source or field, cites a paragraph that is
 not in the Direction text, if a scenario joins fewer than two rules or an unknown rule, or if any paragraph or
 first-level clause of the Direction (for example `24(3)`) is cited by no rule or scenario and is not listed under
-`no_test` with a reason. Sub-clauses below that level (for example `26(2)(xv)`) were mapped by hand while
-drafting. Run it after every change and commit the rebuilt files.
+`no_test` with a reason.
+
+Where the folder has a `trace.yaml`, the script also breaks the Direction text into every unit: paragraph, clause,
+sub-clause, item, proviso, explanation, illustration and table row (for example `26(2)(xv)`, `22(6)[proviso1](ii)`,
+`41(3)(iv)[text1]`). Each unit must be tagged in `trace.yaml` with the rule or scenario steps that test it
+(`R-KYC-27.5` is step 5 of R-KYC-27), as `lead-in` (text that only introduces its sub-items), or with
+`no test: <reason>`. The build fails if any unit is untagged, if a tag names a step that does not exist, or if the
+rule named does not cite that paragraph. coverage.csv then has one row per unit. When a Direction is amended, the
+new units show up as untagged, so nothing new can slip through. Run it after every change and commit the rebuilt files.
 
 The Direction texts are in `docs/text/` (KYC: `docs/text/13014.txt`).

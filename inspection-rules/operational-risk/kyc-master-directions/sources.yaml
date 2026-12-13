@@ -49,6 +49,11 @@ sources:
     capture: document
     name: Customer-facing formats and system outputs (account opening forms, passbook and statement formats, mobile app and internet banking screens, SMS and letter templates, branch and website notices)
     base_fields: [format_name, version_date, sample_copy]
+  INFO-FILES:
+    type: INFO
+    capture: document
+    name: Sample of customer files and records that the inspector selects (account opening forms and KYC documents, digital KYC CAFs and photographs, V-CIP recordings)
+    base_fields: [cust_id, file_type, file_contents]
   INFO-SYSTEM:
     type: INFO
     capture: database
@@ -60,13 +65,13 @@ sources:
     capture: database
     table: customer_master
     name: Customer master (CBS), all customers with at least one account open at any time in the inspection period
-    base_fields: [cust_id, cust_name, cust_type, constitution, date_of_birth, minor_flag, gender, nationality, residence_country, pan, form60_flag, pan_verified_flag, pan_verified_date, gstin, gstin_verified_flag, ovd_type, ovd_number_masked, ovd_expiry_date, aadhaar_reference, ckyc_identifier, mobile_no, email, address_current, address_permanent, occupation_or_business, annual_income, risk_category, risk_category_date, risk_review_date, pep_flag, pep_relative_flag, npo_flag, darpan_id, staff_flag, onboarding_mode, onboarding_date, kyc_status, last_kyc_update_date, sanctions_screened_date]
+    base_fields: [cust_id, cust_name, cust_type, constitution, date_of_birth, minor_flag, gender, nationality, residence_country, pan, form60_flag, pan_verified_flag, pan_verified_date, gstin, gstin_verified_flag, ovd_type, ovd_number_masked, ovd_expiry_date, aadhaar_reference, ckyc_identifier, mobile_no, email, address_current, address_permanent, occupation_or_business, annual_income, risk_category, risk_category_date, risk_review_date, pep_flag, pep_relative_flag, npo_flag, darpan_id, staff_flag, onboarding_mode, onboarding_date, kyc_status, last_kyc_update_date, sanctions_screened_date, deemed_ovd_flag, ovd_current_address_date, ckyc_download_ref, ckyc_consent_flag, id_doubt_date, reidentification_date, aadhaar_linked_mobile, trustee_status_declared_flag, listed_entity_flag, listing_evidence_ref, pan_refusal_date]
   DUMP-ACCT:
     type: DUMP
     capture: database
     table: account_master
     name: Account master (CBS), all accounts open at any time in the inspection period, with holders and operators
-    base_fields: [account_no, cust_id, holder_role, product_code, account_type, branch_code, open_date, onboarding_mode, status, close_date, close_reason, balance, sanction_amount, transfer_from_branch, transfer_date, debit_hold_flag, freeze_flag, operation_ceased_flag]
+    base_fields: [account_no, cust_id, holder_role, product_code, account_type, branch_code, open_date, onboarding_mode, status, close_date, close_reason, balance, sanction_amount, transfer_from_branch, transfer_date, debit_hold_flag, freeze_flag, operation_ceased_flag, prisoner_flag, jail_address_proof_date]
   DUMP-TXN:
     type: DUMP
     capture: database
@@ -84,7 +89,7 @@ sources:
     capture: database
     table: wire_transfers
     name: Wire transfer messages (NEFT, RTGS, IMPS, cross-border), outward and inward, with originator and beneficiary fields
-    base_fields: [msg_ref, utr, direction, domestic_or_cross_border, txn_date, amount, originator_name, originator_account, originator_address_or_id, beneficiary_name, beneficiary_account, intermediary_bank, status]
+    base_fields: [msg_ref, utr, direction, domestic_or_cross_border, txn_date, amount, originator_name, originator_account, originator_address_or_id, beneficiary_name, beneficiary_account, intermediary_bank, status, bank_role, batch_ref, inward_msg_ref, info_request_date, info_requested_by, info_provided_date]
   DUMP-CLG:
     type: DUMP
     capture: database
@@ -96,7 +101,7 @@ sources:
     capture: database
     table: kyc_updation_log
     name: KYC updation and periodic updation log (CBS or KYC module)
-    base_fields: [cust_id, updation_date, due_date, mode, channel, change_type, self_declaration_ref, documents_obtained, ack_given_date, intimation_sent_date, address_verified_date, pan_verified_date, ckyc_updated_date, processed_by]
+    base_fields: [cust_id, updation_date, due_date, mode, channel, change_type, self_declaration_ref, documents_obtained, ack_given_date, intimation_sent_date, address_verified_date, pan_verified_date, ckyc_updated_date, processed_by, bc_id, biometric_auth_ref, declaration_source_contact]
   REG-NOTICE:
     type: REG
     capture: database
@@ -132,7 +137,7 @@ sources:
     capture: database
     table: vcip_sessions
     name: V-CIP session records (recordings, activity logs, identification method, audit)
-    base_fields: [session_id, cust_id, official_id, session_date, ip_country, gps, id_method, aadhaar_xml_or_qr_date, ckyc_download_date, pan_image_flag, pan_verified_flag, bc_assisted_flag, bc_id, result, rejection_reason, concurrent_audit_date, account_activation_date, storage_location]
+    base_fields: [session_id, cust_id, official_id, session_date, ip_country, gps, id_method, aadhaar_xml_or_qr_date, ckyc_download_date, pan_image_flag, pan_verified_flag, bc_assisted_flag, bc_id, result, rejection_reason, concurrent_audit_date, account_activation_date, storage_location, consent_record_ref, video_file_count, call_dropped_flag, fresh_session_flag, negative_list_check_flag, current_address_record_flag, economic_profile_confirmed_flag, recording_timestamp_flag, activity_log_ref]
   REG-SCREEN:
     type: REG
     capture: database
@@ -144,13 +149,13 @@ sources:
     capture: database
     table: freeze_orders
     name: Register of freeze / unfreeze orders and actions under UAPA section 51A and WMD Act section 12A
-    base_fields: [order_ref, order_date, authority, cust_id, account_no, action_taken, action_date, unfreeze_application_date, forwarded_to_cno_date]
+    base_fields: [order_ref, order_date, authority, cust_id, account_no, action_taken, action_date, unfreeze_application_date, forwarded_to_cno_date, trigger_type]
   REG-FIU:
     type: REG
     capture: database
     table: fiu_reports
     name: FIU-IND reports filed (CTR, STR, NTR, CCR, CBWTR) with due dates and acknowledgements
-    base_fields: [report_type, period_or_trigger_date, suspicion_concluded_date, due_date, filing_date, ack_no, accounts_covered, rectification_date]
+    base_fields: [report_type, period_or_trigger_date, suspicion_concluded_date, due_date, filing_date, ack_no, accounts_covered, rectification_date, validation_status]
   REG-ALERT:
     type: REG
     capture: database
@@ -162,7 +167,7 @@ sources:
     capture: database
     table: debit_holds
     name: Register of debit holds on highly suspicious transactions / accounts
-    base_fields: [account_no, cust_id, hold_amount, hold_type, hold_date, basis, approved_by, approver_level, customer_notified_date, notice_channel, explanation_due_date, explanation_received_date, decision, decision_date, decision_notified_date, police_reported_date, police_station, edd_done_date, authority_direction_date, release_date, release_notified_date]
+    base_fields: [account_no, cust_id, hold_amount, hold_type, hold_date, basis, approved_by, approver_level, customer_notified_date, notice_channel, explanation_due_date, explanation_received_date, decision, decision_date, decision_notified_date, police_reported_date, police_station, edd_done_date, authority_direction_date, release_date, release_notified_date, direction_complied_date, direction_notified_date]
   REG-GRIEV:
     type: REG
     capture: database
@@ -186,13 +191,13 @@ sources:
     capture: database
     table: third_party_reliance
     name: Register of cases where the bank relied on CDD by a third party or a professional intermediary, and of intermediary / pooled accounts
-    base_fields: [cust_id, third_party_name, third_party_regulator, third_party_country, records_obtained_date, account_type, sub_account_bo_identified]
+    base_fields: [cust_id, third_party_name, third_party_regulator, third_party_country, records_obtained_date, account_type, sub_account_bo_identified, undertaking_ref, edd_done_date]
   REG-CORR:
     type: REG
     capture: database
     table: correspondent_relationships
     name: Correspondent banking and similar relationships
-    base_fields: [respondent_bank, country, start_date, due_diligence_record, senior_mgmt_approval_date, board_post_facto_date, shell_bank_check, aml_controls_assessment]
+    base_fields: [respondent_bank, country, start_date, due_diligence_record, senior_mgmt_approval_date, board_post_facto_date, shell_bank_check, aml_controls_assessment, payable_through_flag, aml_responsibilities_documented, shell_bank_use_confirmation, respondent_kyc_policy_obtained]
   REG-TPP:
     type: REG
     capture: database
@@ -204,7 +209,7 @@ sources:
     capture: database
     table: at_par_cheques
     name: Register of 'at par' cheques issued and the drawing arrangement with the sponsor commercial bank
-    base_fields: [cheque_no, issue_date, amount, applicant_name, applicant_account, beneficiary, payment_mode, crossed_account_payee, walk_in_flag]
+    base_fields: [cheque_no, issue_date, amount, applicant_name, applicant_account, beneficiary, payment_mode, crossed_account_payee, walk_in_flag, dishonoured_flag]
   REG-FATCA:
     type: REG
     capture: database

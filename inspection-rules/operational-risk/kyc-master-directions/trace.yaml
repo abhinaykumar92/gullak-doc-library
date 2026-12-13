@@ -1,0 +1,539 @@
+# Sub-item trace for the KYC Directions, 2025 (text: docs/text/13014.txt).
+# Every unit of the text (paragraph, clause, sub-clause, item, proviso, explanation, illustration, table row) is
+# tagged here with the rule or scenario steps that test it, e.g. R-KYC-27.5 = step 5 of R-KYC-27.
+#   lead-in            text that only introduces its sub-items; it counts as tested when all of them are covered
+#   no test: <reason>  the unit carries no testable requirement
+#   <key>/*            the tag applies to the unit and all of its sub-items (used for the FPI document table)
+# Units under a paragraph listed in rulebook.yaml no_test (1-4, 6, 26(1)(vi), 61, 64(1), 64(3), 79-82) take that
+# reason unless they are tagged here. Unit keys come from tools/build.py (parse_units); [proviso1], [expl2],
+# [text3], [illus1] number the unnumbered lines under a clause in order.
+# Before adding a rule or scenario for a new or amended paragraph, look it up in coverage.csv first.
+
+trace:
+
+  # Paragraph 4 is definitions (no test, see rulebook.yaml), except the operative parts of the OVD proviso
+  "4(1)(xiv)[proviso1](b)": [R-KYC-10.7]
+  "4(1)(xiv)[proviso1](b)[text1]": [R-KYC-10.7]
+  "4(1)(xiv)[proviso1](b)[text2]": [R-KYC-10.7]
+  "4(1)(xiv)[proviso1](b)[text3]": [R-KYC-10.7]
+  "4(1)(xiv)[proviso1](b)[text4]": [R-KYC-10.7]
+  "4(1)(xiv)[proviso1](c)": [R-KYC-10.7]
+  "4(1)(xiv)[proviso1](d)": [R-KYC-10.7]
+  "4(1)(xiv)[expl1]": [R-KYC-10.7]
+
+  # Chapter II: Board, policy, risk assessment and compliance
+  "5": "lead-in"
+  "5(1)": [R-KYC-01.1, R-KYC-01.2]
+  "5(2)": "lead-in"
+  "5(2)(i)": [R-KYC-01.3]
+  "5(2)(ii)": [R-KYC-01.3]
+  "5(2)(iii)": [R-KYC-01.3]
+  "5(2)(iv)": [R-KYC-01.3]
+  "5(3)": "lead-in"
+  "5(3)(i)": [R-KYC-02.1]
+  "5(3)(ii)": [R-KYC-02.1]
+  "5(3)(iii)": [R-KYC-02.1]
+  "5(3)(iv)": [R-KYC-02.1]
+  "5(3)(v)": "lead-in"
+  "5(3)(v)(a)": [R-KYC-07.1]
+  "5(3)(v)(b)": [R-KYC-61.1]
+  "7": [R-KYC-02.2]
+  "8": [R-KYC-02.3]
+  "9": "lead-in"
+  "9(1)": [R-KYC-03.2]
+  "9(1)[text1]": [R-KYC-03.2]
+  "9(2)": [R-KYC-03.1, R-KYC-03.3]
+  "9(3)": [R-KYC-03.4, R-KYC-03.5]
+  "10": [R-KYC-01.4, R-KYC-01.5]
+  "11": "lead-in"
+  "11(1)": [R-KYC-05.1]
+  "11(2)": [R-KYC-05.1]
+  "11(3)": [R-KYC-05.2]
+  "11(4)": [R-KYC-05.3]
+  "11(5)": [R-KYC-05.4]
+  "12": [R-KYC-05.5]
+  "13": "lead-in"
+  "13(1)": [R-KYC-06.1]
+  "13(2)": [R-KYC-06.4]
+  "13(3)": [R-KYC-06.3]
+  "14": "lead-in"
+  "14(1)": [R-KYC-06.2, R-KYC-06.5]
+  "14(2)": [R-KYC-06.4]
+
+  # Chapter III: Customer acceptance and risk management
+  "15": [R-KYC-01.3]
+  "16": "lead-in"
+  "16(1)": [R-KYC-09.1, R-KYC-09.2, R-KYC-09.3, R-KYC-09.4]
+  "16(2)": [R-KYC-17.1, R-KYC-17.2]
+  "16(3)": [R-KYC-10.5]
+  "16(4)": [R-KYC-10.4, R-KYC-02.4]
+  "16(5)": [R-KYC-10.8]
+  "16(6)": [R-KYC-11.1, R-KYC-11.2]
+  "16(7)": [R-KYC-12.2]
+  "16(8)": [R-KYC-12.3, R-KYC-02.4]
+  "16(9)": [R-KYC-49.1, R-KYC-49.3]
+  "16(10)": [R-KYC-13.2]
+  "16(11)": [R-KYC-14.2]
+  "16(12)": [R-KYC-15.2]
+  "17": [R-KYC-16.1, R-KYC-16.2, R-KYC-16.3, R-KYC-02.5]
+  "18": [R-KYC-17.2, R-KYC-02.6]
+  "19": "lead-in"
+  "19(1)": [R-KYC-18.2]
+  "19(2)": [R-KYC-02.7]
+  "19(3)": [R-KYC-18.1, R-KYC-18.3]
+  "19(4)": [R-KYC-20.1, R-KYC-20.2]
+  "19(4)[proviso1]": [R-KYC-02.7]
+  "19(4)[expl1]": "no test: permissive; the bank may use FATF statements and IBA guidance in its risk assessment"
+
+  # Chapter IV: Customer identification procedure
+  "20": "lead-in"
+  "20(1)": [R-KYC-10.2]
+  "20(2)": [R-KYC-21.3]
+  "20(3)": [R-KYC-21.5]
+  "20(4)": [R-KYC-21.4]
+  "20(5)": [R-KYC-21.1, R-KYC-21.2]
+  "20(6)": [R-KYC-21.2]
+  "20(7)": [R-KYC-02.8]
+  "21": "lead-in"
+  "21(1)": [R-KYC-22.2]
+  "21(2)": [R-KYC-22.4]
+  "21(3)": [R-KYC-22.3]
+  "21(4)": [R-KYC-22.3]
+  "21(5)": [R-KYC-22.5]
+
+  # Chapter V: CDD procedure (individuals)
+  "22": "lead-in"
+  "22(1)": [R-KYC-23.1, R-KYC-10.2]
+  "22(1)(i)": [R-KYC-23.1]
+  "22(1)(ii)": [R-KYC-23.1]
+  "22(2)": [R-KYC-10.2, R-KYC-23.2]
+  "22(3)": [R-KYC-10.2]
+  "22(4)": [R-KYC-10.2, R-KYC-10.6]
+  "22(5)": [R-KYC-10.3]
+  "22(6)": "no test: the bank may ask for other documents; an option, not a requirement"
+  "22(6)[proviso1]": "lead-in"
+  "22(6)[proviso1](i)": [R-KYC-23.1]
+  "22(6)[proviso1](ii)": [R-KYC-23.2]
+  "22(6)[proviso1](iii)": [R-KYC-14.2]
+  "22(6)[proviso1](iv)": [R-KYC-23.2]
+  "22(6)[proviso1](v)": [R-KYC-10.6]
+  "22(6)[proviso2]": "no test: an option open only to a class of REs, for a period the Government notifies; test only if the bank relies on such a notification"
+  "22(6)[proviso3]": [R-KYC-23.4]
+  "22(6)[expl1]": [R-KYC-23.3]
+  "22(6)[expl2]": "no test: permits biometric e-KYC by a bank official, BC or BF; an option"
+  "22(6)[expl3]": [R-KYC-23.1, R-KYC-23.2, R-KYC-23.3, R-KYC-23.4]
+  "22(6)[expl4]": [R-KYC-23.5]
+  "23": "lead-in"
+  "23(1)": [R-KYC-24.1]
+  "23(2)": [R-KYC-24.1]
+  "23(3)": [R-KYC-24.6]
+  "23(4)": [R-KYC-24.3]
+  "23(5)": [R-KYC-24.1, R-KYC-24.7]
+  "23(6)": [R-KYC-24.6, R-KYC-24.7]
+  "23(7)": [R-KYC-24.7]
+  "23(8)": [R-KYC-24.8]
+  "23(9)": [R-KYC-24.2, R-KYC-24.5]
+  "23(10)": [R-KYC-24.3]
+  "23(11)": [R-KYC-24.4]
+  "23(12)": "lead-in"
+  "23(12)(i)": [R-KYC-24.8]
+  "23(12)(ii)": [R-KYC-24.8]
+  "23(12)(iii)": [R-KYC-24.8]
+  "23(13)": [R-KYC-24.4, R-KYC-24.8]
+  "23(14)": "no test: the bank may use BCs for digital KYC; an option"
+  "24": "lead-in"
+  "24(1)": [R-KYC-25.6]
+  "24(2)": [R-KYC-25.8, R-KYC-07.1]
+  "24(3)": [R-KYC-25.2]
+  "24(4)": [R-KYC-25.3]
+  "24(5)": [R-KYC-25.4]
+  "24(6)": [R-KYC-25.5]
+  "24(7)": [R-KYC-25.5]
+  "24(8)": [R-KYC-25.6]
+  "24(9)": [R-KYC-25.7]
+  "25": "lead-in"
+  "25(1)": [R-KYC-27.11]
+  "25(1)[proviso1]": [R-KYC-27.14]
+  "25(2)": "no test: permits V-CIP to convert OTP e-KYC accounts; the conversion deadline itself is tested in R-KYC-25 step 5"
+  "25(3)": "no test: permits V-CIP for updation; an option"
+  "26": "lead-in"
+  "26(1)": "lead-in"
+  "26(1)(i)": [R-KYC-26.1]
+  "26(1)(ii)": [R-KYC-26.6]
+  "26(1)(iii)": [R-KYC-26.4]
+  "26(1)(iv)": [R-KYC-26.4, R-KYC-26.7]
+  "26(1)(v)": [R-KYC-26.4]
+  "26(1)(v)[expl1]": [R-KYC-26.7]
+  "26(1)(vii)": [R-KYC-26.5]
+  "26(1)(viii)": [R-KYC-26.2]
+  "26(1)(ix)": [R-KYC-26.3]
+  "26(2)": "lead-in"
+  "26(2)(i)": [R-KYC-27.1]
+  "26(2)(ii)": [R-KYC-27.8]
+  "26(2)(iii)": [R-KYC-27.9]
+  "26(2)(iv)": [R-KYC-27.9]
+  "26(2)(v)": [R-KYC-27.10]
+  "26(2)(vi)": [R-KYC-27.11]
+  "26(2)(vi)(a)": [R-KYC-27.11]
+  "26(2)(vi)(b)": [R-KYC-27.11]
+  "26(2)(vi)(c)": [R-KYC-27.11]
+  "26(2)(vi)(d)": [R-KYC-27.11]
+  "26(2)(vii)": [R-KYC-23.3]
+  "26(2)(viii)": [R-KYC-27.2]
+  "26(2)(ix)": [R-KYC-27.3]
+  "26(2)(x)": [R-KYC-27.12]
+  "26(2)(xi)": [R-KYC-27.4, R-KYC-13.2]
+  "26(2)(xii)": [R-KYC-27.13]
+  "26(2)(xiii)": [R-KYC-27.13]
+  "26(2)(xiv)": [R-KYC-27.6]
+  "26(2)(xv)": [R-KYC-27.5]
+  "26(2)(xvi)": "no test: a general reminder to follow other statutes such as the IT Act; nothing specific to this Direction"
+  "26(3)": "lead-in"
+  "26(3)(i)": [R-KYC-27.7]
+  "26(3)(ii)": [R-KYC-27.7]
+  "27": "lead-in"
+  "27(1)": [R-KYC-28.2]
+  "27(2)": [R-KYC-28.2]
+  "27(3)": [R-KYC-28.2]
+  "27(3)[proviso1]": [R-KYC-28.2]
+  "27(4)": "lead-in"
+  "27(4)(i)": [R-KYC-28.5]
+  "27(4)(ii)": [R-KYC-28.5]
+  "27(4)(ii)[proviso1]": [R-KYC-28.7]
+  "27(4)(iii)": [R-KYC-28.5, R-KYC-28.3]
+  "27(4)(iv)": [R-KYC-28.6]
+  "27(4)(v)": [R-KYC-28.4]
+  "27(4)(vi)": [R-KYC-28.4]
+  "27(4)(vii)": "no test: historical relaxation (1 April to 30 June 2020, or a period the Government notifies); test only if such a period falls in the inspection period"
+  "27(4)(viii)": [R-KYC-28.8]
+  "27(4)(ix)": [R-KYC-28.3]
+  "27(4)(ix)[proviso1]": [S-KYC-07.4]
+  "28": [R-KYC-29.2]
+
+  # Chapter V: CDD procedure (non-individuals)
+  "29": [R-KYC-30.2]
+  "30": [R-KYC-30.3]
+  "30(1)": [R-KYC-30.3]
+  "30(2)": [R-KYC-30.3]
+  "30(3)": [R-KYC-30.3]
+  "30(4)": [R-KYC-30.3]
+  "30(5)": [R-KYC-30.3]
+  "30(6)": [R-KYC-30.3]
+  "30(7)": [R-KYC-30.3]
+  "30(8)": [R-KYC-30.3]
+  "31": [R-KYC-30.3]
+  "31[proviso1]": [R-KYC-30.3]
+  "32": [R-KYC-31.1]
+  "32(1)": [R-KYC-31.4]
+  "32(2)": [R-KYC-31.4]
+  "32(3)": [R-KYC-31.2, R-KYC-31.4]
+  "32(4)": [R-KYC-31.3, R-KYC-31.4]
+  "32(5)": [R-KYC-31.3, R-KYC-31.4]
+  "32(6)": [R-KYC-31.4]
+  "32(7)": [R-KYC-31.4]
+  "33": [R-KYC-31.1]
+  "33(1)": [R-KYC-31.4]
+  "33(2)": [R-KYC-31.4]
+  "33(3)": [R-KYC-31.2, R-KYC-31.4]
+  "33(4)": [R-KYC-31.3, R-KYC-31.4]
+  "33(5)": [R-KYC-31.4]
+  "33(6)": [R-KYC-31.4]
+  "34": [R-KYC-31.1]
+  "34(1)": [R-KYC-31.4]
+  "34(2)": [R-KYC-31.4]
+  "34(3)": [R-KYC-31.2, R-KYC-31.4]
+  "34(4)": [R-KYC-31.3, R-KYC-31.4]
+  "34(5)": [R-KYC-31.4]
+  "34(6)": [R-KYC-31.4]
+  "34(7)": [R-KYC-31.3, R-KYC-31.4]
+  "35": [R-KYC-31.1]
+  "35(1)": [R-KYC-31.4]
+  "35(2)": [R-KYC-31.2, R-KYC-31.4]
+  "35(3)": [R-KYC-31.3, R-KYC-31.4]
+  "35(4)": [R-KYC-31.3, R-KYC-31.4]
+  "35(5)": [R-KYC-31.4]
+  "35(5)[expl1]": "no test: explains that unregistered trusts and partnership firms count as unincorporated associations"
+  "35(5)[expl2]": "no test: explains that 'body of individuals' includes societies"
+  "36": [R-KYC-31.1]
+  "36(1)": [R-KYC-31.3, R-KYC-31.4]
+  "36(2)": [R-KYC-31.3, R-KYC-31.4]
+  "36(3)": [R-KYC-31.4]
+  "36(3)[proviso1]": [R-KYC-31.5]
+  "37": [R-KYC-32.2, R-KYC-32.3]
+  "37(1)": [R-KYC-32.5]
+  "37(1)(i)": [R-KYC-32.5]
+  "37(1)(ii)": [R-KYC-32.5]
+  "37(1)(iii)": [R-KYC-32.5]
+  "37(2)": [R-KYC-32.6]
+
+  # Chapter VI: On-going due diligence, updation and EDD
+  "38": [R-KYC-33.1, R-KYC-33.4]
+  "39": "lead-in"
+  "39(1)": [R-KYC-33.1, R-KYC-33.4]
+  "39(2)": [R-KYC-33.1, R-KYC-33.4]
+  "39(3)": [R-KYC-33.1, R-KYC-33.4]
+  "39(4)": [R-KYC-33.1, R-KYC-33.4]
+  "39(4)[text1]": "no test: AI / ML tools are an option"
+  "40": [R-KYC-19.4]
+  "40(1)": [R-KYC-19.1, R-KYC-19.2, R-KYC-19.3]
+  "40(2)": [R-KYC-34.2, R-KYC-34.3]
+  "40(2)[expl1]": [R-KYC-19.4]
+  "40(2)[expl2]": [R-KYC-34.2]
+  "41": "lead-in"
+  "41(1)": [R-KYC-35.1, R-KYC-35.2, R-KYC-35.3, R-KYC-02.9]
+  "41(2)": [R-KYC-35.4]
+  "41(3)": "lead-in"
+  "41(3)(i)": [R-KYC-36.7]
+  "41(3)(ii)": [R-KYC-36.1, R-KYC-36.7]
+  "41(3)(iii)": [R-KYC-02.10]
+  "41(3)(iv)": [R-KYC-36.6, R-KYC-36.8]
+  "41(3)(iv)[text1]": [R-KYC-36.8]
+  "41(3)(iv)[text2]": [R-KYC-36.2]
+  "41(3)(v)": [R-KYC-36.4]
+  "41(3)(vi)": "no test: permits OTP e-KYC for updation and says the paragraph 24 limits do not apply; no separate requirement"
+  "41(3)(vii)": [R-KYC-36.5]
+  "41(4)": "lead-in"
+  "41(4)(i)": [R-KYC-37.2]
+  "41(4)(ii)": [R-KYC-37.3]
+  "41(5)": "lead-in"
+  "41(5)(i)": [R-KYC-36.3]
+  "41(5)(ii)": [R-KYC-13.4]
+  "41(5)(iii)": [R-KYC-36.2]
+  "41(5)(iv)": [R-KYC-02.11]
+  "41(5)(v)": [R-KYC-02.11]
+  "41(6)": [R-KYC-38.5]
+  "41(7)": [R-KYC-38.2, R-KYC-38.3, R-KYC-38.4]
+  "42": [R-KYC-39.2]
+  "42[proviso1]": [R-KYC-39.3, R-KYC-39.4, R-KYC-02.12]
+  "42[proviso2]": [R-KYC-39.5]
+  "42[expl1]": [R-KYC-39.2]
+  "43": "lead-in"
+  "43(1)": [R-KYC-40.7]
+  "43(2)": [R-KYC-40.5, R-KYC-07.4]
+  "43(3)": [R-KYC-40.3]
+  "43(4)": [R-KYC-40.4, R-KYC-13.2]
+  "43(5)": [R-KYC-40.2]
+  "43(6)": [R-KYC-40.6, R-KYC-18.4]
+  "44": "lead-in"
+  "44(1)": "lead-in"
+  "44(1)(i)": [R-KYC-41.1]
+  "44(1)(ii)": [R-KYC-41.4]
+  "44(1)(iii)": [R-KYC-41.2]
+  "44(1)(iv)": [R-KYC-41.5]
+  "44(1)(v)": [R-KYC-41.3]
+  "44(2)": [R-KYC-41.2]
+  "44(2)[expl1]": [R-KYC-41.1]
+  "45": "lead-in"
+  "45(1)": [R-KYC-42.2]
+  "45(2)": "no test: pooled accounts are an option; their beneficial owners are tested under 45(4)"
+  "45(3)": [R-KYC-42.3]
+  "45(4)": [R-KYC-42.4, R-KYC-32.4]
+  "45(5)": [R-KYC-22.3]
+  "45(6)": [R-KYC-22.5]
+  "46": "lead-in"
+  "46(1)": "no test: a relaxation; CDD of every SHG member is not needed at opening"
+  "46(2)": [R-KYC-43.2]
+  "46(3)": "no test: CDD of all members at credit linking is an option"
+  "47": "lead-in"
+  "47(1)": [R-KYC-44.1, R-KYC-44.5]
+  "47(1)[proviso1]": [R-KYC-44.2]
+  "47(1)[proviso2]": [R-KYC-44.3]
+  "47(2)": "no test: the account then follows the NRO account and FEMA rules, which are outside this Direction"
+  "47(3)": [R-KYC-44.4]
+  "48": "lead-in"
+  "48(1)": [R-KYC-45.1, R-KYC-45.2]
+  "48(1)[proviso1]": [R-KYC-45.2]
+  "48(2)/*": [R-KYC-45.2]
+
+  # Chapter VII: Record management
+  "49": "lead-in"
+  "49(1)": [R-KYC-46.1, R-KYC-46.3]
+  "49(1A)": [R-KYC-58.7]
+  "49(2)": [R-KYC-46.1]
+  "49(3)": [R-KYC-46.4]
+  "49(4)": [R-KYC-46.2]
+  "49(5)": [R-KYC-46.2, R-KYC-46.3]
+  "49(5)(i)": [R-KYC-46.2, R-KYC-46.3]
+  "49(5)(ii)": [R-KYC-46.2, R-KYC-46.3]
+  "49(5)(iii)": [R-KYC-46.2, R-KYC-46.3]
+  "49(5)(iv)": [R-KYC-46.2, R-KYC-46.3]
+  "49(6)": [R-KYC-46.1]
+  "49(7)": [R-KYC-46.1]
+  "49(7)[expl1]": [R-KYC-46.1]
+  "50": [R-KYC-47.1, R-KYC-47.2, R-KYC-47.3]
+
+  # Chapter VIII: Reporting to FIU-IND
+  "51": [R-KYC-48.1, R-KYC-48.2, R-KYC-48.3, R-KYC-48.4]
+  "51[expl1]": "no test: explains FIU-IND's power to issue detection guidelines; no action by the bank"
+  "52": [R-KYC-48.6]
+  "53": [R-KYC-48.1, R-KYC-48.3, R-KYC-48.5, R-KYC-48.6]
+  "53[text1]": [R-KYC-48.7]
+  "54": [R-KYC-33.1, R-KYC-33.2]
+
+  # Chapter IX: Sanctions, FATF jurisdictions
+  "55": "lead-in"
+  "55(1)": [R-KYC-49.1, R-KYC-49.5]
+  "55(1)(i)": [R-KYC-49.1]
+  "55(1)(ii)": [R-KYC-49.1]
+  "55(2)": [R-KYC-49.2, R-KYC-49.4]
+  "55(3)": [R-KYC-50.1]
+  "55(4)": [R-KYC-50.2]
+  "56": "lead-in"
+  "56(1)": [R-KYC-50.2]
+  "56(2)": [R-KYC-49.6]
+  "56(3)": [R-KYC-49.3, R-KYC-49.4]
+  "56(4)": [R-KYC-50.1]
+  "56(5)": "no test: notes that the Director, FIU-IND is the Central Nodal Officer"
+  "56(6)": "no test: the bank may refer to the list on the FIU-IND portal; the screening itself is tested under 56(3)"
+  "56(7)": [R-KYC-50.4]
+  "56(8)": [R-KYC-50.2]
+  "56(9)": [R-KYC-50.3]
+  "57": [R-KYC-49.2]
+  "58": "lead-in"
+  "58(1)": [R-KYC-49.1]
+  "58(2)": [R-KYC-49.1]
+  "59": [R-KYC-51.4]
+  "60": "lead-in"
+  "60(1)": [R-KYC-51.1, R-KYC-51.2]
+  "60(2)": [R-KYC-51.2, R-KYC-51.3]
+  "60(2)[expl1]": "no test: clarifies that legitimate trade with such countries is not barred"
+  "60(3)": [R-KYC-51.3]
+
+  # Chapter X: Other instructions
+  "62": "lead-in"
+  "62(1)": [R-KYC-52.1]
+  "62(2)": [R-KYC-52.2]
+  "62(3)": [R-KYC-52.1]
+  "62(4)": "lead-in"
+  "62(4)(i)": [R-KYC-52.1]
+  "62(4)(ii)": [R-KYC-52.1]
+  "62(4)(iii)": [R-KYC-52.1]
+  "62(4)(iv)": [R-KYC-52.1]
+  "63": [R-KYC-53.1, R-KYC-53.2, R-KYC-53.3]
+  "64": "lead-in"
+  "64(2)": [R-KYC-54.1]
+  "64(4)": [R-KYC-54.1]
+  "64(5)": [R-KYC-54.1]
+  "64(6)": [R-KYC-54.1]
+  "64(7)": [R-KYC-54.2]
+  "64(8)": [R-KYC-54.3, R-KYC-54.4]
+  "64(9)": [R-KYC-36.3]
+  "64(10)": [R-KYC-54.6]
+  "64(10)(i)": [R-KYC-54.6]
+  "64(10)(ii)": [R-KYC-54.6]
+  "64(10)(iii)": [R-KYC-54.6]
+  "64(10)(iv)": [R-KYC-54.6]
+  "64(10)(iv)[text1]": "no test: explains which RE is responsible for verifying identity when records are downloaded from CKYCR; the bank's other CDD duties are tested in their own rules"
+  "65": [R-KYC-55.1]
+  "65(1)": [R-KYC-55.1]
+  "65(2)": [R-KYC-55.2]
+  "65(2)[expl1]": "no test: names the reference rates to use for currency conversion; a reference, not a separate requirement"
+  "65(3)": [R-KYC-55.3]
+  "65(4)": [R-KYC-55.3]
+  "65(5)": [R-KYC-55.3]
+  "65(6)": [R-KYC-55.4]
+  "65(6)(i)": [R-KYC-55.4]
+  "65(6)(ii)": [R-KYC-55.4]
+  "66": [R-KYC-56.1]
+  "67": "lead-in"
+  "67(1)": [R-KYC-57.1]
+  "67(2)": [R-KYC-57.2, R-KYC-57.3, R-KYC-02.13]
+  "67(3)": [R-KYC-58.1]
+  "67(4)": [R-KYC-58.2, R-KYC-58.3]
+  "67(5)": [R-KYC-58.4]
+  "67(6)": [R-KYC-58.5]
+  "67(7)": [R-KYC-58.8]
+  "67(8)": [R-KYC-58.6]
+  "67(9)": "lead-in"
+  "67(9)[text1]": [R-KYC-59.1]
+  "67(9)[text2]": [R-KYC-59.1]
+  "67(9)[text3]": [R-KYC-59.3]
+  "67(9)[text4]": [R-KYC-59.2]
+  "68": [R-KYC-60.2]
+  "69": [R-KYC-11.1, R-KYC-11.2]
+  "70": [R-KYC-11.3]
+  "71": [R-KYC-04.1, R-KYC-04.2]
+  "71[text1]": [R-KYC-04.2, R-KYC-04.3]
+  "71(1)": [R-KYC-04.2]
+  "71(2)": [R-KYC-04.3]
+  "72": [R-KYC-61.1, R-KYC-61.2]
+  "72(1)": [R-KYC-61.4]
+  "72(2)": [R-KYC-61.4]
+  "72(3)": [R-KYC-61.2]
+  "72(4)": [R-KYC-61.5]
+  "72(5)": [R-KYC-61.6]
+  "72(6)": [R-KYC-61.6]
+  "72(7)": [R-KYC-61.3]
+  "72(8)": [R-KYC-61.7]
+  "72(9)": [R-KYC-61.3]
+  "72(10)": [R-KYC-61.7]
+  "73": "lead-in"
+  "73(1)": "lead-in"
+  "73(1)(i)": [R-KYC-62.1]
+  "73(1)(i)(a)": [R-KYC-62.1]
+  "73(1)(i)(b)": [R-KYC-62.1]
+  "73(1)(i)(c)": [R-KYC-62.1]
+  "73(1)(i)(d)": [R-KYC-62.1]
+  "73(1)(i)(e)": [R-KYC-62.1]
+  "73(1)(i)(e)[text1]": [R-KYC-62.1]
+  "73(1)(ii)": [R-KYC-62.5]
+  "73(1)(iii)": [R-KYC-62.1]
+  "73(1)(iv)": [R-KYC-62.1]
+  "73(1)(iv)[text1]": [R-KYC-62.1]
+  "73(1)(iv)[text2]": [R-KYC-62.6]
+  "73(1)(v)": [R-KYC-62.6]
+  "73(1)(vi)/*": "no test: scope exclusions (card / PPI purchases, transfers between financial institutions on their own behalf); reporting duties stay, and are tested under paragraph 51"
+  "73(2)": "lead-in"
+  "73(2)(i)": "lead-in"
+  "73(2)(i)(a)": [R-KYC-62.1]
+  "73(2)(i)(b)": [R-KYC-21.2]
+  "73(2)(i)(c)": [R-KYC-62.1]
+  "73(2)(ii)": "lead-in"
+  "73(2)(ii)(a)": [R-KYC-62.7]
+  "73(2)(ii)(b)": [R-KYC-46.5]
+  "73(2)(ii)(c)": [R-KYC-62.2]
+  "73(2)(ii)(d)": [R-KYC-62.3]
+  "73(2)(ii)(d)[text1]": [R-KYC-62.3]
+  "73(2)(ii)(d)[text2]": [R-KYC-62.3]
+  "73(2)(iii)": "lead-in"
+  "73(2)(iii)(a)": [R-KYC-62.2]
+  "73(2)(iii)(b)": [R-KYC-62.3]
+  "73(2)(iv)": [R-KYC-62.8]
+  "73(2)(iv)(a)": [R-KYC-62.8]
+  "73(2)(iv)(b)": [R-KYC-62.8]
+  "73(3)": "lead-in"
+  "73(3)(i)": [R-KYC-62.4]
+  "73(3)(i)(a)": [R-KYC-62.4]
+  "73(3)(i)(b)": [R-KYC-62.4]
+  "73(3)(i)(c)": [R-KYC-62.4]
+  "73(3)(ii)": [R-KYC-49.5]
+  "73(3)(ii)[text1]": [R-KYC-49.5]
+  "73(3)(iii)": [R-KYC-46.1]
+  "74": "lead-in"
+  "74(1)": [R-KYC-63.1]
+  "74(2)": [R-KYC-63.3]
+  "75": [R-KYC-13.2, R-KYC-10.3]
+  "76": "lead-in"
+  "76(1)": [R-KYC-21.4]
+  "76(2)": [R-KYC-46.1]
+  "76(3)": [R-KYC-64.1]
+  "76(4)": [R-KYC-63.2]
+  "76(4)(i)": [R-KYC-63.2]
+  "76(4)(ii)": [R-KYC-63.2]
+  "76(5)": [R-KYC-63.2]
+  "77": "lead-in"
+  "77(1)": [R-KYC-65.4]
+  "77(2)": [R-KYC-65.5]
+  "77(3)": "lead-in"
+  "77(3)(i)": "lead-in"
+  "77(3)(i)(a)": [R-KYC-65.1, R-KYC-65.2]
+  "77(3)(i)(b)": [R-KYC-65.1, R-KYC-65.2]
+  "77(3)(i)(c)": [R-KYC-65.1]
+  "77(3)(ii)": "lead-in"
+  "77(3)(ii)(a)": [R-KYC-65.3]
+  "77(3)(ii)(b)": [R-KYC-65.6]
+  "77(3)(iii)": [R-KYC-65.3]
+  "78": "lead-in"
+  "78(1)": [R-KYC-08.1, R-KYC-08.2]
+  "78(2)": [R-KYC-08.5]
+  "78(3)": [R-KYC-08.3, R-KYC-08.4, R-KYC-08.5]

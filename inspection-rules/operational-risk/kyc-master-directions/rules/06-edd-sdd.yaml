@@ -25,6 +25,8 @@ rules:
         fields: [cust_id, address_verified_date]
       - src: REG-MOBCHG
         fields: [cust_id, old_mobile, new_mobile, effective_date]
+      - src: INFO-SYSTEM
+        fields: [system_name, module, parameter, value, demo_date]
     period: Accounts opened during the inspection period
     test: |
       1. Population: accounts with a non-face-to-face onboarding mode other than OTP e-KYC.
@@ -33,8 +35,10 @@ rules:
       4. PAN missing or not verified.
       5. Mobile used for OTP / alerts differs from the mobile at opening.
       6. Customer not categorised high risk before face-to-face / V-CIP verification.
+      7. Where the bank has V-CIP, the remote onboarding journey does not offer it as the first option (43(1); demo).
     not_complied_if:
       - 1 or more cases in steps 2 to 6.
+      - Step 7 fails or finds 1 or more cases (sub-item check).
     observation: >
       In {n} accounts opened in non-face-to-face mode, the bank did not undertake the enhanced due diligence
       measures, viz., {measures_missed}, in contravention of paragraph 43 of {MD}.
@@ -138,14 +142,18 @@ rules:
         fields: [account_no, txn_date, amount, dr_cr, counterparty_country]
       - src: LOG-KYCUPD
         fields: [cust_id, address_verified_date]
+      - src: INFO-FILES
+        fields: [cust_id, file_type, file_contents]
     period: Accounts opened during the inspection period
     test: |
       1. Population: NRO accounts of foreign students.
       2. Exception: local address not declared and verified within 30 days.
       3. Exception: before verification, foreign remittances above USD 1,000 or withdrawals above ₹50,000.
       4. Exception: Pakistani national without prior RBI approval.
+      5. Account opened without a passport with visa and immigration endorsement, a photograph, or the admission letter of the Indian institution (47(1); sample of files).
     not_complied_if:
       - 1 or more exceptions.
+      - Step 5 fails or finds 1 or more cases (sub-item check).
     observation: >
       In {n} NRO accounts of foreign students, the bank {defect}, in contravention of paragraph 47 of {MD}.
 

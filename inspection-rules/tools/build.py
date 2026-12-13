@@ -9,8 +9,10 @@ For each rulebook it:
      and that scenarios combine rules that exist;
   2. checks paragraph coverage: every numbered paragraph and first-level clause of the Direction text
      is cited by at least one rule or scenario, or is listed under no_test with a reason;
+     and, where the folder has a trace.yaml, checks every unit of the text (each sub-clause, item, proviso,
+     explanation, illustration and table row) is tagged to a rule or scenario step that exists, or to a reason;
   3. writes rulebook.md (readable rulebook), indent.csv (what to call for from the bank, one row per field, database first) and
-     coverage.csv (paragraph to rule map).
+     coverage.csv (one row per unit with the steps that test it, or per paragraph where there is no trace.yaml).
 Exits with status 1 if any check fails.
 """
 import csv
@@ -57,6 +59,79 @@ def parse_paragraphs(text):
     return [k for k in keys if "(" in k or k not in with_clauses]
 
 
+ROMAN_RE = re.compile(r"^\((x{0,3}(?:ix|iv|v?i{0,3}))([a-z]?)\)\s")
+ROMAN_VAL = {"i": 1, "v": 5, "x": 10}
+def roman_int(s):
+    total = 0
+    for i, ch in enumerate(s):
+        v = ROMAN_VAL[ch]
+        total += -v if i + 1 < len(s) and ROMAN_VAL[s[i + 1]] > v else v
+    return total
+
+def parse_units(text):
+    """Every numbered paragraph, clause, sub-clause, item, proviso, explanation, illustration and
+    free-standing line of the Direction, keyed like 26(2)(xv), 22(6)[proviso1](ii), 41(3)(iv)[text1]."""
+    out = []
+    started = False
+    para = l1 = l2 = l3 = None
+    pctx = None; psaved = None; plast = None
+    cnt = {}
+    def base():
+        b = pctx or (para + (f"({l1})" if l1 else ""))
+        return b + (f"({l2})" if l2 else "") + (f"({l3})" if l3 else "")
+    for raw in text.splitlines():
+        ln = raw.strip()
+        if not ln:
+            continue
+        if ln == "Introduction":
+            started = "intro"; continue
+        if started == "intro" and ln.startswith("Chapter I –"):
+            started = True; continue
+        if started is not True:
+            continue
+        if re.match(r"^\d+ (Inserted|Bank may review)", ln):
+            break                                           # footnotes
+        if re.match(r"^Chapter [IVX]+ ", ln) or (re.match(r"^[A-F](\.\d)? ?\.? ", ln) and len(ln) < 90 and not ln.endswith(".")):
+            continue                                        # chapter and section headings
+        if ln.startswith("(R Sathish)") or ln == "Chief General Manager":
+            continue
+        m = re.match(r"^(\d+)\.\s", ln)
+        if m:
+            para = m.group(1); l1 = l2 = l3 = None; pctx = None
+            out.append((para, ln)); continue
+        if para is None:
+            continue
+        m = re.match(r"^\((\d+[A-Z]?)\)\s", ln)
+        if m:
+            l1 = m.group(1); l2 = l3 = None; pctx = None
+            out.append((f"{para}({l1})", ln)); continue
+        m = ROMAN_RE.match(ln)
+        if m and m.group(1) and l3 is not None and len(m.group(0).strip()) == 3 and ord(m.group(1)) == ord(l3) + 1:
+            m = None                                        # (i) after (h), (v) after (u): a letter, not a numeral
+        if m and m.group(1):
+            num = m.group(1)
+            if pctx and not ((plast is None and num == "i") or (plast and roman_int(num) == roman_int(plast) + 1)):
+                pctx = None; l1, _ = psaved              # the proviso's list has ended
+            if pctx:
+                plast = num
+            l2 = num + m.group(2); l3 = None
+            out.append((base(), ln)); continue
+        m = re.match(r"^\(([a-z])\)\s", ln)
+        if m:
+            l3 = m.group(1)
+            out.append((base(), ln)); continue
+        low = ln.lower()
+        kind = "proviso" if low.startswith("provided") else "expl" if low.startswith("explanation") else "illus" if low.startswith("illustration") else "text"
+        if pctx and kind in ("proviso", "expl"):
+            pctx = None; l1, (l2, l3) = psaved[0], psaved[1]  # back to the level the proviso hangs on
+        b = base()
+        n = cnt.get((b, kind), 0) + 1; cnt[(b, kind)] = n
+        out.append((f"{b}[{kind}{n}]", ln))
+        if kind == "proviso" and ln.rstrip().endswith((",", ":")):
+            psaved = (l1, (l2, l3)); pctx = f"{b}[{kind}{n}]"; l2 = l3 = None; plast = None
+    return out
+
+
 def covers(ref, key):
     """True if a cited paragraph reference covers a coverage key."""
     ref = ref.strip()
@@ -69,6 +144,80 @@ def covers(ref, key):
         return True
     return False
 
+
+
+def within(unit, key):
+    """True if unit is key itself or one of its sub-items (26(2)(xv) is within 26(2) and 26)."""
+    return unit == key or (unit.startswith(key) and unit[len(key)] in "([")
+
+
+def step_numbers(text):
+    return {int(m.group(1)) for m in re.finditer(r"(?m)^\s*(\d+)\.\s", text or "")}
+
+
+def trace_units(text, trace, no_test, rules, scenarios, errors):
+    """Check that every unit of the Direction is tagged to a rule step, a scenario step, a no-test reason,
+    or is a lead-in whose sub-items are all covered. Returns rows for coverage.csv."""
+    units = parse_units(text)
+    keys = [k for k, _ in units]
+    keyset = set(keys)
+    items = {**rules, **scenarios}
+    explicit, inherited = {}, {}
+    for raw, val in trace.items():
+        raw = str(raw)
+        star = raw.endswith("/*")
+        key = raw[:-2] if star else raw
+        if key not in keyset:
+            errors.append(f"trace: {raw} is not a unit of the Direction text")
+            continue
+        if isinstance(val, str):
+            if not (val == "lead-in" or val.startswith("no test:")):
+                errors.append(f"trace: {raw}: value must be a list of steps, 'lead-in' or 'no test: <reason>'")
+                continue
+        else:
+            for ref in val:
+                m = re.match(r"^([RS]-[A-Z]+-\d+)\.(\d+)$", str(ref))
+                if not m or m.group(1) not in items:
+                    errors.append(f"trace: {raw}: unknown step {ref}")
+                    continue
+                item = items[m.group(1)]
+                if int(m.group(2)) not in step_numbers(item.get("test") or item.get("steps")):
+                    errors.append(f"trace: {raw}: {m.group(1)} has no step {m.group(2)}")
+                if not any(within(key, p) or within(p, key) for p in item["paras"]):
+                    errors.append(f"trace: {raw}: {m.group(1)} does not cite paragraph {key} or a part of it")
+        (inherited if star else explicit)[key] = val
+    status = {}
+    def tag(u):
+        if u in explicit:
+            return explicit[u]
+        for k in sorted(inherited, key=len, reverse=True):
+            if within(u, k):
+                return inherited[k]
+        for k, reason in no_test.items():
+            if within(u, k):
+                return "no test: " + reason
+        return None
+    children = {k: [c for c in keys if c != k and within(c, k)] for k in keys}
+    for k in keys:
+        status[k] = tag(k)
+    rows = []
+    for k, line in units:
+        t = status[k]
+        para = re.match(r"^(\d+)(\(\d+[A-Z]?\))?", k).group(0)
+        if t is None:
+            errors.append(f"trace: unit {k} is not tagged to any rule step or no-test reason")
+            rows.append([k, para, "", "NOT TAGGED", "", line[:200]])
+        elif t == "lead-in":
+            if not children[k]:
+                errors.append(f"trace: {k} is marked lead-in but has no sub-items")
+            elif any(status[c] is None for c in children[k]):
+                pass                                    # the untagged child is reported on its own
+            rows.append([k, para, "", "lead-in (tested through its sub-items)", "", line[:200]])
+        elif isinstance(t, str):
+            rows.append([k, para, "", "no test", t[len("no test:"):].strip(), line[:200]])
+        else:
+            rows.append([k, para, ", ".join(t), "tested", "", line[:200]])
+    return rows
 
 
 def data_type(field, capture):
@@ -174,6 +323,10 @@ def build(folder: Path):
         if not by and not reason:
             errors.append(f"coverage: paragraph {key} is not cited by any rule or scenario")
         coverage.append((key, by, reason))
+    trace_rows = []
+    if (folder / "trace.yaml").exists():
+        trace = load(folder / "trace.yaml").get("trace", {})
+        trace_rows = trace_units(text, trace, no_test, rules, scenarios, errors)
     known = set(keys) | {k.split("(")[0] for k in keys}
     for item in list(rules.values()) + list(scenarios.values()):
         for p in item["paras"]:
@@ -212,11 +365,18 @@ def build(folder: Path):
             for fld in [x for x in src["base_fields"] if x in u["fields"]]:
                 w.writerow([src["capture"], where, sid, fld, data_type(fld, src["capture"]),
                             ", ".join(dict.fromkeys(u["fields"][fld])), extract_window(u["fperiods"][fld]), " | ".join(u["fperiods"][fld]), src["name"], "", ""])
+    cited = {key: by for key, by, _ in coverage}
     with open(folder / "coverage.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["paragraph", "covered_by", "no_test_reason"])
-        for key, by, reason in coverage:
-            w.writerow([key, ", ".join(by), reason])
+        if trace_rows:
+            w.writerow(["unit", "paragraph", "tested_by_steps", "status", "no_test_reason", "rules_citing_paragraph", "text"])
+            for unit, para, steps, st, reason, line in trace_rows:
+                para_key = para if para in cited else para.split("(")[0]
+                w.writerow([unit, para_key, steps, st, reason, ", ".join(cited.get(para_key, [])), line])
+        else:
+            w.writerow(["paragraph", "covered_by", "no_test_reason"])
+            for key, by, reason in coverage:
+                w.writerow([key, ", ".join(by), reason])
 
     # readable rulebook
     md = book["md"]
@@ -304,6 +464,18 @@ def build(folder: Path):
         fields = [x for x in src["base_fields"] if x in u["fields"]]
         out.append(f"| {sid} | {md_escape(src['name'])} | {', '.join(fields)} | {', '.join(dict.fromkeys(u['rules']))} |")
     out.append("")
+    if trace_rows:
+        n = lambda st: sum(1 for r in trace_rows if r[3] == st)
+        out.append("## Sub-item trace\n")
+        out.append(f"The Direction text breaks into {len(trace_rows)} units: every paragraph, clause, sub-clause, item, proviso, "
+                   f"explanation, illustration and table row. trace.yaml tags each unit to the rule or scenario step that tests it "
+                   f"(for example R-{book['id']}-27.5 is step 5 of R-{book['id']}-27), or gives the reason it carries no testable "
+                   f"requirement. The build fails on any untagged unit or any tag that points to a step that does not exist.\n")
+        out.append(f"- Tested by a named step: {n('tested')}")
+        out.append(f"- Lead-in text, tested through its sub-items: {sum(1 for r in trace_rows if r[3].startswith('lead-in'))}")
+        out.append(f"- No testable requirement (definitions, options, explanations, repeal and savings): {n('no test')}")
+        out.append("")
+        out.append("coverage.csv lists every unit with its steps or reason.\n")
     out.append("## Paragraph coverage\n")
     out.append("| Paragraph | Rules and scenarios | No test, because |")
     out.append("| --- | --- | --- |")
@@ -313,7 +485,9 @@ def build(folder: Path):
 
     print(f"{folder.relative_to(ROOT)}: {len(rules)} rules, {len(scenarios)} scenarios, "
           f"{len(keys)} paragraph keys, {sum(1 for c in coverage if c[1])} cited, "
-          f"{sum(1 for c in coverage if not c[1] and c[2])} no-test, {len(errors)} errors")
+          f"{sum(1 for c in coverage if not c[1] and c[2])} no-test, "
+          + (f"{len(trace_rows)} units traced ({sum(1 for r in trace_rows if r[3] == 'tested')} to steps), " if trace_rows else "")
+          + f"{len(errors)} errors")
     for e in errors:
         print("  ERROR", e)
     return not errors

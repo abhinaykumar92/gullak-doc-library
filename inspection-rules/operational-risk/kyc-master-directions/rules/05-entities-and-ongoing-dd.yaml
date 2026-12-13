@@ -42,7 +42,7 @@ rules:
     test_type: [data]
     sources:
       - src: DUMP-CUST
-        fields: [cust_id, cust_type, constitution, pan, form60_flag, address_current, kyc_status]
+        fields: [cust_id, cust_type, constitution, pan, form60_flag, address_current, kyc_status, trustee_status_declared_flag]
       - src: DUMP-ACCT
         fields: [account_no, cust_id, holder_role, open_date]
       - src: INFO-FORMS
@@ -53,8 +53,10 @@ rules:
       2. Exception: entity with no PAN (or Form 60 where the paragraph allows it).
       3. Exception: no authorised signatory / POA holder linked with complete CDD.
       4. Sample of files: any listed document missing.
+      5. Trust accounts, and transactions by trustees under 20(2), (5) and (6), with no declaration by the trustees of their status at the start (36(3) proviso).
     not_complied_if:
       - 1 or more exceptions.
+      - Step 5 fails or finds 1 or more cases (sub-item check).
     observation: >
       The bank had opened {n} accounts of legal entities without obtaining {missing_documents}, in contravention
       of paragraph(s) {paras_breached} of {MD}.
@@ -73,19 +75,24 @@ rules:
     test_type: [data]
     sources:
       - src: DUMP-CUST
-        fields: [cust_id, cust_type, constitution, kyc_status]
+        fields: [cust_id, cust_type, constitution, kyc_status, listed_entity_flag, listing_evidence_ref]
       - src: DUMP-ACCT
         fields: [account_no, cust_id, holder_role]
       - src: REG-RELIANCE
         fields: [cust_id, account_type, sub_account_bo_identified]
+      - src: INFO-FILES
+        fields: [cust_id, file_type, file_contents]
     period: Non-individual customers with accounts open on the reference date
     test: |
       1. Population: non-individual customers that are not listed entities or their subsidiaries.
       2. Exception: no beneficial owner linked (holder_role BO), and no senior managing official recorded.
       3. Exception: beneficial owner linked but without complete CDD.
       4. Intermediary / pooled accounts where beneficial owners of sub-accounts are not identified.
+      5. Customers treated as exempt from beneficial owner identification as listed entities or their subsidiaries, with no evidence of the listing (37(1)).
+      6. Trust, nominee or fiduciary accounts with no evidence of the identity of the trustee / nominee / intermediary and of the persons for whom they act, or no details of the arrangement (37(2); sample of files).
     not_complied_if:
       - 1 or more exceptions.
+      - Any of steps 5 to 6 fails or finds 1 or more cases (sub-item checks).
     observation: >
       The bank had not identified / verified the beneficial owners in respect of {n} accounts of legal entities
       (out of {N}), in contravention of paragraph 37 of {MD}.
@@ -210,7 +217,7 @@ rules:
     test_type: [data]
     sources:
       - src: LOG-KYCUPD
-        fields: [cust_id, updation_date, mode, channel, change_type, self_declaration_ref, documents_obtained, ack_given_date, intimation_sent_date, address_verified_date, processed_by]
+        fields: [cust_id, updation_date, mode, channel, change_type, self_declaration_ref, documents_obtained, ack_given_date, intimation_sent_date, address_verified_date, processed_by, declaration_source_contact, bc_id, biometric_auth_ref]
       - src: DUMP-CUST
         fields: [cust_id, date_of_birth, minor_flag, ovd_type, ovd_expiry_date, mobile_no]
     period: Updations done during the inspection period
@@ -221,8 +228,11 @@ rules:
       4. Customers who turned 18 before the reference date, account opened as minor, with no fresh photo / CDD after turning major.
       5. e-KYC updations where the authenticating mobile differs from the profile mobile.
       6. Self-declarations received through BCs not recorded in the bank's system.
+      7. Self-declarations received through a channel that 41(3)(i) and (ii) do not allow, such as an email or mobile number not registered with the bank (41(3)(i), 41(3)(ii)).
+      8. Updations through a BC with no biometric e-KYC authentication record (where the electronic option exists), or no acknowledgement given to the customer (41(3)(iv)).
     not_complied_if:
       - 1 or more cases in steps 1 to 6.
+      - Any of steps 7 to 8 fails or finds 1 or more cases (sub-item checks).
     observation: >
       In {n} cases of updation / periodic updation of KYC carried out during {period}, the bank {defect}, in
       contravention of paragraph(s) {paras_breached} of {MD}.
@@ -297,7 +307,7 @@ rules:
     test_type: [data]
     sources:
       - src: DUMP-CUST
-        fields: [cust_id, pan, form60_flag, risk_category]
+        fields: [cust_id, pan, form60_flag, risk_category, pan_refusal_date]
       - src: DUMP-ACCT
         fields: [account_no, cust_id, account_type, status, operation_ceased_flag, close_date, close_reason]
       - src: DUMP-TXN
@@ -310,8 +320,10 @@ rules:
       2. Exception: operations not ceased (debits in deposit accounts, debits in loan accounts), unless covered by the policy relaxation.
       3. Exception: operations ceased with no prior notice and hearing record.
       4. Exception: relaxation accounts not under enhanced monitoring.
+      5. Customers who said in writing that they will not give PAN or Form 60, whose account was not closed after settling obligations and identifying the customer (42 second proviso).
     not_complied_if:
       - 1 or more exceptions.
+      - Step 5 fails or finds 1 or more cases (sub-item check).
     observation: >
       The bank allowed operations in {n} accounts of existing customers who had not submitted PAN / Form No. 60
       by the notified date, in contravention of paragraph 42 of {MD}.

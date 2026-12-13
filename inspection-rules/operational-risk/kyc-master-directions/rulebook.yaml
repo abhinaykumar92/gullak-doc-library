@@ -49,7 +49,7 @@ no_test:
   "1": Short title
   "2": Commencement
   "3": Applicability (all UCBs)
-  "4": Definitions; definitions that set a test threshold are cited by the rules that use them
+  "4": Definitions; definitions that set a test threshold are cited by the rules that use them, and the operative parts of the OVD definition (deemed OVD proviso, name-change explanation) are tagged to R-KYC-10 step 7 in trace.yaml
   "6": Cross-reference to paragraph 5
   "26(1)(vi)": Optional use of AI in V-CIP ('may')
   "61": Encouragement to use technology for name screening

@@ -106,13 +106,17 @@ rules:
         fields: [registration_no, reporting_year, filing_date, signed_by, committee_meeting_dates]
       - src: AUD
         fields: [report_type, date, kyc_findings]
+      - src: POL-OTHER
+        fields: [policy_name, policy_text]
     period: Last 2 reporting years
     test: |
       1. Registration as a Reporting Financial Institution (or a recorded decision that the bank is not one).
       2. Form 61B or nil report for each year, signed by the Designated Director.
       3. IT framework, its audit, and the High-Level Monitoring Committee with meetings.
+      4. Due diligence and account closures follow the current CBDT guidance note and the Rule 114H(8) press release on closure of financial accounts (sample of reportable accounts) (65(6)).
     not_complied_if:
       - Any of steps 1 to 3 missing.
+      - Step 4 fails or finds 1 or more cases (sub-item check).
     observation: >
       The bank {defect} under the FATCA / CRS reporting framework, in contravention of paragraph 65 of {MD}.
 
@@ -184,7 +188,7 @@ rules:
     test_type: [register]
     sources:
       - src: REG-DEBITHOLD
-        fields: [account_no, cust_id, hold_amount, hold_date, customer_notified_date, notice_channel, explanation_due_date, explanation_received_date, decision, decision_date, decision_notified_date, police_reported_date, police_station, edd_done_date, authority_direction_date, release_date, release_notified_date]
+        fields: [account_no, cust_id, hold_amount, hold_date, customer_notified_date, notice_channel, explanation_due_date, explanation_received_date, decision, decision_date, decision_notified_date, police_reported_date, police_station, edd_done_date, authority_direction_date, release_date, release_notified_date, direction_complied_date, direction_notified_date]
       - src: DUMP-CUST
         fields: [cust_id, mobile_no, email]
     period: Holds placed since 27 November 2026
@@ -196,8 +200,10 @@ rules:
       5. Reported to police but no EDD.
       6. No direction within 30 days of reporting, and hold neither removed on day 31 nor continued with an unsatisfactory EDD record.
       7. Any field required by 49(1A) missing from the register.
+      8. Directions from the police, a court or another competent authority received during the hold: not complied with, or the account holder not told within the time allowed (67(7)).
     not_complied_if:
       - 1 or more cases in steps 1 to 7.
+      - Step 8 fails or finds 1 or more cases (sub-item check).
     observation: >
       In {n} cases of debit hold placed during {period}, the bank {defect} (for instance, the account holder was
       not notified within the stipulated time in {m} cases), in contravention of paragraph(s) {paras_breached} of
@@ -268,14 +274,19 @@ rules:
       - src: POL-OTHER
         fields: [policy_name, policy_text, approval_authority, approval_date]
       - src: REG-CORR
-        fields: [respondent_bank, country, start_date, due_diligence_record, senior_mgmt_approval_date, board_post_facto_date, shell_bank_check, aml_controls_assessment]
+        fields: [respondent_bank, country, start_date, due_diligence_record, senior_mgmt_approval_date, board_post_facto_date, shell_bank_check, aml_controls_assessment, payable_through_flag, aml_responsibilities_documented, shell_bank_use_confirmation, respondent_kyc_policy_obtained]
     period: Relationships existing on the reference date
     test: |
       1. Policy exists and approved at the right level.
       2. Exception: relationship without due diligence record, senior management approval before start, or post facto Board approval.
       3. Exception: shell bank relationship, or respondent in a FATF-listed jurisdiction without extra caution recorded.
+      4. Due diligence file of a respondent lacks an element of 72(1) and (2): nature of business, reputation, quality of supervision, past ML / TF investigations or action, management, major business, purpose of the account, third parties that will use it, AML / CFT controls.
+      5. AML / CFT responsibilities of each institution not documented (72(4)).
+      6. Payable-through accounts: no evidence that the respondent does CDD and ongoing due diligence on customers with direct access, and can give CDD information immediately on request (72(5), 72(6)).
+      7. No confirmation that the respondent does not let shell banks use its accounts; respondent's KYC / AML policies and EDD for transactions through the correspondent account not obtained (72(8), 72(10)).
     not_complied_if:
       - No policy, or 1 or more exceptions.
+      - Any of steps 4 to 7 fails or finds 1 or more cases (sub-item checks).
     observation: >
       The bank {defect} in respect of {n} correspondent banking relationships, in contravention of paragraph 72 of
       {MD}.
@@ -294,19 +305,26 @@ rules:
     test_type: [data, policy]
     sources:
       - src: DUMP-WIRE
-        fields: [msg_ref, utr, direction, domestic_or_cross_border, txn_date, amount, originator_name, originator_account, originator_address_or_id, beneficiary_name, beneficiary_account, status]
+        fields: [msg_ref, utr, direction, domestic_or_cross_border, txn_date, amount, originator_name, originator_account, originator_address_or_id, beneficiary_name, beneficiary_account, status, bank_role, batch_ref, inward_msg_ref, info_request_date, info_requested_by, info_provided_date]
       - src: POL-OTHER
         fields: [policy_name, policy_text]
       - src: AGR
         fields: [counterparty, agreement_type, obligation_clauses, termination_clause, last_review_date]
+      - src: REG-FIU
+        fields: [report_type, filing_date]
     period: Inspection period
     test: |
       1. Outward messages in scope with any required field blank or a placeholder (e.g. "NA", "CASH", branch name as originator).
       2. Inward messages lacking information that were credited with no follow-up record.
       3. Policy on executing, rejecting or suspending deficient transfers exists.
       4. Agreements with unregulated entities in the wire transfer chain lack the obligation or termination clause.
+      5. Batch transfers: an individual transfer without the originator's account number or unique reference, or a batch file without full originator and beneficiary information (73(1)(ii)).
+      6. Information requests from an intermediary or beneficiary bank or an authority answered more than 3 working days later; requests from law enforcement or FIU-IND not answered immediately (73(1)(iv), 73(1)(v)).
+      7. As intermediary bank: originator or beneficiary information dropped from the onward message (compare inward and onward messages) (73(2)(ii)(a)).
+      8. Where the bank controls both the ordering and beneficiary side (for example as an MTSS agent), STR decisions do not use the information from both sides, or a suspicious transfer was not reported (73(2)(iv)).
     not_complied_if:
       - 1 or more cases in steps 1, 2 or 4, or no policy in step 3.
+      - Any of steps 5 to 8 fails or finds 1 or more cases (sub-item checks).
     observation: >
       {n} wire transfers aggregating ₹{amount} effected by the bank during {period} did not contain the required
       originator / beneficiary information, in contravention of paragraph 73 of {MD}.
@@ -372,11 +390,11 @@ rules:
     test_type: [data, register]
     sources:
       - src: REG-ATPAR
-        fields: [cheque_no, issue_date, amount, applicant_name, applicant_account, beneficiary, payment_mode, crossed_account_payee, walk_in_flag]
+        fields: [cheque_no, issue_date, amount, applicant_name, applicant_account, beneficiary, payment_mode, crossed_account_payee, walk_in_flag, dishonoured_flag]
       - src: DUMP-CUST
         fields: [cust_id, kyc_status]
       - src: AGR
-        fields: [counterparty, agreement_type, last_review_date]
+        fields: [counterparty, agreement_type, last_review_date, obligation_clauses]
       - src: MIN-BOARD
         fields: [meeting_date, agenda_item]
     period: Inspection period
@@ -385,8 +403,11 @@ rules:
       2. Cheques issued for account holders whose KYC is not complete.
       3. Cheques not crossed account payee; register fields missing.
       4. No review of the arrangement in the period.
+      5. Arrangement for sub-member co-operative banks or societies using the facility does not keep the right to verify their KYC / AML records (77(2)).
+      6. At-par cheques dishonoured for want of balance or drawing arrangement with the commercial bank (77(3)(ii)(b)).
     not_complied_if:
       - 1 or more cases, or no review.
+      - Any of steps 5 to 6 fails or finds 1 or more cases (sub-item checks).
     observation: >
       The bank issued {n} 'at par' cheques in violation of the prescribed conditions ({defect}), in contravention of
       paragraph 77 of {MD}.

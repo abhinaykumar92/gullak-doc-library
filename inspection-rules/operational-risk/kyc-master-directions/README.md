@@ -4,7 +4,7 @@ Rulebook for the Reserve Bank of India (Urban Co-operative Banks – Know Your C
 
 Status: draft v1.0 for review by the inspecting officer. Approved approach from the sample of 14 Dec 2026: outcomes are Complied or Not complied only; every Not complied becomes a finding that the inspector validates before it becomes an observation; observation wording is provisional until the report format is shared.
 
-Read [rulebook.md](rulebook.md) for the full rules. Call for the items in [indent.csv](indent.csv): one row per field, database tables first (29 tables), then the documents that are not kept in a database (8 kinds). See [coverage.csv](coverage.csv) for which rule covers each paragraph. Edit the YAML files, then run `python3 inspection-rules/tools/build.py` to check and rebuild.
+Read [rulebook.md](rulebook.md) for the full rules. Call for the items in [indent.csv](indent.csv): one row per field, database tables first (29 tables), then the documents that are not kept in a database (9 kinds). See [coverage.csv](coverage.csv) for the rule step that tests each of the 660 units of the Direction (every sub-item, proviso and explanation); the tags are kept in [trace.yaml](trace.yaml). Edit the YAML files, then run `python3 inspection-rules/tools/build.py` to check and rebuild.
 
 ## Combined rules
 
@@ -104,4 +104,4 @@ Read [rulebook.md](rulebook.md) for the full rules. Call for the items in [inden
 
 - Inspection defaults used where the Direction sets no number (for example the frequent walk-in count in R-KYC-11, and the mule indicator cut-offs in S-KYC-03) can be changed per inspection.
 - CTR and STR timelines in R-KYC-48 and S-KYC-13 follow Rules 3 and 8 of the PML (Maintenance of Records) Rules, 2005; confirm against current FIU-IND guidance before use.
-- Paragraph coverage is checked automatically to the first-level clause (for example 24(3)); deeper sub-clauses were mapped by hand.
+- Coverage is checked automatically down to every sub-item: 447 of the 660 units are tested by a named rule step, 60 are lead-in text tested through their sub-items, and 153 carry no testable requirement (110 of them definitions in paragraph 4), each with its reason in coverage.csv.

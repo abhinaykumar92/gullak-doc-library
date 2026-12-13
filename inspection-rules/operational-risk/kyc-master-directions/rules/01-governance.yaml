@@ -23,10 +23,12 @@ rules:
       2. If a committee approved it, check that a Board resolution delegated this power to that committee.
       3. Check that the policy has a section for each of the four elements in paragraph 5(2).
       4. Check that Board-approved risk-based approach controls and procedures exist (in the policy or separately).
+      5. Evidence that the bank monitors how the controls work and strengthened them where gaps were found (compliance or audit reports, Board notes) (10).
     not_complied_if:
       - No KYC policy, or the approver is neither the Board nor a committee with delegated power.
       - Any of the four key elements is missing.
       - No Board-approved risk-based approach controls and procedures.
+      - Step 5 shows no monitoring of the controls (sub-item check).
     observation:
       no_policy: >
         The bank had not put in place a KYC policy approved by its Board of Directors or a committee of the Board
@@ -88,6 +90,8 @@ rules:
         fields: [assessment_title, scope, date, approved_by, risk_ratings, mitigation_measures]
       - src: MIN-BOARD
         fields: [meeting_date, body, agenda_item, decision]
+      - src: COM-AUTH
+        fields: [authority, subject, sent_date]
     period: Last 2 years (to see two annual cycles)
     comparison: Current assessment against the previous one, to see whether ratings and controls were updated
     test: |
@@ -95,10 +99,12 @@ rules:
       2. Check the scope covers all six dimensions in 9(1) and refers to sector vulnerabilities shared by the regulator.
       3. Check the Board / committee fixed the periodicity and the gap between assessments is 12 months or less.
       4. Check the outcome was placed before the Board or the delegated committee.
+      5. Check the outcome was made available to competent authorities and self-regulating bodies when they asked for it (9(3)).
     not_complied_if:
       - No documented assessment, or a dimension in 9(1) is not covered.
       - More than 12 months between two assessments, or none in the last 12 months.
       - Outcome not placed before the Board or delegated committee.
+      - Step 5 fails or finds 1 or more cases (sub-item check).
     observation:
       not_done: >
         The bank had not carried out a Money Laundering (ML) and Terrorist Financing (TF) Risk Assessment
@@ -127,13 +133,15 @@ rules:
       - src: MIN-BOARD
         fields: [meeting_date, agenda_item, decision]
       - src: INFO-SYSTEM
-        fields: [system_name, module, demo_date]
+        fields: [system_name, module, demo_date, parameter, value]
     period: Inspection period
     test: |
       1. List products, channels and technologies launched in the period (for example UPI, mobile banking, V-CIP, BC model).
       2. For each, find an ML / TF risk assessment dated before the launch date.
+      3. For each new product or channel, check the EDD measures and monitoring scenarios that the assessment called for were put in place (71(2)).
     not_complied_if:
       - Any launch without a prior ML / TF risk assessment.
+      - Step 3 fails or finds 1 or more cases (sub-item check).
     observation: >
       The bank launched {n} new product(s) / delivery channel(s) ({names}) without undertaking an ML / TF risk
       assessment prior to their launch, in contravention of paragraph 71 of {MD}.
@@ -198,14 +206,18 @@ rules:
         fields: [meeting_date, body, decision]
       - src: COM-AUTH
         fields: [authority, subject, sent_date, reference_no, acknowledgement]
+      - src: POL-KYC
+        fields: [policy_text]
     period: Inspection period (every change)
     test: |
       1. Board resolution nominating the Designated Director; check the person is senior management or equivalent.
       2. Appointment of the Principal Officer at management level.
       3. Designated Director and Principal Officer are not the same person.
       4. Communication to both FIU-IND and RBI for the current holders and for each change in the period.
+      5. The Principal Officer's responsibilities (compliance, transaction monitoring, sharing and reporting information) are written in the policy or the appointment order (14(1)).
     not_complied_if:
       - Either post vacant, the same person holds both, or details not communicated to FIU-IND or RBI.
+      - Step 5 fails or finds 1 or more cases (sub-item check).
     observation:
       not_appointed: >
         The bank had not nominated a {post} as on {date}, in contravention of paragraph {para} of {MD}.
@@ -266,9 +278,11 @@ rules:
       2. Staff recruited in the period without screening.
       3. Frontline, compliance and account-opening staff with no KYC / AML training in the period.
       4. Audit staff with no KYC / AML training.
+      5. Staff posted to KYC / AML / CFT work (Principal Officer's cell, alert review team) were selected on recorded criteria such as integrity and KYC / AML knowledge; training differs for frontline, compliance and new-customer staff, and front desk staff are trained on customer-education issues (78(2), 78(3)).
     not_complied_if:
       - No Know Your Employee policy or no training programme.
       - Any staff in step 2, 3 or 4.
+      - Step 5 fails or finds 1 or more cases (sub-item check).
     observation:
       no_kye: >
         The bank had not put in place a screening mechanism, including a Know Your Employee / Staff policy, as a

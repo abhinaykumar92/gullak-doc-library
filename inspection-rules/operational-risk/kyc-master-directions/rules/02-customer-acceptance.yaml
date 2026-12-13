@@ -31,7 +31,7 @@ rules:
 
   - id: R-KYC-10
     title: CDD completed and mandatory documents obtained before an account is opened or operated (individuals)
-    paras: ["16(2)", "16(3)", "16(4)", "20(1)", "22", "75", "4(2)(v)"]
+    paras: ["16(2)", "16(3)", "16(4)", "20(1)", "22", "75", "4(2)(v)", "4(1)(xiv)", "16(5)"]
     rule: >
       The bank must complete CDD before it opens an account or allows any transaction. For an individual (and for
       a beneficial owner, authorised signatory or power of attorney holder of an entity) it must hold: Aadhaar
@@ -41,13 +41,17 @@ rules:
     test_type: [data]
     sources:
       - src: DUMP-CUST
-        fields: [cust_id, cust_type, ovd_type, ovd_number_masked, aadhaar_reference, ckyc_identifier, pan, form60_flag, kyc_status, onboarding_date, occupation_or_business, annual_income, address_current]
+        fields: [cust_id, cust_type, ovd_type, ovd_number_masked, aadhaar_reference, ckyc_identifier, pan, form60_flag, kyc_status, onboarding_date, occupation_or_business, annual_income, address_current, ckyc_consent_flag, ckyc_download_ref, deemed_ovd_flag, ovd_current_address_date, nationality]
       - src: DUMP-ACCT
         fields: [account_no, cust_id, holder_role, open_date, account_type, status]
       - src: DUMP-TXN
         fields: [account_no, txn_date, amount, dr_cr]
       - src: POL-KYC
         fields: [policy_text]
+      - src: INFO-FILES
+        fields: [cust_id, file_type, file_contents]
+      - src: INFO-FORMS
+        fields: [format_name, sample_copy]
     period: Accounts opened during the inspection period; transactions during the inspection period
     test: |
       1. Population: individual customers (and individual signatories / POA holders) of accounts opened in the period, excluding small and OTP e-KYC accounts.
@@ -55,8 +59,12 @@ rules:
       3. Exception B (PAN): neither PAN, e-PAN nor Form 60 on record.
       4. Exception C (policy fields): any field the bank's own policy lists as mandatory is blank (16(4)).
       5. Exception D (operations): a transaction posted while kyc_status was incomplete.
+      6. Exception E (KYC Identifier): customer onboarded on a KYC Identifier with no record of the explicit consent to download, or no CKYCR download reference (22(4), 22(6) first proviso (v)).
+      7. Exception F (deemed OVD): address proved by a deemed OVD (utility bill, property or municipal tax receipt, pension payment order, employer's allotment letter) and no OVD with the current address within three months; utility bill more than two months old on the opening date; on a sample of files, a foreign national's address document not issued by a foreign government department or without the embassy letter, or an OVD in a changed name without a marriage certificate or gazette notification (4(1)(xiv) proviso and Explanation).
+      8. Account opening form asks for information beyond the policy's mandatory list with no consent line for it (16(5); form review).
     not_complied_if:
       - 1 or more exceptions in A to D.
+      - Any of steps 6 to 8 fails or finds 1 or more cases (sub-item checks).
     observation: >
       The bank had opened {n} account(s) during {period} without obtaining {missing_items} as part of the customer
       due diligence procedure, and allowed transactions in {m} of them, in contravention of paragraphs 16(3), 22

@@ -109,14 +109,18 @@ rules:
         fields: [sale_date, product, customer_type, cust_id_or_walk_in_id, amount, pan]
       - src: DUMP-WIRE
         fields: [txn_date, amount, originator_name, originator_account, originator_address_or_id, domestic_or_cross_border]
+      - src: DUMP-CUST
+        fields: [id_doubt_date, reidentification_date]
     period: Inspection period
     test: |
       1. Walk-in transactions of ₹50,000 or more with no identification record.
       2. Connected walk-in transactions: same purchaser (name + PAN / phone / ID) on the same or consecutive days adding up to ₹50,000 or more, each below ₹50,000, with no identification.
       3. Cross-border transfers for non-account holders with no identification.
       4. Product sales above ₹50,000 with no identification.
+      5. Customers where the bank recorded a doubt about identity data (returned mail, failed PAN or Aadhaar verification, name mismatch, fraud report) and did not identify the customer again (20(3)).
     not_complied_if:
       - 1 or more cases.
+      - Step 5 fails or finds 1 or more cases (sub-item check).
     observation: >
       The bank had undertaken {n} transactions aggregating ₹{amount} for walk-in customers, each / together
       amounting to ₹50,000 and above (including {m} cases of transactions apparently structured below ₹50,000),
@@ -134,16 +138,19 @@ rules:
     test_type: [register]
     sources:
       - src: REG-RELIANCE
-        fields: [cust_id, third_party_name, third_party_regulator, third_party_country, records_obtained_date]
+        fields: [cust_id, third_party_name, third_party_regulator, third_party_country, records_obtained_date, undertaking_ref, edd_done_date]
       - src: DUMP-CUST
-        fields: [cust_id, onboarding_date, onboarding_mode]
+        fields: [cust_id, onboarding_date, onboarding_mode, risk_category, pep_flag]
     period: Inspection period
     test: |
       1. Population: customers onboarded relying on third-party CDD.
       2. Exception: records obtained after the onboarding date or not at all.
       3. Exception: third party not regulated, or located in a FATF-listed jurisdiction.
+      4. No undertaking or arrangement that the third party will give copies of identification data and other CDD documents on request without delay (21(2)).
+      5. Customers onboarded on third-party CDD who carry high-risk indicators (PEP, high-risk country, high risk category) with no EDD of the bank's own (21(5), 45(6)).
     not_complied_if:
       - 1 or more exceptions.
+      - Any of steps 4 to 5 fails or finds 1 or more cases (sub-item checks).
     observation: >
       In {n} cases, the bank relied on customer due diligence done by third parties without {condition_failed},
       in contravention of paragraph 21 of {MD}.
