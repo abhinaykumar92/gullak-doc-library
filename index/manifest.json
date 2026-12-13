@@ -1,14 +1,16 @@
 {
-  "version": 1,
-  "updated_at": "2026-12-13T07:41:14+05:30",
+  "version": 2,
+  "updated_at": "2026-12-13T08:00:36+05:30",
   "total_documents": 107,
-  "total_chunks": 250,
+  "total_chunks": 925,
+  "rbi_html_indexed_docs": 43,
+  "rbi_html_chunks": 675,
   "pdf_extracted_docs": 8,
   "shards": [
     {
       "file": "index/shard-binding-law-rbi.json",
-      "count": 86,
-      "bytes": 82196
+      "count": 761,
+      "bytes": 598090
     },
     {
       "file": "index/shard-supreme-court.json",
@@ -23,7 +25,7 @@
     {
       "file": "index/shard-reports-global.json",
       "count": 112,
-      "bytes": 110348
+      "bytes": 108841
     }
   ]
 }
