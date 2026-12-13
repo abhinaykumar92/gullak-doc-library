@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-13T01:39:40+05:30",
+  "total_documents": 107,
+  "total_chunks": 228,
+  "pdf_extracted_docs": 8,
+  "shards": [
+    {
+      "file": "index/shard-binding-law-rbi.json",
+      "count": 86,
+      "bytes": 82196
+    },
+    {
+      "file": "index/shard-supreme-court.json",
+      "count": 35,
+      "bytes": 31128
+    },
+    {
+      "file": "index/shard-certin-statutory.json",
+      "count": 16,
+      "bytes": 16215
+    },
+    {
+      "file": "index/shard-reports-global.json",
+      "count": 91,
+      "bytes": 90446
+    }
+  ]
+}
