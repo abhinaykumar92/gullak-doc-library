@@ -365,8 +365,55 @@ def find_body_start(lines: list[str]) -> tuple[int, list[str]]:
     return 0, toc_lines
 
 
+def strip_footnote_marks(lines: list[str]) -> tuple[list[str], list[list[str]]]:
+    """Remove RBI footnote markers (<digits>[ ... ]) that open at line start.
+
+    Returns (cleaned_lines, line_footnotes) where line_footnotes[i] lists the
+    active footnote numbers for cleaned_lines[i]. All RBI words stay intact.
+    """
+    cleaned: list[str] = []
+    line_fns: list[list[str]] = []
+    # Each stack item is [footnote_number, bracket_depth].
+    stack: list[list[Any]] = []
+
+    for raw_ln in lines:
+        s = raw_ln.strip()
+        if not s:
+            cleaned.append("")
+            line_fns.append([])
+            continue
+
+        m = re.match(r"^(\d+)\[(.*)$", s)
+        if m:
+            stack.append([m.group(1), 1])
+            s = m.group(2)
+
+        active_on_line = [frame[0] for frame in stack]
+        if stack:
+            out_chars: list[str] = []
+            for ch in s:
+                if ch == "[":
+                    stack[-1][1] += 1
+                    out_chars.append(ch)
+                elif ch == "]":
+                    stack[-1][1] -= 1
+                    if stack[-1][1] == 0:
+                        stack.pop()
+                    else:
+                        out_chars.append(ch)
+                else:
+                    out_chars.append(ch)
+            s = "".join(out_chars).strip()
+
+        cleaned.append(s)
+        line_fns.append(active_on_line if s else [])
+
+    return cleaned, line_fns
+
+
 def chunk_direction(doc_id: str, text: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    lines = text.splitlines()
+    raw_lines = text.splitlines()
+    lines, line_fns = strip_footnote_marks(raw_lines)
     body_start, toc_lines = find_body_start(lines)
 
     chapter = ""
@@ -376,15 +423,22 @@ def chunk_direction(doc_id: str, text: str) -> tuple[list[dict[str, Any]], dict[
     cur_chapter = ""
     cur_heading = ""
     cur_buf: list[str] = []
+    cur_fns: list[str] = []
 
-    para_re = re.compile(r"^(\d+[A-Z]?(?:\([a-z0-9ivx]+\))*)\.(?:\s+(.*))?$")
+    para_re = re.compile(r"^(\d+[A-Z]{0,2}(?:\([a-z0-9ivx]+\))*)\.(?:\s+(.*))?$")
     sec_re = re.compile(r"^(\d+\.\d+(?:\.\d+)?)\s+(.+)$")
     chap_re = re.compile(r"^(?:CHAPTER|Chapter|PART|Part|ANNEX(?:URE)?|Annex(?:ure)?|Schedule|SCHEDULE|Appendix|APPENDIX)\b.*")
     subhead_re = re.compile(r"^(?:[A-Z]\.\s+\S.{2,120}|[IVX]+\.\s+\S.{2,120})$")
 
+    def add_fns(fns: list[str]) -> None:
+        for fn in fns:
+            if fn not in cur_fns:
+                cur_fns.append(fn)
+
     def flush() -> None:
-        nonlocal cur_buf
+        nonlocal cur_buf, cur_fns
         if not cur_buf:
+            cur_fns = []
             return
         body = "\n".join(cur_buf).strip()
         if body:
@@ -393,12 +447,15 @@ def chunk_direction(doc_id: str, text: str) -> tuple[list[dict[str, Any]], dict[
                 "chapter": cur_chapter,
                 "heading": cur_heading,
                 "text": body,
+                "footnote": ",".join(cur_fns) if cur_fns else None,
             })
         cur_buf = []
+        cur_fns = []
 
     # Keep preamble lines before body_start (title/ref/date) only if no body paragraphs exist
     for i in range(body_start, len(lines)):
         ln = lines[i].strip()
+        fns = line_fns[i]
         if not ln:
             continue
         if chap_re.match(ln) and len(ln) <= 160:
@@ -424,6 +481,7 @@ def chunk_direction(doc_id: str, text: str) -> tuple[list[dict[str, Any]], dict[
             cur_chapter = chapter
             cur_heading = heading
             cur_buf = [ln]
+            add_fns(fns)
             continue
 
         ms = sec_re.match(ln)
@@ -433,6 +491,7 @@ def chunk_direction(doc_id: str, text: str) -> tuple[list[dict[str, Any]], dict[
             cur_chapter = chapter
             cur_heading = heading
             cur_buf = [ln]
+            add_fns(fns)
             continue
 
         if cur_para is None:
@@ -440,11 +499,12 @@ def chunk_direction(doc_id: str, text: str) -> tuple[list[dict[str, Any]], dict[
             cur_chapter = chapter
             cur_heading = heading or "Introduction"
         cur_buf.append(ln)
+        add_fns(fns)
 
     flush()
 
     if not raw_paras:
-        raw_paras = [{"para": "0", "chapter": "", "heading": "", "text": text.strip()}]
+        raw_paras = [{"para": "0", "chapter": "", "heading": "", "text": text.strip(), "footnote": None}]
 
     # Build final chunks with 2000-char cap
     chunks: list[dict[str, Any]] = []
@@ -466,6 +526,8 @@ def chunk_direction(doc_id: str, text: str) -> tuple[list[dict[str, Any]], dict[
                 "heading": item["heading"],
                 "text": part_txt,
             }
+            if item.get("footnote"):
+                ch["footnote"] = item["footnote"]
             if is_split:
                 ch["split"] = True
                 ch["part"] = idx_p
@@ -652,6 +714,46 @@ def chunk_free_ai(doc_id: str, text: str, has_pages: bool = False) -> tuple[list
 
 
 
+def split_inline_faq_line(ln: str) -> list[str]:
+    """Split a collapsed single-line RBI FAQ into one line per sequential question."""
+    positions: list[tuple[int, int]] = []
+    search_from = 0
+    expected = 1
+    bad_prev = re.compile(
+        r"^(?:para|paragraph|section|clause|rule|nos?|sr|sl|annex|chapter|part|item|point|question|q)\.?$"
+        r"|^(?:dated|january|february|march|april|may|june|july|august|september|october|november|december)$",
+        re.I,
+    )
+    while expected <= 250:
+        pat = re.compile(rf'(?:^|(?<=\s)){expected}\.\s+(?=[A-Z"\u201c\u2018(])')
+        found = None
+        for m in pat.finditer(ln, search_from):
+            prefix = ln[max(0, m.start() - 25) : m.start()].strip()
+            last_word = prefix.split()[-1] if prefix.split() else ""
+            if bad_prev.match(last_word):
+                continue
+            found = m
+            break
+        if found is None:
+            break
+        positions.append((found.start(), expected))
+        search_from = found.end()
+        expected += 1
+    if len(positions) < 2:
+        return [ln]
+    out: list[str] = []
+    if positions[0][0] > 0:
+        lead = ln[: positions[0][0]].strip()
+        if lead:
+            out.append(lead)
+    for idx, (pos, _) in enumerate(positions):
+        end = positions[idx + 1][0] if idx + 1 < len(positions) else len(ln)
+        seg = ln[pos:end].strip()
+        if seg:
+            out.append(seg)
+    return out
+
+
 def chunk_faq(doc_id: str, text: str, has_pages: bool = False) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Chunk an RBI FAQ document by question number (Q1, Q.1, Query 1, or 1.)."""
     pages = text.split("\f") if has_pages else [text]
@@ -680,10 +782,13 @@ def chunk_faq(doc_id: str, text: str, has_pages: bool = False) -> tuple[list[dic
         cur_buf = []
 
     for p_idx, ptxt in enumerate(pages, 1):
+        expanded_lines: list[str] = []
         for raw_ln in ptxt.splitlines():
-            ln = raw_ln.strip()
-            if not ln:
+            s = raw_ln.strip()
+            if not s:
                 continue
+            expanded_lines.extend(split_inline_faq_line(s))
+        for ln in expanded_lines:
             if sec_re.match(ln) and not ln.endswith("."):
                 flush()
                 cur_sec = ln
@@ -852,6 +957,8 @@ def build_shards(all_chunk_records: list[dict[str, Any]]) -> dict[str, Any]:
     index_dir = DOCS_DIR / "index"
     index_dir.mkdir(parents=True, exist_ok=True)
     for old in index_dir.glob("*.json"):
+        if old.name == "doc-map.json":
+            continue
         old.unlink()
 
     # BM25 statistics across all chunks
@@ -950,13 +1057,100 @@ def build_shards(all_chunk_records: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def rebuild_from_text(stats_out: Path) -> None:
+    """Rebuild chunks, search shards, and manifest offline from existing docs/text/*.txt."""
+    manifest_path = DOCS_DIR / "manifest.json"
+    existing_manifest: list[dict[str, Any]] = json.loads(manifest_path.read_text(encoding="utf-8"))
+    all_chunk_records: list[dict[str, Any]] = []
+    coverage_report: list[dict[str, Any]] = []
+
+    for entry in existing_manifest:
+        doc_id = entry["id"]
+        kind = entry["kind"]
+        tpath = DOCS_DIR / "text" / f"{doc_id}.txt"
+        raw_txt = tpath.read_text(encoding="utf-8")
+        text = raw_txt.strip()
+
+        if kind in ("master", "amendment"):
+            chunks, cov = chunk_direction(doc_id, text)
+        elif kind == "report":
+            has_pages = "\f" in text
+            chunks, cov = chunk_free_ai(doc_id, text, has_pages=has_pages)
+        elif kind == "faq":
+            has_pages = "\f" in text
+            chunks, cov = chunk_faq(doc_id, text, has_pages=has_pages)
+            entry["items"] = cov["questionsFound"]
+        else:
+            chunks, cov = chunk_direction(doc_id, text)
+
+        chunk_files = write_chunks_for_doc(doc_id, chunks)
+        entry["chunkFiles"] = chunk_files
+        entry["textSha256"] = hashlib.sha256(raw_txt.encode("utf-8")).hexdigest()[:16]
+
+        title_terms = set(tokenize(entry.get("title", "")))
+        for cf_idx, cf_name in enumerate(chunk_files):
+            batch = chunks[cf_idx * CHUNKS_PER_FILE : (cf_idx + 1) * CHUNKS_PER_FILE]
+            for c_idx, ch in enumerate(batch):
+                toks = tokenize(f"{ch['para']} {ch['chapter']} {ch['heading']} {ch['text']}")
+                all_chunk_records.append({
+                    "docId": doc_id,
+                    "chunkFile": cf_name,
+                    "chunkIdx": c_idx,
+                    "tokens": toks,
+                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['para']} {ch['chapter']} {ch['heading']}")),
+                })
+
+        coverage_report.append({
+            "id": doc_id,
+            "kind": kind,
+            "parent": entry.get("parent"),
+            "title": entry.get("title", ""),
+            "updatedAsOn": entry.get("updatedAsOn", ""),
+            "chars": len(text),
+            **cov,
+        })
+
+    shard_stats = build_shards(all_chunk_records)
+    manifest_bytes = json.dumps(existing_manifest, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    if len(manifest_bytes) > MAX_MANIFEST_BYTES:
+        print(f"WARNING: manifest.json is {len(manifest_bytes)} bytes (> {MAX_MANIFEST_BYTES})", file=sys.stderr)
+    manifest_path.write_bytes(manifest_bytes)
+
+    stats = {
+        "mode": "from-text",
+        "counts": {
+            "masters": sum(1 for d in existing_manifest if d["kind"] == "master"),
+            "amendments": sum(1 for d in existing_manifest if d["kind"] == "amendment"),
+            "reports": sum(1 for d in existing_manifest if d["kind"] == "report"),
+            "faqs": sum(1 for d in existing_manifest if d["kind"] == "faq"),
+            "total": len(existing_manifest),
+        },
+        "totalChunks": len(all_chunk_records),
+        "manifestBytes": len(manifest_bytes),
+        "shards": shard_stats,
+        "coverage": coverage_report,
+    }
+    stats_out.parent.mkdir(parents=True, exist_ok=True)
+    stats_out.write_text(json.dumps(stats, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(
+        f"Rebuilt offline {stats['counts']['total']} docs, {stats['totalChunks']} chunks, "
+        f"{shard_stats['shardCount']} shards (biggest: {shard_stats['biggestShard']} = {shard_stats['biggestShardBytes']} B), "
+        f"manifest: {len(manifest_bytes)} B"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build docs/ RBI original texts library.")
     parser.add_argument("--cache-dir", type=Path, default=Path("/tmp/rbi_cache"))
     parser.add_argument("--live", action="store_true", help="Ignore HTML cache and re-fetch from rbi.org.in")
     parser.add_argument("--skip-pdfs", action="store_true", help="Skip downloading PDFs from rbidocs.rbi.org.in")
+    parser.add_argument("--from-text", action="store_true", help="Rebuild chunks, index shards, and manifest offline from existing docs/text/*.txt")
     parser.add_argument("--stats-out", type=Path, default=Path("/tmp/rbi_cache/build_stats.json"))
     args = parser.parse_args()
+
+    if args.from_text:
+        rebuild_from_text(args.stats_out)
+        return
 
     sources = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
     cache_dir: Path = args.cache_dir
@@ -1028,13 +1222,13 @@ def main() -> None:
         for cf_idx, cf_name in enumerate(chunk_files):
             batch = chunks[cf_idx * CHUNKS_PER_FILE : (cf_idx + 1) * CHUNKS_PER_FILE]
             for c_idx, ch in enumerate(batch):
-                toks = tokenize(f"{ch['chapter']} {ch['heading']} {ch['text']}")
+                toks = tokenize(f"{ch['para']} {ch['chapter']} {ch['heading']} {ch['text']}")
                 all_chunk_records.append({
                     "docId": doc_id,
                     "chunkFile": cf_name,
                     "chunkIdx": c_idx,
                     "tokens": toks,
-                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['chapter']} {ch['heading']}")),
+                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['para']} {ch['chapter']} {ch['heading']}")),
                 })
 
         pdf_url, sha256, _ = try_fetch_pdf(doc_id, parsed["rbiPdfUrl"])
@@ -1086,13 +1280,13 @@ def main() -> None:
         for cf_idx, cf_name in enumerate(chunk_files):
             batch = chunks[cf_idx * CHUNKS_PER_FILE : (cf_idx + 1) * CHUNKS_PER_FILE]
             for c_idx, ch in enumerate(batch):
-                toks = tokenize(f"{ch['chapter']} {ch['heading']} {ch['text']}")
+                toks = tokenize(f"{ch['para']} {ch['chapter']} {ch['heading']} {ch['text']}")
                 all_chunk_records.append({
                     "docId": doc_id,
                     "chunkFile": cf_name,
                     "chunkIdx": c_idx,
                     "tokens": toks,
-                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['chapter']} {ch['heading']}")),
+                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['para']} {ch['chapter']} {ch['heading']}")),
                 })
 
         pdf_url, sha256, _ = try_fetch_pdf(doc_id, parsed["rbiPdfUrl"])
@@ -1144,13 +1338,13 @@ def main() -> None:
         for cf_idx, cf_name in enumerate(chunk_files):
             batch = chunks[cf_idx * CHUNKS_PER_FILE : (cf_idx + 1) * CHUNKS_PER_FILE]
             for c_idx, ch in enumerate(batch):
-                toks = tokenize(f"{ch['chapter']} {ch['heading']} {ch['text']}")
+                toks = tokenize(f"{ch['para']} {ch['chapter']} {ch['heading']} {ch['text']}")
                 all_chunk_records.append({
                     "docId": doc_id,
                     "chunkFile": cf_name,
                     "chunkIdx": c_idx,
                     "tokens": toks,
-                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['chapter']} {ch['heading']}")),
+                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['para']} {ch['chapter']} {ch['heading']}")),
                 })
 
         manifest.append({
@@ -1225,13 +1419,13 @@ def main() -> None:
         for cf_idx, cf_name in enumerate(chunk_files):
             batch = chunks[cf_idx * CHUNKS_PER_FILE : (cf_idx + 1) * CHUNKS_PER_FILE]
             for c_idx, ch in enumerate(batch):
-                toks = tokenize(f"{ch['chapter']} {ch['heading']} {ch['text']}")
+                toks = tokenize(f"{ch['para']} {ch['chapter']} {ch['heading']} {ch['text']}")
                 all_chunk_records.append({
                     "docId": doc_id,
                     "chunkFile": cf_name,
                     "chunkIdx": c_idx,
                     "tokens": toks,
-                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['chapter']} {ch['heading']}")),
+                    "titleTerms": (title_terms if (cf_idx == 0 and c_idx == 0) else set()) | set(tokenize(f"{ch['para']} {ch['chapter']} {ch['heading']}")),
                 })
 
         manifest.append({
@@ -1246,6 +1440,7 @@ def main() -> None:
             "sha256": sha256,
             "fetched": fetched_iso,
             "chars": len(text),
+            "items": cov["questionsFound"],
             "chunkFiles": chunk_files,
         })
         coverage_report.append({
