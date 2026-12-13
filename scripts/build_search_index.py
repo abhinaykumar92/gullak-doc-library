@@ -83,13 +83,13 @@ def main():
     with open("cases/supreme-court-cases.json", "r", encoding="utf-8") as f:
         sc_data = json.load(f)
 
-    briefs_path = "../gullak-abhinay/src/data/reportBriefs.json"
     briefs_by_id = {}
-    if os.path.exists(briefs_path):
-        with open(briefs_path, "r", encoding="utf-8") as f:
-            bdata = json.load(f)
-            for b in bdata.get("briefs", []):
-                briefs_by_id[b["id"]] = b
+    for briefs_path in ("../gullak-abhinay/src/data/reportBriefs.json", "briefs/extended-briefs.json"):
+        if os.path.exists(briefs_path):
+            with open(briefs_path, "r", encoding="utf-8") as f:
+                bdata = json.load(f)
+                for b in bdata.get("briefs", []):
+                    briefs_by_id[b["id"]] = b
 
     sc_by_id = {c["id"]: c for c in sc_data.get("cases", [])}
 

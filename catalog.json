@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T01:34:47+05:30",
+  "updated_at": "2026-12-13T07:39:09+05:30",
   "repo": "abhinaykumar92/gullak-doc-library",
   "categories": [
     {
@@ -956,7 +956,7 @@
       "summary": "Semi-annual macro-financial stability assessment, bank and NBFC stress tests, capital buffers, asset quality trends, and global systemic risks.",
       "official_url": "https://m.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63050",
       "mirror_pdf_url": null,
-      "brief_id": null
+      "brief_id": "rbi-fsr-june-2026"
     },
     {
       "id": "rbi-annual-report-2025-26",
@@ -975,7 +975,7 @@
       "summary": "Full statutory review of monetary policy, Regulation & Supervision (Ch VI), Payment Systems & IT (Ch IX), and policy chronology for 2025-26.",
       "official_url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx",
       "mirror_pdf_url": null,
-      "brief_id": null
+      "brief_id": "rbi-annual-report-2025-26"
     },
     {
       "id": "rbi-fsr-dec-2025",
@@ -1117,7 +1117,7 @@
       "summary": "Annual analysis of emerging Indian cyber threats, attack vectors, and defense strategies for institutional preparedness.",
       "official_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADV01&CACODE=CICA-2026-3536",
       "mirror_pdf_url": null,
-      "brief_id": null
+      "brief_id": "certin-digital-threat-report-2025-26"
     },
     {
       "id": "certin-ai-security-auditing-guidelines-2026",
@@ -1211,7 +1211,7 @@
       "summary": "National cross-sector AI governance framework adapting the Seven Sutras from RBI's FREE-AI Committee report across six strategic pillars.",
       "official_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
       "mirror_pdf_url": null,
-      "brief_id": null
+      "brief_id": "meity-india-ai-governance-guidelines-2025"
     },
     {
       "id": "rbi-ucb-vishwanathan-committee-2021",
@@ -1229,7 +1229,7 @@
       "summary": "Foundational roadmap for the UCB sector introducing the four-tier regulatory framework, differentiated CRAR and net worth norms, Board of Management governance, and the Umbrella Organisation architecture.",
       "official_url": "https://m.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=52094",
       "mirror_pdf_url": null,
-      "brief_id": null,
+      "brief_id": "rbi-ucb-vishwanathan-committee-2021",
       "related_doc_ids": [
         "rbi-nucfdc-membership-direction-2026",
         "rbi-ucb-dor-13030",
@@ -1254,7 +1254,7 @@
       "summary": "Recommended introducing a Board of Management alongside the Board of Directors for UCBs, voluntary conversion thresholds into commercial or Small Finance Banks, and licensing norms for co-operative credit societies.",
       "official_url": "https://m.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=822",
       "mirror_pdf_url": null,
-      "brief_id": null,
+      "brief_id": "rbi-ucb-gandhi-hpc-2015",
       "related_doc_ids": [
         "rbi-ucb-dor-13032",
         "rbi-ucb-vishwanathan-committee-2021"
@@ -1681,7 +1681,7 @@
       "summary": "Global sound practices on AI governance, third-party model concentration, explainability, human oversight, and systemic risk monitoring across financial institutions.",
       "official_url": "https://www.fsb.org/uploads/P151026-1.pdf",
       "mirror_pdf_url": null,
-      "brief_id": null,
+      "brief_id": "fsb-ai-sound-practices-2026",
       "related_doc_ids": [
         "rbi-raai-guidance-2026"
       ]
@@ -1701,7 +1701,7 @@
       "summary": "Common global taxonomy and data format for reporting cyber and operational incidents to financial authorities, designed to improve cross-border and multi-regulator incident reporting convergence.",
       "official_url": "https://www.fsb.org/2025/04/format-for-incident-reporting-exchange-fire-final-report/",
       "mirror_pdf_url": null,
-      "brief_id": null,
+      "brief_id": "fsb-fire-incident-reporting-2025",
       "related_doc_ids": [
         "certin-directions-70b-2022"
       ]
@@ -1721,7 +1721,7 @@
       "summary": "Global minimum standard for prudential banking regulation and supervision, updated in 2024 for climate-related financial risks, operational resilience, digitalization, and liquidity stress.",
       "official_url": "https://www.bis.org/publications/202404-standards-core-principles-effective-banking-supervision",
       "mirror_pdf_url": null,
-      "brief_id": null
+      "brief_id": "bcbs-core-principles-2024"
     },
     {
       "id": "bcbs-operational-resilience-2021",
@@ -1738,7 +1738,7 @@
       "summary": "Seven global principles requiring banks to map critical operations, set impact tolerances for severe disruptions, manage third-party dependencies, and strengthen cyber resilience.",
       "official_url": "https://www.bis.org/publications/202103-guidelines-principles-operational-resilience",
       "mirror_pdf_url": null,
-      "brief_id": null,
+      "brief_id": "bcbs-operational-resilience-2021",
       "related_doc_ids": [
         "rbi-ucb-dor-13012"
       ]
@@ -1758,7 +1758,7 @@
       "summary": "Compares supervisory expectations across jurisdictions on data quality, lineage, bias controls, synthetic data, and privacy compliance for AI models in banking.",
       "official_url": "https://www.bis.org/publications/fsi-insight-73-data-we-trust-emerging-policy-and-supervisory-approaches-ai-data-use-financial-services",
       "mirror_pdf_url": null,
-      "brief_id": null,
+      "brief_id": "bis-fsi-insights-73-ai-data-2026",
       "related_doc_ids": [
         "rbi-raai-guidance-2026"
       ]
@@ -1835,7 +1835,7 @@
       "summary": "Maps money mule networks, virtual asset laundering rails, and red-flag transaction indicators used by organized cyber-scam compounds.",
       "official_url": "https://www.fatf-gafi.org/en/news/combating-illicit-financial-flows-linked-to-scam-compounds.html",
       "mirror_pdf_url": null,
-      "brief_id": null,
+      "brief_id": "fatf-scam-compounds-2026",
       "related_doc_ids": [
         "rbi-ucb-dor-13014"
       ]
@@ -1877,7 +1877,7 @@
       "summary": "Comprehensive IMF stability assessment of India's financial system covering bank stress tests, co-operative bank supervision, NBFI linkages, cyber resilience, and deposit insurance.",
       "official_url": "https://www.imf.org/en/publications/cr/issues/2025/02/28/india-financial-sector-assessment-program-financial-system-stability-assessment-562815",
       "mirror_pdf_url": null,
-      "brief_id": null
+      "brief_id": "imf-india-fsap-2025"
     },
     {
       "id": "nist-pqc-fips-203-204-205-2024",
@@ -1989,7 +1989,7 @@
       "summary": "Covers customer complaints received and disposed under the Reserve Bank Integrated Ombudsman Scheme during FY 2025-26, highlighting top grievance categories, digital fraud disputes, and resolution turnaround.",
       "official_url": "https://m.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64104",
       "mirror_pdf_url": null,
-      "brief_id": null,
+      "brief_id": "rbi-ombudsman-annual-report-2025-26",
       "related_doc_ids": [
         "rbi-integrated-ombudsman-scheme-2026"
       ]
@@ -2010,7 +2010,7 @@
       "summary": "Details Deposit Insurance Fund reserve ratios, the Risk-Based Premium (RBP) framework rollout, bank-group-wise UCB claim settlements, and SOPs for premium default enforcement.",
       "official_url": "https://www.dicgc.org.in/sites/default/files/2026-10/dicgc-annual-report-2025-26-english-version.pdf",
       "mirror_pdf_url": null,
-      "brief_id": null,
+      "brief_id": "dicgc-annual-report-2025-26",
       "related_doc_ids": [
         "statute-dicgc-act-1961"
       ]
@@ -2072,7 +2072,7 @@
       "summary": "Covers NUCFDC's transition into an operational Umbrella Organisation for UCBs, shared core banking and cybersecurity platforms, capital support, and sector capacity building.",
       "official_url": "https://nucfdc.in/uploads/images/nucfdc-6th-agm-notice-annual-report-fy2026.pdf",
       "mirror_pdf_url": null,
-      "brief_id": null
+      "brief_id": "nucfdc-6th-annual-report-2025-26"
     },
     {
       "id": "nafcub-publications-regulatory-updates",

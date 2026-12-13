@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T01:39:40+05:30",
+  "updated_at": "2026-12-13T07:41:14+05:30",
   "total_documents": 107,
-  "total_chunks": 228,
+  "total_chunks": 250,
   "pdf_extracted_docs": 8,
   "shards": [
     {
@@ -17,13 +17,13 @@
     },
     {
       "file": "index/shard-certin-statutory.json",
-      "count": 16,
-      "bytes": 16215
+      "count": 17,
+      "bytes": 17149
     },
     {
       "file": "index/shard-reports-global.json",
-      "count": 91,
-      "bytes": 90446
+      "count": 112,
+      "bytes": 110348
     }
   ]
 }
