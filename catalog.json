@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-13T07:39:09+05:30",
+  "updated_at": "2026-12-14",
   "repo": "abhinaykumar92/gullak-doc-library",
   "categories": [
     {
@@ -932,7 +932,7 @@
       ],
       "summary": "116-page national reference framework with a 1-to-100 Quantum Risk Score, evidence grading rules, vendor CBOM contract clauses, and worked banking examples.",
       "official_url": "https://www.dsci.in/files/content/knowledge-centre/2026/quantum_risk_assessment_framework-v1.pdf",
-      "mirror_pdf_url": "https://github.com/abhinaykumar92/gullak-doc-library/releases/download/policy-frameworks/1797094732552.pdf",
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/qraf-2026-niti-dst-dsci.pdf",
       "brief_id": "qraf-2026-niti-dst-dsci",
       "related_doc_ids": [
         "certin-ciad-2026-0063",
