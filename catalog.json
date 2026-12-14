@@ -1744,11 +1744,13 @@
       ],
       "summary": "Common global taxonomy and data format for reporting cyber and operational incidents to financial authorities, designed to improve cross-border and multi-regulator incident reporting convergence.",
       "official_url": "https://www.fsb.org/2025/04/format-for-incident-reporting-exchange-fire-final-report/",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/fsb-fire-incident-reporting-2025.pdf",
       "brief_id": "fsb-fire-incident-reporting-2025",
       "related_doc_ids": [
         "certin-directions-70b-2022"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/fsb-fire-incident-reporting-2025.txt",
+      "pdf_size_bytes": 4019
     },
     {
       "id": "bcbs-core-principles-2024",

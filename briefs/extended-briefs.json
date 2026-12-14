@@ -978,7 +978,8 @@
           "title": "FSB FIRE Final Report",
           "url": "https://www.fsb.org/2025/04/format-for-incident-reporting-exchange-fire-final-report/"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/fsb-fire-incident-reporting-2025.pdf"
     },
     {
       "id": "bcbs-core-principles-2024",
