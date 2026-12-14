@@ -1,0 +1,49 @@
+CERT-In / CSIRT-Fin Critical Advisories CIAD-2026-0058 & 0046: CRAFTY FALCON AI Attacks on BFSI Payment APIs
+
+Source: CERT-In | Date: 2026-11-04
+
+URL: https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0058&pageid=PUBVLNOTES02
+
+
+
+Advisory Overview
+
+CSIRT-Fin named the active AI-assisted financial threat actor CRAFTY FALCON. Attackers breach internet-facing apps, steal payment API credentials, and trigger fraudulent payouts from the victim's own whitelisted servers, bypassing KYC, loan sanction, and transaction limits.
+
+Why It Matters for Financial Institutions & Supervisors
+
+Targets Indian NBFCs, digital lenders, and partner-bank payment rails directly. CSIRT-Fin reports that entities which already received earlier alerts and patched were deliberately re-targeted.
+
+Key Highlights
+
+headline
+
+points
+
+Key Metrics & Technical Indicators
+
+Threat actor: CRAFTY FALCON (AI-assisted financial attacker tracked by CSIRT-Fin.)
+
+Severity rating: Critical (Active and ongoing across NBFCs, fintechs, and PSPs.)
+
+Bypassed checks: KYC & Limits (Direct API calls skip loan sanction, KYC, and per-tx caps.)
+
+Re-targeting: Confirmed (Victims that remediated earlier were attacked again.)
+
+Section
+
+Supervisory & Bank Remediation Checklist
+
+Does the bank or NBFC enforce hard per-transaction and daily payout caps at the partner-bank/gateway level so a stolen API key cannot drain full balances?: CIAD-2026-0046
+
+Are disbursal API calls cross-checked against an independent sanctioned-loan or approved-beneficiary ledger before funds leave?: CIAD-2026-0046 & 0058
+
+Are API secrets stored in hardware/vault secret managers (never hardcoded on web servers), and rotated immediately after any vulnerability patch?: CIAD-2026-0058
+
+Do SOC alerts trigger immediately on dummy reference IDs, off-hours bulk payouts, or payouts without matching loan-origination records?: CIAD-2026-0046
+
+Implementation Risks & Gaps
+
+Deliberate re-targeting after partial fixes: CSIRT-Fin observed CRAFTY FALCON returning to NBFCs and fintechs that patched an initial flaw without rotating credentials or closing persistence paths.
+
+Machine-speed drain window: AI-assisted tooling compresses reconnaissance and payout execution so manual end-of-day reconciliation catches the theft hours too late.

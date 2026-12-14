@@ -1668,10 +1668,10 @@
     },
     {
       "id": "fsb-ai-sound-practices-2026",
-      "title": "FSB Sound Practices for Responsible Adoption of AI in the Financial Sector (Final Report)",
+      "title": "FSB Sound Practices for Responsible Adoption of AI in the Financial Sector",
       "reference_no": "FSB Report P151026-1 (Oct 15, 2026)",
       "date": "2026-10-15",
-      "category": "global-standards",
+      "category": "ai_ml",
       "issuer": "Financial Stability Board (FSB)",
       "status": "Global Supervisory Standard",
       "applies_to": [
@@ -1680,11 +1680,15 @@
       ],
       "summary": "Global sound practices on AI governance, third-party model concentration, explainability, human oversight, and systemic risk monitoring across financial institutions.",
       "official_url": "https://www.fsb.org/uploads/P151026-1.pdf",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/fsb-ai-sound-practices-2026.pdf",
       "brief_id": "fsb-ai-sound-practices-2026",
       "related_doc_ids": [
         "rbi-raai-guidance-2026"
-      ]
+      ],
+      "source": "Financial Stability Board (FSB)",
+      "doc_kind": "report",
+      "mirror_text_url": null,
+      "pdf_size_bytes": 940160
     },
     {
       "id": "fsb-fire-incident-reporting-2025",
@@ -1999,7 +2003,7 @@
       "title": "DICGC Annual Report 2025-26",
       "reference_no": "DICGC Annual Report (Oct 14, 2026)",
       "date": "2026-10-14",
-      "category": "rbi-committee-reports",
+      "category": "regulation_supervision",
       "issuer": "Deposit Insurance and Credit Guarantee Corporation (DICGC)",
       "status": "Annual Institutional Report",
       "applies_to": [
@@ -2009,11 +2013,15 @@
       ],
       "summary": "Details Deposit Insurance Fund reserve ratios, the Risk-Based Premium (RBP) framework rollout, bank-group-wise UCB claim settlements, and SOPs for premium default enforcement.",
       "official_url": "https://www.dicgc.org.in/sites/default/files/2026-10/dicgc-annual-report-2025-26-english-version.pdf",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/dicgc-annual-report-2025-26.pdf",
       "brief_id": "dicgc-annual-report-2025-26",
       "related_doc_ids": [
         "statute-dicgc-act-1961"
-      ]
+      ],
+      "source": "Deposit Insurance and Credit Guarantee Corporation (DICGC)",
+      "doc_kind": "report",
+      "mirror_text_url": null,
+      "pdf_size_bytes": 2669665
     },
     {
       "id": "dicgc-section-18a-claims-settlement-faqs",
@@ -2059,10 +2067,10 @@
     },
     {
       "id": "nucfdc-6th-annual-report-2025-26",
-      "title": "NUCFDC 6th Annual Report (FY 2025-26) - Umbrella Organisation for UCBs",
+      "title": "NUCFDC 6th Annual Report (FY 2025-26): Umbrella Organisation for UCBs",
       "reference_no": "NUCFDC 6th AGM & Annual Report (Sep 29, 2026)",
       "date": "2026-09-29",
-      "category": "policy-frameworks",
+      "category": "regulation_supervision",
       "issuer": "National Urban Co-operative Finance and Development Corporation (NUCFDC)",
       "status": "Umbrella Organisation Report",
       "applies_to": [
@@ -2071,8 +2079,12 @@
       ],
       "summary": "Covers NUCFDC's transition into an operational Umbrella Organisation for UCBs, shared core banking and cybersecurity platforms, capital support, and sector capacity building.",
       "official_url": "https://nucfdc.in/uploads/images/nucfdc-6th-agm-notice-annual-report-fy2026.pdf",
-      "mirror_pdf_url": null,
-      "brief_id": "nucfdc-6th-annual-report-2025-26"
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/nucfdc-6th-annual-report-2025-26.pdf",
+      "brief_id": "nucfdc-6th-annual-report-2025-26",
+      "source": "National Urban Co-operative Finance and Development Corporation (NUCFDC)",
+      "doc_kind": "report",
+      "mirror_text_url": null,
+      "pdf_size_bytes": 8223301
     },
     {
       "id": "nafcub-publications-regulatory-updates",
@@ -2090,6 +2102,137 @@
       "official_url": "https://nafcub.org/media-and-publications.php",
       "mirror_pdf_url": null,
       "brief_id": null
+    },
+    {
+      "id": "rbi-raai-guidance-2026-12-10",
+      "brief_id": "rbi-raai-guidance-2026-12-10",
+      "title": "RBI Guidance on Responsible Adoption of AI (RAAI Guidance), 2026",
+      "source": "RBI",
+      "date": "2026-12-10",
+      "category": "digital and AI",
+      "doc_kind": "framework",
+      "official_url": "https://m.rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0",
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-raai-guidance-2026-12-10.pdf",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-raai-guidance-2026-12-10.txt",
+      "pdf_size_bytes": 53544
+    },
+    {
+      "id": "rbi-mpc-december-2026-rate-hike",
+      "brief_id": "rbi-mpc-december-2026-rate-hike",
+      "title": "RBI 64th Monetary Policy Decision & Press Conference: Repo Rate Raised 50 bps to 6.00%",
+      "source": "RBI",
+      "date": "2026-12-09",
+      "category": "monetary policy and central banks",
+      "doc_kind": "speech",
+      "official_url": "https://www.rbi.org.in/scripts/BS_SpeechesView.aspx?id=1596",
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-mpc-december-2026-rate-hike.pdf",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-mpc-december-2026-rate-hike.txt",
+      "pdf_size_bytes": 58505
+    },
+    {
+      "id": "rbi-speech-dg-swaminathan-ai-supervision-2026-11-20",
+      "brief_id": "rbi-speech-dg-swaminathan-ai-supervision-2026-11-20",
+      "title": "A Supervisory Perspective on Innovation, Resilience and Public Trust (DG Swaminathan J)",
+      "source": "RBI",
+      "date": "2026-12-07",
+      "category": "digital and AI",
+      "doc_kind": "speech",
+      "official_url": "https://m.rbi.org.in/scripts/BS_SpeechesView.aspx?Id=1595",
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-speech-dg-swaminathan-ai-supervision-2026-11-20.pdf",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-speech-dg-swaminathan-ai-supervision-2026-11-20.txt",
+      "pdf_size_bytes": 21196
+    },
+    {
+      "id": "certin-ciad-2026-0063-ai-quantum",
+      "brief_id": "certin-ciad-2026-0063-ai-quantum",
+      "title": "CERT-In Critical Advisory CIAD-2026-0063: Advancing Cryptographic Security in the Era of AI and Quantum Computing",
+      "source": "CERT-In",
+      "date": "2026-12-04",
+      "category": "quantum and crypto",
+      "doc_kind": "advisory",
+      "official_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063",
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-ciad-2026-0063-ai-quantum.pdf",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/certin-ciad-2026-0063-ai-quantum.txt",
+      "pdf_size_bytes": 4941
+    },
+    {
+      "id": "rbi-mrm-guidance-2026-12-03",
+      "brief_id": "rbi-mrm-guidance-2026-12-03",
+      "title": "RBI Final Guidance on Regulatory Principles for Model Risk Management (MRM), 2026",
+      "source": "RBI",
+      "date": "2026-12-03",
+      "category": "digital and AI",
+      "doc_kind": "framework",
+      "official_url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240",
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-mrm-guidance-2026-12-03.pdf",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-mrm-guidance-2026-12-03.txt",
+      "pdf_size_bytes": 25172
+    },
+    {
+      "id": "rbi-speech-governor-msme-2026-11-27",
+      "brief_id": "rbi-speech-governor-msme-2026-11-27",
+      "title": "MSMEs as Catalysts for Building a Resilient and Inclusive Economy (Governor Sanjay Malhotra)",
+      "source": "RBI",
+      "date": "2026-11-27",
+      "category": "housing and credit",
+      "doc_kind": "speech",
+      "official_url": "https://rbi.org.in/scripts/BS_SpeechesView.aspx?Id=1593",
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-speech-governor-msme-2026-11-27.pdf",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-speech-governor-msme-2026-11-27.txt",
+      "pdf_size_bytes": 27157
+    },
+    {
+      "id": "certin-ciad-2026-0062-payment-workflows-aof",
+      "brief_id": "certin-ciad-2026-0062-payment-workflows-aof",
+      "title": "CERT-In Critical Advisory CIAD-2026-0062: Abuse of Business Payment Workflows and AI-Driven Agentic Offensive Frameworks",
+      "source": "CERT-In",
+      "date": "2026-11-20",
+      "category": "cyber",
+      "doc_kind": "advisory",
+      "official_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0062",
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-ciad-2026-0062-payment-workflows-aof.pdf",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/certin-ciad-2026-0062-payment-workflows-aof.txt",
+      "pdf_size_bytes": 5121
+    },
+    {
+      "id": "rbi-speech-dg-murmu-microfinance-2026-11-13",
+      "brief_id": "rbi-speech-dg-murmu-microfinance-2026-11-13",
+      "title": "The Customer at the Centre: Building a Responsible, Resilient and Sustainable Microfinance Sector (DG Shirish Chandra Murmu)",
+      "source": "RBI",
+      "date": "2026-11-15",
+      "category": "housing and credit",
+      "doc_kind": "speech",
+      "official_url": "https://www.rbi.org.in/Scripts/BS_SpeechesView.aspx?Id=1590",
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-speech-dg-murmu-microfinance-2026-11-13.pdf",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-speech-dg-murmu-microfinance-2026-11-13.txt",
+      "pdf_size_bytes": 27503
+    },
+    {
+      "id": "certin-crafty-falcon-bfsi-api-2026",
+      "brief_id": "certin-crafty-falcon-bfsi-api-2026",
+      "title": "CERT-In / CSIRT-Fin Critical Advisories CIAD-2026-0058 & 0046: CRAFTY FALCON AI Attacks on BFSI Payment APIs",
+      "source": "CERT-In",
+      "date": "2026-11-04",
+      "category": "cyber",
+      "doc_kind": "advisory",
+      "official_url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0058&pageid=PUBVLNOTES02",
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-crafty-falcon-bfsi-api-2026.pdf",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/certin-crafty-falcon-bfsi-api-2026.txt",
+      "pdf_size_bytes": 4843
+    },
+    {
+      "id": "pm-fm-gff-2026-fintech-ai-priorities",
+      "brief_id": "pm-fm-gff-2026-fintech-ai-priorities",
+      "title": "PM Narendra Modi & FM Nirmala Sitharaman at Global Fintech Fest 2026: Five Priorities for Fintech, AI, Tokenization & Quantum",
+      "source": "PMO / Ministry of Finance",
+      "date": "2026-09-11",
+      "category": "payments and fintech",
+      "doc_kind": "speech",
+      "official_url": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2309270&reg=1&lang=1",
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/pm-fm-gff-2026-fintech-ai-priorities.pdf",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/pm-fm-gff-2026-fintech-ai-priorities.txt",
+      "pdf_size_bytes": 12187
     }
-  ]
+  ],
+  "count": 117
 }

@@ -1,0 +1,53 @@
+CERT-In Critical Advisory CIAD-2026-0063: Advancing Cryptographic Security in the Era of AI and Quantum Computing
+
+Source: CERT-In | Date: 2026-12-04
+
+URL: https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063
+
+
+
+Advisory Overview
+
+Critical advisory urging immediate cryptographic inventory, Quantum/Cryptography Bill of Materials (QBOM/CBOM), TLS 1.3 with X25519MLKEM768 hybrid key exchange, ECDSA P-256 phase-out to P-384+, and a 4-phase enterprise PQC transition.
+
+Why It Matters for Financial Institutions & Supervisors
+
+Pairs directly with NITI Aayog's QRAF by specifying the exact technical standards and algorithms supervisors should check on bank websites, mobile app backends, VPNs, HSMs, and vendor contracts.
+
+Key Highlights
+
+headline
+
+points
+
+Key Metrics & Technical Indicators
+
+Severity rating: Critical (Issued 4 Dec 2026 under MeitY / CERT-In.)
+
+Migration phases: 4 Phases (Immediate, near term, mid term, and long term.)
+
+Browser hybrid TLS: X25519MLKEM768 (Enable on TLS 1.3 servers, load balancers, and CDNs now.)
+
+Interim ECDSA floor: P-384+ (Migrate public website/API server and CA keys off ECDSA P-256.)
+
+Section
+
+Section
+
+Section
+
+Supervisory & Bank Remediation Checklist
+
+Do the bank's public website, internet banking portal, and mobile API gateways support TLS 1.3 and hybrid X25519MLKEM768 (or at least P-384 interim key exchange)?: Measures (d)-(e)
+
+Are any public-facing certificates still using ECDSA P-256 keys, and is automated certificate renewal (ACME) in place?: Measures (a)-(c), (f)
+
+Has the bank prepared a cryptographic asset inventory and QBOM/CBOM referencing CERT-In's Version 2.0 BOM guidelines?: Recommended Measures & Refs
+
+For legacy systems that cannot be upgraded immediately, has the bank implemented network segmentation, traffic monitoring, or PQ gateways?: Description & Priority 4
+
+Implementation Risks & Gaps
+
+Legacy software and hosting provider lag: Many smaller UCBs use shared third-party web hosting and legacy TLS appliances that do not yet support TLS 1.3 hybrid groups or automated ACME renewal.
+
+Interoperability testing before rollout: CERT-In explicitly cautions that hybrid and PQC implementations must undergo interoperability, performance, and security testing before broad production deployment.

@@ -714,7 +714,8 @@
           "title": "DICGC Section 18A Claims Settlement FAQs for Banks",
           "url": "https://www.dicgc.org.in/sites/default/files/2024-09/Claims%20FAQs_Banks_0.pdf"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/dicgc-annual-report-2025-26.pdf"
     },
     {
       "id": "nucfdc-6th-annual-report-2025-26",
@@ -798,7 +799,8 @@
           "title": "RBI Direction Enabling NUCFDC Membership for All UCBs (Feb 26, 2026)",
           "url": "https://www.rbi.org.in/scripts/BS_CircularIndexDisplay.aspx?Id=13309"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/nucfdc-6th-annual-report-2025-26.pdf"
     },
     {
       "id": "fsb-ai-sound-practices-2026",
@@ -897,7 +899,8 @@
           "title": "FSB Sound Practices for Responsible Adoption of AI (Direct PDF)",
           "url": "https://www.fsb.org/uploads/P151026-1.pdf"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/fsb-ai-sound-practices-2026.pdf"
     },
     {
       "id": "fsb-fire-incident-reporting-2025",
