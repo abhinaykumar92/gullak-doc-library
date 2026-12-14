@@ -53,8 +53,9 @@
       ],
       "summary": "Consolidated miscellaneous statutory instructions for Urban Co-operative Banks.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13011",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13011.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 40205
     },
     {
       "id": "rbi-ucb-dor-13012",
@@ -69,12 +70,13 @@
       ],
       "summary": "Financial services outsourcing rules for all UCBs and IT outsourcing governance for Tier 3 and Tier 4 UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13012",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13012.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "bcbs-operational-resilience-2021",
         "bis-speech-dora-third-party-risk-2026"
-      ]
+      ],
+      "pdf_size_bytes": 55251
     },
     {
       "id": "rbi-ucb-dor-13013",
@@ -89,12 +91,13 @@
       ],
       "summary": "Customer protection, fair practices, transparency, grievance handling, and APR disclosures for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13013",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13013.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-integrated-ombudsman-scheme-2026",
         "sc-central-bank-of-india-vs-ravindra-2001"
-      ]
+      ],
+      "pdf_size_bytes": 133155
     },
     {
       "id": "rbi-ucb-dor-13014",
@@ -109,7 +112,7 @@
       ],
       "summary": "Consolidated KYC, AML/CFT, Customer Due Diligence, money mule controls, and FIU-IND reporting for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13014",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13014.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "fatf-40-recommendations",
@@ -117,7 +120,8 @@
         "sc-iamai-vs-rbi-2020",
         "sc-ks-puttaswamy-vs-uoi-2017",
         "statute-pmla-2002"
-      ]
+      ],
+      "pdf_size_bytes": 105698
     },
     {
       "id": "rbi-ucb-dor-13015",
@@ -132,8 +136,9 @@
       ],
       "summary": "Eligibility criteria (CRAR, NNPA below 5%, provisioning) for dividend declaration by UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13015",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13015.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 7127
     },
     {
       "id": "rbi-ucb-dor-13016",
@@ -148,8 +153,9 @@
       ],
       "summary": "Balance sheet, profit and loss formats, ICAI Accounting Standards, and mandatory notes to accounts for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13016",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13016.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 53349
     },
     {
       "id": "rbi-ucb-dor-13017",
@@ -164,12 +170,13 @@
       ],
       "summary": "Identification, review committees, credit restrictions, and reporting of wilful and large defaulters in UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13017",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13017.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-sbi-vs-rajesh-agarwal-2023",
         "sc-swiss-ribbons-vs-uoi-2019"
-      ]
+      ],
+      "pdf_size_bytes": 31286
     },
     {
       "id": "rbi-ucb-dor-13018",
@@ -184,12 +191,13 @@
       ],
       "summary": "Restructuring, fair value diminution provisioning, and stressed asset resolution rules for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13018",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13018.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-pandurang-ganpati-chaugule-2020",
         "sc-swiss-ribbons-vs-uoi-2019"
-      ]
+      ],
+      "pdf_size_bytes": 55773
     },
     {
       "id": "rbi-ucb-dor-13019",
@@ -204,11 +212,12 @@
       ],
       "summary": "IRACP norms governing NPA identification, asset classification buckets, and provisioning requirements for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13019",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13019.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-central-bank-of-india-vs-ravindra-2001"
-      ]
+      ],
+      "pdf_size_bytes": 44781
     },
     {
       "id": "rbi-ucb-dor-13020",
@@ -223,8 +232,9 @@
       ],
       "summary": "Liquidity risk management, structural liquidity statements, and interest rate risk monitoring for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13020",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13020.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 23324
     },
     {
       "id": "rbi-ucb-dor-13021",
@@ -239,8 +249,9 @@
       ],
       "summary": "Investment classification, valuation, treasury controls, and inter-bank counterparty limits for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13021",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13021.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 62346
     },
     {
       "id": "rbi-ucb-dor-13022",
@@ -255,11 +266,12 @@
       ],
       "summary": "Board-approved lending rate frameworks, rests, and transparent interest rate disclosures for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13022",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13022.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-central-bank-of-india-vs-ravindra-2001"
-      ]
+      ],
+      "pdf_size_bytes": 8666
     },
     {
       "id": "rbi-ucb-dor-13023",
@@ -274,8 +286,9 @@
       ],
       "summary": "Rules governing transfer of loan exposures, direct assignment, and sale of stressed loans by UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13023",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13023.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 28720
     },
     {
       "id": "rbi-ucb-dor-13024",
@@ -290,8 +303,9 @@
       ],
       "summary": "Single and group borrower exposure ceilings, 50% small-value loan mandate, real estate caps, and 20% unsecured ceiling.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13024",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13024.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 18049
     },
     {
       "id": "rbi-ucb-dor-13025",
@@ -306,8 +320,9 @@
       ],
       "summary": "Credit appraisal, guarantees, statutory restrictions, and prudential credit risk controls for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13025",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13025.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 48436
     },
     {
       "id": "rbi-ucb-dor-13026",
@@ -322,11 +337,12 @@
       ],
       "summary": "Mandatory membership of all four CICs, Uniform Credit Reporting Format, and reporting timelines for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13026",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13026.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-swiss-ribbons-vs-uoi-2019"
-      ]
+      ],
+      "pdf_size_bytes": 37411
     },
     {
       "id": "rbi-ucb-dor-13027",
@@ -341,8 +357,9 @@
       ],
       "summary": "Eligibility, issuance, billing, customer consent, and conduct rules for credit, debit, and co-branded cards in UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13027",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13027.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 49576
     },
     {
       "id": "rbi-ucb-dor-13028",
@@ -357,8 +374,9 @@
       ],
       "summary": "Consolidated rules on housing loans, gold loans, microfinance, working capital, and unsecured credit limits for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13028",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13028.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 120238
     },
     {
       "id": "rbi-ucb-dor-13029",
@@ -373,8 +391,9 @@
       ],
       "summary": "Savings, term, bulk, NRE, and FCNR(B) deposit interest rate rules and premature withdrawal norms for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13029",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13029.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 31870
     },
     {
       "id": "rbi-ucb-dor-13030",
@@ -389,11 +408,12 @@
       ],
       "summary": "Tier 1 and Tier 2 capital definitions, risk weights, capital deductions, and CRAR requirements across UCB tiers.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13030",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13030.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-vishwanathan-committee-2021"
-      ]
+      ],
+      "pdf_size_bytes": 96423
     },
     {
       "id": "rbi-ucb-dor-13031",
@@ -408,11 +428,12 @@
       ],
       "summary": "CRR and SLR maintenance, approved securities, and Form B / Form I statutory reporting for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13031",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13031.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "statute-banking-laws-amendment-act-2025"
-      ]
+      ],
+      "pdf_size_bytes": 45812
     },
     {
       "id": "rbi-ucb-dor-13032",
@@ -427,13 +448,14 @@
       ],
       "summary": "Board composition, director tenure ceilings (10-year cap), Board of Management, and MD/CEO fit-and-proper rules.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13032",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13032.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-gandhi-hpc-2015",
         "rbi-ucb-vishwanathan-committee-2021",
         "statute-banking-laws-amendment-act-2025"
-      ]
+      ],
+      "pdf_size_bytes": 23593
     },
     {
       "id": "rbi-ucb-dor-13033",
@@ -448,8 +470,9 @@
       ],
       "summary": "Conditions for UCBs acting as corporate agents for insurance, mutual fund distributors, or pension PoPs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13033",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13033.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 23724
     },
     {
       "id": "rbi-ucb-dor-13034",
@@ -464,8 +487,9 @@
       ],
       "summary": "Eligibility and RBI authorisation rules for UCBs launching view-only or transactional internet and mobile banking.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13034",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13034.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 15012
     },
     {
       "id": "rbi-ucb-dor-13036",
@@ -480,11 +504,12 @@
       ],
       "summary": "Procedures, valuation, shareholder approval, and RBI sanction framework for voluntary merger of UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13036",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13036.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-joseph-kuruvilla-vellukunnel-1962"
-      ]
+      ],
+      "pdf_size_bytes": 12166
     },
     {
       "id": "rbi-ucb-dor-13203",
@@ -499,11 +524,12 @@
       ],
       "summary": "4-tier UCB regulatory classification (Tier 1 to Tier 4), glide paths, and Second Schedule inclusion norms.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13203",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13203.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-vishwanathan-committee-2021"
-      ]
+      ],
+      "pdf_size_bytes": 4686
     },
     {
       "id": "rbi-ucb-dor-13204",
@@ -518,8 +544,9 @@
       ],
       "summary": "Area of operation, automatic branch opening under FSWM criteria, administrative offices, and extension counters for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13204",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dor-13204.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 40364
     },
     {
       "id": "rbi-ucb-dos-13610",
@@ -534,8 +561,9 @@
       ],
       "summary": "Supervisory monitoring requirements across Tier 1 to Tier 4 UCBs and banks under All Inclusive Directions.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13610",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dos-13610.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 30247
     },
     {
       "id": "rbi-ucb-dos-13611",
@@ -550,8 +578,9 @@
       ],
       "summary": "Consolidated schedule, timelines, and CIMS submission rules for periodic and ad-hoc supervisory returns.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13611",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dos-13611.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 16116
     },
     {
       "id": "rbi-ucb-dos-13612",
@@ -566,8 +595,9 @@
       ],
       "summary": "Appointment, reappointment, eligibility, tenure, and cooling-off rules for Statutory Auditors in UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13612",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dos-13612.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 21122
     },
     {
       "id": "rbi-ucb-dos-13613",
@@ -582,8 +612,9 @@
       ],
       "summary": "Risk-Based Internal Audit (RBIA) framework for UCBs with asset size of Rs 500 crore and above, plus smaller UCB norms.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13613",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dos-13613.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 19512
     },
     {
       "id": "rbi-ucb-dos-13614",
@@ -598,11 +629,12 @@
       ],
       "summary": "Board fraud oversight, natural justice show-cause process, Early Warning Signals, and FMR reporting for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13614",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dos-13614.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-sbi-vs-rajesh-agarwal-2023"
-      ]
+      ],
+      "pdf_size_bytes": 25163
     },
     {
       "id": "rbi-ucb-dos-13615",
@@ -617,8 +649,9 @@
       ],
       "summary": "Mandatory security controls for internet banking, mobile banking, cards, OTP/PIN, and digital payment infrastructure.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13615",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dos-13615.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 40889
     },
     {
       "id": "rbi-ucb-dos-13616",
@@ -633,12 +666,13 @@
       ],
       "summary": "Board cybersecurity responsibility, tiered baseline cyber controls, resilience testing, and IS assurance for UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13616",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dos-13616.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "certin-cyber-audit-policy-guidelines-2025",
         "certin-directions-70b-2022"
-      ]
+      ],
+      "pdf_size_bytes": 62334
     },
     {
       "id": "rbi-ucb-dos-13617",
@@ -653,8 +687,9 @@
       ],
       "summary": "Board oversight, branch coverage, high-risk transaction scope, and reporting standards for concurrent audits in UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13617",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dos-13617.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 18460
     },
     {
       "id": "rbi-ucb-dos-13618",
@@ -669,8 +704,9 @@
       ],
       "summary": "Proportionate compliance governance, Chief Compliance Officer (CCO) role for Tier 3/4 UCBs, and Tier 1/2 compliance rules.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13618",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-dos-13618.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 16709
     },
     {
       "id": "rbi-ucb-fidd-12799",
@@ -685,8 +721,9 @@
       ],
       "summary": "Priority Sector Lending targets for UCBs (60% Total PSL, 7.5% Micro Enterprises, 12% Weaker Sections), eligible sectors, and PSLC trading.",
       "official_url": "https://m.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12799",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-fidd-12799.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 61122
     },
     {
       "id": "rbi-ucb-rbc-7th-amendment-2026-draft",
@@ -733,8 +770,9 @@
       ],
       "summary": "Uniform, time-bound SOP for identifying money mule accounts and cyber-fraud transactions, including debit holds, while protecting genuine UCB customers.",
       "official_url": "https://m.rbi.org.in/Scripts/NotificationUser.aspx?Id=13767&Mode=0",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-kyc-2nd-amendment-2026.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 8208
     },
     {
       "id": "rbi-ucb-psl-2026-draft",
@@ -765,8 +803,9 @@
       ],
       "summary": "Closes loopholes around the 10-year maximum continuous director tenure cap under Section 10A(2A)(i) of the Banking Regulation Act.",
       "official_url": "https://m.rbi.org.in/Scripts/NotificationUser.aspx?Id=13461&Mode=0",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-governance-amendment-2026.pdf",
+      "brief_id": null,
+      "pdf_size_bytes": 4276
     },
     {
       "id": "rbi-ucb-financial-services-amendment-2026-draft",
@@ -800,7 +839,7 @@
       ],
       "summary": "Principle-based guidance built on the FREE-AI Committee's Seven Sutras covering AI governance, lifecycle risk, third-party AI vendors, and GenAI/Agentic AI.",
       "official_url": "https://m.rbi.org.in/Scripts/NotificationUser.aspx?Id=13782&Mode=0",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-raai-guidance-2026-12-10.pdf",
       "brief_id": "rbi-raai-guidance-2026-12-10",
       "related_doc_ids": [
         "bis-fsi-insights-73-ai-data-2026",
@@ -828,7 +867,7 @@
       ],
       "summary": "Model risk governance principles covering 11 categories of regulated entities, including board policy, annual RMCB tiering, and high-risk/GenAI model approval.",
       "official_url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-mrm-guidance-2026-12-03.pdf",
       "brief_id": "rbi-mrm-guidance-2026-12-03",
       "related_doc_ids": [
         "rbi-raai-guidance-2026"
@@ -850,11 +889,12 @@
       ],
       "summary": "Landmark RBI committee report setting out the Seven Sutras and 26 actionable recommendations across six strategic pillars for AI adoption in Indian finance.",
       "official_url": "https://rbi.org.in/scripts/PublicationReportDetails.aspx?ID=1306",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-free-ai-committee-report-2025.pdf",
       "brief_id": "rbi-raai-guidance-2026-12-10",
       "related_doc_ids": [
         "rbi-raai-guidance-2026"
-      ]
+      ],
+      "pdf_size_bytes": 142462
     },
     {
       "id": "certin-ciad-2026-0063",
@@ -872,7 +912,7 @@
       ],
       "summary": "4-phase post-quantum migration roadmap, recommended PQC algorithms, and immediate checks for bank websites, APIs, and hosting providers.",
       "official_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0063",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-ciad-2026-0063-ai-quantum.pdf",
       "brief_id": "certin-ciad-2026-0063-ai-quantum",
       "related_doc_ids": [
         "qraf-2026-niti-dst-dsci"
@@ -894,7 +934,7 @@
       ],
       "summary": "Details live attacks abusing business payment workflows and AI-driven offensive tools, with recommended controls and 6-hour mandatory incident reporting.",
       "official_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0062",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-ciad-2026-0062-payment-workflows-aof.pdf",
       "brief_id": "certin-ciad-2026-0062-payment-workflows-aof"
     },
     {
@@ -913,7 +953,7 @@
       ],
       "summary": "Alerts BFSI institutions to CRAFTY FALCON automated API abuse campaigns targeting payout and settlement rails.",
       "official_url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0058&pageid=PUBVLNOTES02",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-crafty-falcon-bfsi-api-2026.pdf",
       "brief_id": "certin-crafty-falcon-bfsi-api-2026"
     },
     {
