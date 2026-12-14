@@ -1,0 +1,9409 @@
+Quantum Risk
+Assessment Framework
+D ECEMBER ‘26
+
+Committee Members
+
+Prof. G. Sivakumar, Professor, IIT Bombay
+Sh. Pradeep Singh, Programme Director, NITI Aayog
+Dr. J B V Reddy, Head, Quantum Technology Cell (QTC),
+Department of Science and Technology
+Dr. N. Subramanian, Executive Director, SETS
+Sh. Vinayak Godse, CEO, DSCI
+Prof. Manan Suri, Professor, IIT Delhi
+
+Key Contributors
+
+Sh. Vinayak Godse, CEO, DSCI
+Sh. Teja Chintalapati, Principal - Innovation, DSCI
+Sh. Mehul Kumar, Consultant, NITI Aayog
+Sh. Manish Kumar Vimal, Director, NITI Aayog
+Dr. Rajan M A, Principal Scientist, TCS Research
+Sh. Gireesh Kumar N, Founder & CEO, AvinyaSQ
+Sh. Vinayaka Gupta, Director (AI & Quantum), Mizuho
+Dr. Tejasvi Addagada, Head - Responsible & Secure AI &
+Quantum Leader, HDFC Bank
+Ms. Bhavya Chojar, Senior Manager (Innovation), DSCI
+Sh. Mayank Wadhwa, Sr. Associate (Innovation), DSCI
+
+Suggested Citation
+NITI Aayog & DSCI (2026). Quantum Risk Assessment Framework.
+Copyright © NITI Aayog, (2026)
+
+Published: December 2026
+
+Disclaimer: NITI Aayog collaborated with its knowledge partner, the Data Security Council of India, in the preparation of this report.
+While due care has been exercised in preparing the report using data from Ministries/Departments, NITI Aayog does not confirm the
+authenticity of the data or the accuracy of the methodology used. All data cited, including that from Central Ministries/ Departments,
+have been interpreted solely by our knowledge partner.
+While due care has also been exercised to ensure the accuracy of the analysis and arguments supported by existing literature, the
+possibility of alternate interpretations cannot be ruled out. NITI Aayog shall not be held responsible for the findings or opinions
+expressed in the document.
+
+Quantum Risk
+Assessment Framework
+D ECEMBER ‘26
+
+Quantum Risk Assessment Framework
+
+Table of Contents
+
+Contents
+
+1
+
+Chapter one
+
+Chapter two
+
+01 02
+Overview of  
+the Framework
+
+Introduction
+Pages 14–17
+
+Pages 18–35
+
+Committee Members
+
+1.1
+
+Background
+
+14
+
+2.1
+
+Guiding Principles
+
+18
+
+Suggested Citation
+
+1.2
+
+Objectives
+
+14
+
+2.2
+
+Levels of
+
+19
+
+Disclaimer
+Forewords
+Vice Chairman,
+
+1.3
+
+15
+
+Applicability
+
+03
+03
+
+Scope and
+
+1.4
+
+Definitions
+
+Assessment
+2.3
+
+04
+
+Aayog
+Principal Scientific
+
+and QRA-C
+2.4
+
+Prioritisation Rules
+
+28
+
+2.5
+
+Evidence Quality
+
+32
+
+and Unknown
+
+05
+
+Answers
+
+Adviser
+Chief Executive
+
+06
+
+2.6
+
+Officer, NITI Aayog
+
+Third-Party and
+
+34
+
+Supply Chain
+
+Secretary, DST
+
+07
+
+Messages
+
+08
+
+Chairperson,
+
+09
+
+Quantum Risk
+Assessment
+Framework
+Committee
+Acknowledgement:
+
+21
+
+between QRA-S
+
+16
+
+NITI Aayog
+Member, NITI
+
+Common Elements
+
+10
+
+Programme Director, NITI
+Aayog
+Preface
+
+11
+
+Executive Summary
+
+12
+
+Assurance
+2.7
+
+Governance
+
+35
+
+Quantum Risk Assessment Framework
+
+Chapter three
+
+Table of Contents
+
+Chapter four
+
+2
+
+Chapter five
+
+Annexures
+
+03 04 05
+Simple
+Quantum Risk
+Assessment
+(QRA-S)
+
+Examples
+
+Challenges
+
+Pages 66–90
+
+Annexures
+
+Pages 91–96
+
+Pages 97–105
+
+Pages 36–65
+3.1
+
+Structure
+
+36
+
+3.2
+
+Exposure
+Parameters
+(REVEAL)
+
+40
+
+Remediation
+Parameters
+(CHANGE)
+
+47
+
+Severity
+Parameters
+(DAMAGE)
+
+54
+
+Method of
+Calculation
+
+61
+
+3.3
+
+3.4
+
+3.5
+
+4.1
+
+Retail internet and
+mobile banking
+
+66
+
+4.2
+
+Depository
+participant and
+electronic delivery
+instructions
+
+69
+
+4.3
+
+Life insurance
+policy
+administration
+
+72
+
+4.4
+
+Cooperative bank
+on a hosted core
+banking system
+
+75
+
+4.5
+
+ATM, POS and card 78
+estate
+
+4.6
+
+81
+Internet-facing
+application
+delivery controllers
+
+4.7
+
+Partner API
+gateway
+
+84
+
+4.8
+
+Internal
+management
+information
+system
+
+87
+
+4.9
+
+Summary of
+Worked Examples
+
+90
+
+Challenges
+
+91
+
+A
+
+Purposes of
+Public-Key
+Cryptography
+
+97
+
+B
+
+Contract Clauses
+for Vendors and
+Partners
+
+98
+
+C
+
+Sources of
+Evidence - QRA
+
+99
+
+D
+
+Note on Data
+Safety and
+Process
+Ownership
+
+100
+
+Epilogue
+
+103
+
+References
+
+104
+
+Acknowledgements
+
+106
+
+Key Contributors
+
+106
+
+Key Stakeholders 106
+
+Quantum Risk Assessment Framework
+
+Foreword
+
+3
+
+Foreword
+
+Vice Chairman, NITI Aayog
+
+“India’s digital
+infrastructure has
+become one of its most
+valuable national
+assets, anchored by the
+digital trust of its
+citizens.”
+Ashok Kumar Lahiri
+
+Vice Chairman, NITI Aayog
+
+New Delhi
+
+India’s digital infrastructure has become one of its most valuable
+national assets, anchored by the digital trust of its citizens.
+Citizens prove their identity, sign documents, receive
+entitlements and enter into obligations through systems that ask
+them to rely on what they cannot see. The scale at which India
+has built such systems has drawn attention well beyond its
+borders. Much of that trust rests on public-key cryptography, an
+assurance that has so far been taken for granted.
+India now stands at a pivotal moment in its technological journey,
+where the rapid expansion of digital public infrastructure is
+transforming governance, economic growth and citizen services.
+India has embarked on an ambitious path to harness the
+transformative potential of quantum technologies through the
+National Quantum Mission. The mission is positioning India at the
+forefront of next-generation technologies, while ensuring that
+innovation is aligned with national priorities of security, selfreliance and inclusive growth.
+In this context, the Department of Science and Technology’s
+publication, Quantum Safe Ecosystem in India, sets out the
+national approach to quantum resiliency. NITI Aayog, in
+coordination with DST, has released the Quantum Risk
+Assessment Framework.
+This Framework provides institutions with a transparent basis for
+focusing on early assessment, the prioritisation of critical
+systems, and the gradual adoption of new cryptographic
+standards. These measures will help ensure that the transition is
+secure, efficient and aligned with both national requirements and
+global developments.
+
+Quantum Risk Assessment Framework
+
+Foreword
+
+4
+
+Foreword
+
+Member, NITI Aayog
+
+“The cryptography
+that protects digital
+systems is a shared
+global foundation, and
+progress in quantum
+computing anywhere
+will test it
+everywhere.”
+Prof. Abhay Karandikar
+
+Member, NITI Aayog
+
+New Delhi
+
+India has made quantum technology a national priority through
+the National Quantum Mission under the Department of Science
+and Technology. The cryptography that protects digital systems
+is a shared global foundation, and progress in quantum
+computing anywhere will test it everywhere.
+Preparing the country's existing systems for future threats calls
+for building capability systems that are resilient to progress in
+advanced quantum technologies. The possibility of decrypting
+public-key cryptography is knocking at our door, and the timeline
+seems sooner than we think. This timeline overlaps with many
+players in the value chain, so there is a need to align and
+enhance this priority as a coordinated National mission.
+In line with this need, DST has already constituted a Task Force
+for the transition to quantum-resilient security. Along with DST,
+NITI Aayog has taken up the task of creating a National-level
+Quantum Risk Assessment framework that sets out, in order of
+priority, the critical systems at risk from quantum threats that
+need to be migrated.
+The national approach treats quantum resiliency as an ongoing
+capability that extends well beyond the mere replacement of
+algorithms. This Framework addresses its first requirement:
+deciding where to begin. It records who controls each fix, marks
+every case in which an external body holds the timeline, and
+tests priorities against both horizons of the national timeline.
+
+Quantum Risk Assessment Framework
+
+Foreword
+
+5
+
+Foreword
+
+“We cannot protect
+what we have not
+systematically mapped,
+measured, and
+evaluated.”
+Prof. Ajay Kumar Sood
+
+Principal Scientific Adviser to the Government of India
+
+New Delhi
+
+Quantum technologies represent a profound scientific frontier,
+born from decades of fundamental research into superposition,
+entanglement, and precision measurement. As we harness these
+principles to build transformative capabilities in computing,
+communication, and sensing, we must also confront a
+fundamental shift in the security of our digital ecosystem. The
+mathematical assumptions that have underpinned classical
+cryptography for half a century will not hold indefinitely in the
+face of emerging quantum computing capabilities.
+Securing our cryptographic foundations, however, begins long
+before deploying new algorithms—it begins with rigorous,
+evidence-based assessment. Across government networks,
+critical information infrastructure, financial systems, and
+scientific institutions, cryptographic dependencies are deeply
+embedded across software, protocols, and underlying hardware.
+We cannot protect what we have not systematically mapped,
+measured, and evaluated. Understanding where sensitive data
+resides, how long it must remain confidential, and where
+cryptographic vulnerabilities exist across the entire technology
+stack is the essential first step toward resilience.
+India’s journey toward a quantum-safe ecosystem requires a
+holistic, multidisciplinary approach—combining systematic risk
+discovery, hardware security, indigenous cryptographic research,
+and institutional readiness. Through coordinated efforts the
+objective is to ensure that security is built into the very
+architecture of our digital infrastructure rather than treated as an
+afterthought.
+This work done by the NITI Aayog and National Quantum Mission
+provides a timely, structured methodology for conducting
+thorough cryptographic assessments and strengthening security
+posture ahead of the quantum transition. By encouraging
+institutions to audit their cryptographic assets, evaluate longterm exposure, and adopt agile, defense-in-depth practices
+today, it equips decision-makers and practitioners with the
+clarity needed to safeguard India’s digital sovereignty and public
+trust.
+
+Quantum Risk Assessment Framework
+
+Foreword
+
+6
+
+Foreword
+
+Chief Executive Officer, NITI Aayog
+
+“India’s digital public
+infrastructure has
+evolved into a strong
+and trusted foundation
+for governance, financial
+services, and
+healthcare.”
+Anurag Jain
+
+Chief Executive Officer, NITI Aayog
+
+New Delhi
+
+India’s digital public infrastructure has evolved into a strong and
+trusted foundation for governance, financial services, and
+healthcare. These systems operate at an unprecedented scale
+and are relied upon daily by millions of citizens and institutions.
+At the core of this ecosystem lies cryptography, which ensures
+confidentiality, data integrity and secure transactions.
+As quantum computing advances globally, its implications for
+digital security must be anticipated to ensure public trust. A
+timely and well-planned transition to quantum-resilient security
+will be essential to ensure continuity, trust and reliability across
+critical systems.
+In this context, NITI Aayog’s report on the Quantum Risk
+Assessment Framework serves as a national reference to help
+institutions prioritise the migration of their critical systems to
+Post-Quantum Cryptography.
+The Framework treats quantum resiliency as a responsibility of
+the whole organisation. It cannot rest with the technology
+function alone. How long data is retained, how systems are
+designed, which suppliers are relied upon and how much risk the
+institution is prepared to carry all shape its exposure, and each of
+these decisions sits with a different part of the organisation.
+Institutions also depend on shared infrastructure, so the
+approach must extend beyond the boundaries of any single
+organisation. The registers of suppliers and shared dependencies
+recommended in the Framework can give regulators a common
+view within and across sectors.
+I appreciate the efforts of the Committee Members, partner
+institutions, and all stakeholders who have contributed to this
+report. Their work provides valuable guidance for strengthening
+India’s preparedness for the evolving technological landscape.
+
+Quantum Risk Assessment Framework
+
+Foreword
+
+7
+
+oreword
+
+F
+
+ecretary, DST
+
+S
+
+“A timely and wellplanned transition to
+quantum-resilient
+security will be essential
+to ensure continuity,
+trust and reliability
+across critical systems.”
+rof. Umesh V Waghmare
+
+e retary, DST
+
+New Delhi
+
+P
+
+S c
+
+The Department of Science and Technology (DST) has
+consistently supported frontier research and promoted emerging
+technologies that strengthen the nation’s scientific and
+technological capabilities. Through the National Quantum
+Mission (NQM), DST is spearheading India’s efforts to develop
+world-class capabilities in quantum technologies and position
+the country at the forefront of this transformative field.
+Advances in quantum technologies are also accompanied by
+significant security implications for the existing digital systems
+that rely on conventional cryptographic mechanisms and are
+vulnerable to quantum attacks. Addressing such emerging
+vulnerabilities through a timely transition to Post-Quantum
+Cryptography (PQC) is essential to safeguarding India’s digital
+infrastructure and building quantum resilience across critical
+sectors.
+However, a transition to a quantum-safe ecosystem presents
+strategic challenges. A wide range of existing applications,
+products and solutions across critical sectors need to be
+assessed and prioritised for migration based on their
+vulnerability, criticality and associated risks. This calls for a
+coordinated national approach, supported by a common
+framework and a structured migration roadmap.
+Through the National Quantum Mission, DST in collaboration with
+NITI Aayog, has developed the Quantum Risk Assessment
+Framework. The framework provides guidance to sectors such
+as banking, financial services and telecommunications for
+systematically assessing quantum-related risks to their digital
+infrastructure and adopting a phased, risk-based approach
+towards migration to PQC.
+We appreciate NITI Aayog, Data Security Council of India (DSCI),
+the Chairperson and members of the Committee, experts and all
+stakeholders for their valuable contributions towards this
+important initiative. Their collective efforts reaffirm the
+importance of coordinated national action in anticipating
+emerging technological challenges and preparing for a secure
+and quantum-resilient digital future for India.
+
+Quantum Risk Assessment Framework
+
+Messages
+
+8
+
+Foreword
+“The Quantum Risk Assessment framework arrives at a pivotal moment. Transitioning away
+from legacy encryption cannot be achieved overnight, it demands cryptographic visibility,
+rigorous risk prioritization, and architectural crypto-agility.
+
+This Framework formulated by NITI Aayog and DSCI under the National Quantum Mission,
+delivers an objective methodology to resolve the enterprise prioritization bottleneck.
+
+I urge government agencies, regulators, financial institutions, and industry leaders to treat
+quantum readiness not as an IT upgrade, but as a board-level imperative. By acting decisively
+today—and investing in indigenous quantum-safe solutions—we can ensure that India leads
+securely in the quantum era.”
+
+Dr. Ajai Chowdhry
+Chairman, Mission Governing
+Board, National Quantum
+Mission
+
+“As quantum computing advances, transitioning India’s critical digital infrastructure to
+quantum-resilient security is a national imperative. The Quantum Risk Assessment Framework
+provides institutions with a structured, actionable methodology to evaluate cryptographic
+exposure and prioritize their migration to Post-Quantum Cryptography, aligning directly with
+the National Quantum Mission’s vision of building a secure, self-reliant quantum ecosystem.”
+
+Dr. J B V Reddy
+Head, Quantum Technology
+Cell (QTC), Department of
+Science and Technology
+
+“Countries are responding to the cryptographic challenge in different ways, and many are still
+working out where to begin. India has an opportunity to approach it with the same practicality
+that shaped its digital public infrastructure. This Framework reflects that thinking. It starts from
+what institutions already know and recognises how closely our financial ecosystem is
+interlinked. It also leaves room to recalibrate as the threat evolves, including through AI-driven
+cryptanalysis.”
+
+Vinayak Godse
+Chief Executive Officer, Data
+Security Council of India
+
+Quantum Risk Assessment Framework
+
+Foreword
+
+9
+
+Foreword
+
+Chairperson, Quantum Risk
+Assessment Framework Committee
+
+“A method that
+waited for complete
+evidence would leave
+institutions idle
+while their lead times
+ran down.”
+Prof. G. Sivakumar
+
+Chairperson, Quantum Risk Assessment
+Framework Committee, NITI Aayog
+
+Professor, Department of Computer Science and
+Engineering, IIT Bombay
+
+The Committee’s central task was to reconcile what a sound
+assessment of quantum risk requires with what institutions
+know. A complete assessment would examine every key,
+certificate and protocol in use. Few institutions hold that
+inventory, and consultations indicated that cryptographic
+discovery finds several times as many dependencies as existing
+records show. A method that waited for complete evidence
+would leave institutions idle while their lead times ran down.
+The Committee therefore chose to let institutions begin with
+what they know and to build rigour into the method itself. The
+Simple Assessment, QRA-S, is completed by the owners of each
+system from information already available to them, and it
+produces an order of work across the whole estate. Weights are
+set by a published rule, and every level is assigned according to
+written criteria, so that two assessors with the same evidence
+reach nearly the same score. That reproducibility allows results
+to be compared across institutions and examined by those who
+oversee them.
+Beginning with partial knowledge carries a risk, and the
+Framework places that risk on the side of caution. Every answer
+is graded for the quality of its evidence. An estimate without
+support is raised by 20 points. An answer the owner cannot give
+is scored as the worst case until evidence is supplied.
+Uncertainty therefore raises priority, and the ranking sharpens as
+evidence improves.
+QRA-S is the first stage. The Comprehensive Assessment, QRAC, will examine individual cryptographic artefacts in the highestranking systems and in shared trust services. It will assess the
+likelihood and consequences year by year and project residual
+risk against the remediation plan. Its detailed methodology will
+be issued in due course. In the meantime, the Framework should
+be used as a maintained record. Its thresholds will be calibrated
+through pilot assessments. The assessment should be rerun as
+systems, suppliers, and threat estimates change.
+
+Quantum Risk Assessment Framework
+
+Acknowledgement
+
+10
+
+Acknowledgement
+
+Programme Director, NITI Aayog
+
+“The national
+approach to quantum
+resiliency calls on
+each critical sector to
+assess its exposure
+and plan its
+remediation.”
+
+Pradeep Singh
+
+Programme Director (IT & Telecom), NITI Aayog
+
+New Delhi
+
+The national approach to quantum resiliency calls on each
+critical sector to assess its exposure and plan its remediation.
+Institutions sought a common method for assessing risk, one
+they could apply with the information available to them and
+defend before their boards and regulators. NITI Aayog took up
+that request, and in coordination with the National Quantum
+Mission, this report has been drafted.
+I am grateful to Prof. Abhay Karandikar, Member, NITI Aayog, for
+initiating the dialogue and setting up the committee to develop
+the National-level framework. I thank the Chairperson, Prof. G.
+Sivakumar, and all the members of the committee, including Dr
+N. Subramanian from SETS; Dr. J. B. V. Reddy from the
+Department of Science and Technology; Shri Vinayak Godse,
+CEO, Data Security Council of India; and Prof. Manan Suri from IIT
+Delhi, for their valuable contributions to the creation of this
+report. I thank the Data Security Council of India and Shri Teja
+Chintalapati for their special contribution to the creation of this
+report. We acknowledge the valuable contributions of the
+representatives from RBI, SEBI, TRAI, NPCI, C-DoT, Qclairvoyance,
+FortyTwo Labs, HDFC Bank, and Axis Bank for reviewing this
+report.
+We also like to thank Dr Rajan M. A. from TCS Research, Shri
+Gireesh Kumar N. from AvinyaSQ, Shri Vinayaka Gupta from
+Mizuho, Dr Tejasvi Addagada from HDFC Bank, Smt. Bhavya
+Chojar from DSCI and Shri Mayank Wadhwa from DSCI, who
+played a major role in shaping the methodology of this report. I
+thank Shri Manish Kumar Vimal and Shri Mehul Kumar from NITI
+Aayog for their valuable support with editorial, logistical, and
+coordination throughout the preparation of this report. I also
+thank Sh Mehul Kumar’s contribution in writing a section in this
+report.
+Finally, I am deeply grateful to Shri Ashok Kumar Lahiri, Vice
+Chairman, NITI Aayog, and Shri Anurag Jain, CEO, NITI Aayog, for
+their strategic insights, institutional support, and encouragement
+throughout this work.
+
+Quantum Risk Assessment Framework
+
+Preface
+
+11
+
+Preface
+
+The Department of Science and Technology’s
+publication,
+
+Quantum-Safe
+
+India
+
+2026),
+
+(DST,
+
+sets
+
+Ecosystem
+
+out
+
+the
+
+in
+
+case
+
+for
+
+building national quantum resilience and the
+roles
+
+of
+
+government,
+
+regulators,
+
+industry,
+
+and research institutions in achieving it.
+
+Every
+
+institution
+
+is
+
+grappling
+
+with
+
+a
+
+question:
+
+given
+
+large,
+
+interdependent systems, in what order should its systems be made
+
+quantum-resilient,
+
+and
+
+on
+
+what
+
+basis?
+
+This
+
+Framework
+
+guides
+
+organisations in the banking, financial services, insurance, capital
+
+markets, and enterprise sectors on how to quantify quantum risk
+and
+
+provides
+
+systems
+
+for
+
+a
+
+method
+
+remediation
+
+by
+
+to
+
+which
+
+an
+
+institution
+
+quantum-resilient
+
+can
+
+rank
+
+cryptography
+
+its
+
+and
+
+justify that ranking to its board.
+
+The
+
+method
+
+structure
+
+in
+
+has
+
+been
+
+mind:
+
+designed
+
+its
+
+with
+
+the
+
+dependence
+
+sector’s
+
+on
+
+shared
+
+particular
+national
+
+infrastructure, its reliance on vendors, its embedded cryptography
+in
+
+cards,
+
+terminals,
+
+and
+
+machines,
+
+and
+
+its
+
+long
+
+retention
+
+of
+
+records. The Framework has been developed with the benefit of
+consultations with practitioners who have designed and applied
+
+quantum risk assessments in Indian and international institutions,
+and it draws on the published work of the standards bodies and
+
+sector groups that have addressed the subject.
+
+Quantum Risk Assessment Framework
+
+Executive Summary
+
+12
+
+Executive Summary
+Every financial institution in India will need to build resilience against the compromise of
+public-key cryptography, on which many critical systems depend. The rationale is set out
+in the Department of Science and Technology’s publication, Quantum Safe Ecosystem in
+India.
+This Framework addresses the following question for each
+institution: in what order should its systems be made quantumresilient, and how should that order be justified?
+
+The order matters, because no institution can make all its
+systems quantum-resilient at once. For example, a large bank
+operates several thousand applications. Many are supplied by
+vendors.
+
+Many connect to shared national infrastructure such as the
+Unified Payments Interface, the Real Time Gross Settlement
+system, SWIFT, the stock exchanges and the depositories, whose
+remediation timetables no single institution controls. An
+institution, therefore, needs a method that identifies which
+systems must be addressed first, which can wait, and which
+depend on others.
+
+The Framework provides that method in two parts.
+QRA-S, the Simple Assessment, is applied to every assessment unit in the institution. For each application, the owners answer
+questions about its exposure, remediation difficulty, and consequences of failure. The answers are converted to a Quantum Risk
+Score between 1 and 100, and the application is placed in one of four Priority Categories:
+
+I
+
+Category I
+Immediate action
+
+II
+
+Category II
+Planned action
+
+QRA-C, the Comprehensive Assessment, is applied to the
+applications in Categories I and II, to shared trust services and
+market infrastructure core functions, and to any system
+designated by a regulator. It examines each cryptographic key,
+certificate and protocol within those applications, assesses the
+likelihood and consequence of compromise year by year, and
+produces a register of risk
+
+III
+
+Category III
+Lifecycle remediation
+
+IV
+
+Category IV
+Monitoring
+
+, a schedule of remediation, a list of vendors and external bodies
+on whose readiness the institution depends, and a forecast of
+residual risk under the remediation plan. The detailed
+methodology and assessment framework for QRA-C will be
+issued separately in due course. QRA-S and QRA-C form the
+assessment stages of a closed loop of assessment and
+management, described in paragraph 2.2.
+
+Quantum Risk Assessment Framework
+
+xecutive Summary
+
+E
+
+13
+
+The eighteen questions of QRA-S are organised in three groups of six.
+
+What a quantum attack would reveal
+
+R
+
+Route
+
+Exposu re
+
+E
+
+Endurance
+
+Reveal
+
+V
+
+Value
+
+E
+
+Existing exposure
+
+A
+
+Application of cryptography
+
+L
+
+Lead time
+
+What would have to change
+
+C
+
+Control of the fix
+
+R e me di ation
+
+H
+
+Hardware and key material
+
+Change
+
+A
+
+Agility
+
+N
+
+Network of dependents
+
+G
+
+Governance of change
+
+E
+
+External readiness
+
+What the damage would be
+
+D
+
+Data and customers
+
+Se ve r it y
+
+A
+
+Amount at risk
+
+Damage
+
+M
+
+Market and systemic role
+
+A
+
+Accounta ility
+
+G
+
+Going concern
+
+E
+
+Enforcea ility
+
+b
+
+b
+
+question is scored from 1 to 100 according to written criteria arranged into five bands. Answers within each group are
+,
+j
+by a published rule. The three group
+scores are combined as a weighted geometric mean, with Exposure and Severity each carrying 40 per cent and Remediation
+carrying 20 per cent.
+Each
+
+b
+
+com ined as a weighted average using standard weights that the institution profile ad usts
+
+Chapter ONE
+
+Introduction
+
+1.1
+
+
+Background
+
+
+1.2
+
+
+Objectives
+
+
+1.3
+
+
+Scope and Applicability
+
+
+1.4
+
+Definitions
+
+01
+
+Quantum Risk Assessment Framework
+
+Chapter 1 · Introduction
+
+14
+
+1.1 Background
+The Government of India has identified quantum technology as a national priority
+through the National Quantum Mission. The Department of Science and Technology’s
+publication, Quantum Safe Ecosystem in India, describes the threat that quantum
+computing poses to existing cryptography, the international response in standards and
+regulations, and the Indian approach to quantum resiliency across sectors.
+Recent advances in artificial intelligence show that frontier
+models can accelerate cryptanalysis, helping researchers identify
+weaknesses in cryptographic schemes and advance the analysis
+of mathematical problems underpinning classical (pre-quantum)
+and post-quantum cryptography. On 2 December 2026,
+following private disclosures about the security of certain
+cryptographic systems in use, the US National Security Agency
+called for an immediate acceleration of migration to postquantum cryptography for US National Security Systems. The UK
+National Cyber Security Centre urged organisations that handle
+high-value data or operate critical systems to act urgently within
+its existing migration timelines. These developments make a
+case for substantially accelerating migration across India’s
+financial sector. Financial institutions should bring forward their
+cryptographic inventories and risk assessments, begin migrating
+their highest-priority systems without delay, and build in
+cryptographic agility so that algorithms can be replaced as
+threats evolve, with minimal disruption to operations.
+
+The Indian approach calls on each critical sector to assess its
+exposure and to plan its remediation. The financial sector is
+among the first to do so, both because of the value and longevity
+of the data they protect and because of the degree to which
+their institutions depend on one another and on shared
+infrastructure. The Reserve Bank of India, the Securities and
+Exchange Board of India, and the market infrastructure
+institutions (MIIs) have engaged with DST, NITI Aayog, and DSCI
+on the subject, and sector institutions have sought a common
+framework to conduct Quantum Risk Assessment. NITI Aayog,
+India’s National Quantum Mission (NQM), and DSCI have
+prepared this Framework to meet that request. It sets out how
+an institution can assess its systems, rank them for remediation,
+and report the results through its existing governance.
+
+1.2 Objectives
+The Framework provides a common method by which a
+financial institution can determine the order in which its
+systems should build quantum resiliency, justify that order to its
+board and its auditors, and maintain it as systems are
+remediated and as estimates of the threat change.
+Quantum resiliency, as set out in the national approach, extends
+beyond the replacement of cryptographic algorithms. It
+comprises knowledge of the cryptography in use, the capacity
+to change it without redesign, governance of vendors and of
+shared infrastructure, and the continuing management of
+cryptographic risk as the threat evolves. The Framework
+addresses the first requirement of a quantum resiliency
+programme: determining where to begin and in what order to
+proceed.
+
+The Framework is intended to serve as a national reference. It
+uses published standards and methods and does not depend
+on any proprietary tool or product. Institutions may apply it in
+spreadsheets, governance, risk, and compliance platforms, or
+commercial tools that adopt its structure.
+
+Quantum Risk Assessment Framework
+
+Chapter 1 · Introduction
+
+15
+
+1.3 Scope and Applicability
+The Framework applies to scheduled commercial banks,
+cooperative banks, regional rural banks (RRBs), small finance
+and payments banks, non-banking financial companies, housing
+finance companies, insurers, payment system operators, stock
+exchanges, clearing corporations, depositories, registrars and
+transfer agents, stock brokers, asset management companies,
+custodians and other intermediaries regulated by the Reserve
+Bank of India, the Securities and Exchange Board of India, the
+Insurance Regulatory and Development Authority of India and
+the Pension Fund Regulatory and Development Authority.
+The Framework addresses risk arising from the compromise of
+public-key cryptography. The weakening of symmetric
+cryptography and hash functions is treated as a matter for
+review rather than remediation, consistent with current
+international guidance. Some institutions are already evaluating
+intermediate solutions, including link encryptors, tunnels and
+virtual private networks for data-centre interconnects and
+critical links, keyed by quantum-resilient algorithms or by
+quantum key distribution, thereby reducing exposure for the
+applications that carry their traffic. These solutions may not
+fully remediate the cryptography of those applications, which
+remain in scope for their other purposes.
+
+RA-S measures quantum risk only. The assessor records a
+control gap and refers it to the institution’s cyber risk
+management process, where an application:
+Q
+
+The Framework does not prescribe remediation techniques,
+algorithm selection or crypto-agility architecture, and does not
+evaluate quantum-safe products or solutions. These are the
+subject of separate guidance.
+The Framework is a method for prioritisation. It creates no
+regulatory obligation and sets no completion date. Where a
+sector regulator issues directions on quantum resiliency, those
+directions prevail. The institution profile adjusts the weights for
+size, systemic importance, vendor dependence and business
+model, and the Priority Categories order work by risk within
+each institution.
+Institutions apply the Framework within their existing
+arrangements for IT governance, information security,
+operational resilience, outsourcing and third-party risk,
+including applicable regulatory directions such as the RBI
+Master Direction on Information Technology Governance, Risk,
+Controls and Assurance Practices, 2023. Its outputs feed the
+existing risk register and board reporting. It creates no separate
+committee, approval or reporting line.
+
+a)
+
+b)
+
+c)
+
+Carries or stores customer data, payment instructions or
+credentials without cryptography;
+ses classically weak cryptography, such as RSA keys
+below 2048 bits, SHA-1 signatures, or TLS 1.0 or 1.1; or
+U
+
+Claims internal-only routing that segmentation records do
+not confirm.
+
+An application under (a) is assessed under QRA-S once cryptography is introduced, and that cryptography should be quantumresilient from the outset. Applications under (b) and (c) remain in QRA-S. A low Quantum Risk Score does not attest to the
+adequacy of an application’s cyber security controls.
+
+Quantum Risk Assessment Framework
+
+Chapter 1 · Introduction
+
+16
+
+1.4 Definitions
+Term
+
+Definition
+
+Artefact
+
+An individual cryptographic key, certificate, protocol instance or signing function assessed as a
+unit under QRA-S and QRA-C
+
+Assessment record
+
+The record maintained for every score, setting out its inputs, criteria, weights, calculation and
+drivers
+
+Assessment unit
+
+An application, a shared cryptographic service, or a network or perimeter transport layer,
+assessed as a single unit under QRA-S. In this Framework, the term application refers to any
+assessment unit
+
+Boundary Rule
+
+The rule under which a score within two points below a category threshold, with at least one
+indicator set, is placed in the higher category, defined in paragraph 2.4
+
+Control gap
+
+An inadequacy in an application’s classical cyber security controls, recorded and referred under
+paragraph 1.3
+
+Cryptographically
+relevant quantum
+computer (CRQC)
+
+A quantum computer capable of breaking the public-key cryptography in current use
+
+Ecosystem body
+
+An organisation outside the institution whose specifications or timetables determine when the
+institution can remediate
+
+Endurance
+
+The number of years for which data or signatures protected by a system remain sensitive after
+their creation
+
+Evidence grade
+
+The grade, A, B, C or Unknown, assigned to the evidence behind an answer, defined in paragraph
+2.5
+
+Factor
+
+One of the three groups of six parameters in QRA-S: Exposure, Remediation and Severity
+
+Gate
+
+A rule that places an application in Category IV because it uses symmetric cryptography and
+hash functions only or is remediated, or because its exposure ends before the planning year
+
+HNDL
+
+Harvest now, decrypt later; the recording of encrypted material today for decryption once a
+CRQC exists
+
+Hybrid scheme
+
+A scheme that combines a classical and a quantum-resilient algorithm, or PQC + QKD and
+remains secure while either holds
+
+Indicator
+
+A marker recorded alongside a score: the H D , T F , Fleet and Ecosystem indicators defined in
+paragraph 2.4
+N
+
+L
+
+N
+
+L
+
+Quantum Risk Assessment Framework
+
+Chapter 1 · Introduction
+
+17
+
+Term
+
+Definition
+
+Institution profile
+
+Seven attributes of the institution, recorded once, that adjust the standard weights by the rule in
+paragraph 2.3.5
+
+Level
+
+A score from 1 to 100, assigned to a parameter within the band whose written criteria match the
+evidence
+
+Override rule
+
+A rule that sets a minimum Priority Category where averaging would understate a decisive
+attribute, defined in paragraph 2.4
+
+Parameter
+
+One of the eighteen questions in QRA-S
+
+Permitted range
+
+The lowest and highest weight a parameter may carry after any adjustment, stated under each
+parameter in Chapter 3
+
+Planning year (Z)
+
+A planning assumption used to order remediation, set by reference to the national timeline in
+Quantum Safe cosystem in ndia, defined in paragraph 2.3.3
+E
+
+I
+
+Priority ategory
+
+One of four groups, numbered to , to which an application is assigned by its Quantum Ris
+Score, subject to the gates and override rules in paragraph 2.4
+
+Profile eig t
+
+The weight of a parameter after the profile adjustment rule in paragraph 2.3.5
+
+C
+
+w
+
+h
+
+uantum is
+
+Q
+
+I
+
+R
+
+ore
+
+k
+
+The overall score of an application under QRA-S, between 1 and 100, calculated as a weighted
+geometric mean of the three factor scores under paragraph 3.5
+
+k Sc
+
+uantum resilient
+
+Q
+
+IV
+
+Cryptography whose public- ey algorithms are recognised under the national approach in
+Quantum Safe cosystem in ndia, such as for ey establishment and - SA or S SA for signatures, used alone or in a hybrid scheme or using PQC Q systems.
+
+-
+
+k
+
+E
+
+I
+
+ML KEM
+
+D
+
+ui
+
+Q
+
+in
+
+k
+
+ML D
+
++
+
+LH
+
+KD
+
+An application that is highly e posed and severe in consequence but easy to remediate, which
+may be ta en up ahead of its category under paragraph 2.4
+
+ck w
+
+x
+
+k
+
+emediated
+
+A purpose that uses quantum-resilient algorithms, alone or in a hybrid scheme, and is confirmed
+with rade A evidence, is not recorded under this parameter. here every purpose is so
+confirmed, the unit is remediated and the application gate applies. here some purposes remain,
+the least favourable remaining purpose sets the band.
+
+R
+
+G
+
+W
+
+W
+
+tandard eig t
+
+S
+
+w
+
+The sector default weight of a parameter, stated under each parameter in Chapter 3
+
+h
+
+Trust now, forge later; the forgery, once a CRQC e ists, of signatures relied upon today
+
+L
+
+TNF
+
+x
+
+Vendor readiness stage
+
+A five-stage classification of a vendor’s progress toward quantum-resilient support for a product,
+defined in paragraph 3.3.6
+
+Weig t
+
+The percentage of a factor’s score that a parameter can contribute
+
+h
+
+able 2: erms used in t is rame or
+
+T
+
+T
+
+h
+
+F
+
+w
+
+k
+
+Chapter TWO
+
+Overview of the
+Framework
+
+2.1
+ Guiding Principles
+
+2.2
+ Levels of Assessment
+
+2.3
+ Common Elements between QRA-S and QRA-C
+
+2.4
+ Prioritisation Rules
+
+2.5
+ Evidence Quality and Unknown Answers
+
+2.6
+ Third-Party and Supply Chain Assurance
+
+2.7 Governance
+
+02
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+2.1 Guiding Principles
+The Framework rests on six principles:
+
+Proportionality
+
+Business context first
+
+The depth of assessment matches the significance of
+the system. QRA-S covers every application. QRA-C is
+applied to systems that pose the highest quantum risk
+to the organisation.
+
+Ranking begins with what the business knows about its
+systems, data, and vendors. Cryptographic evidence
+further refines the ranking.
+
+Reproducibility
+
+Explainability
+
+Two assessors with the same evidence shall reach nearly
+the same score. Weights are set by rule in the institution
+profile; levels are assigned against written criteria.
+
+Every score can be traced to its inputs, the criteria
+applied and the weights used.
+
+Continuity
+The assessment is a maintained record and must be
+continually revised as systems remediate, as vendors
+publish roadmaps to support quantum resiliency in their
+products solutions and as the threat estimate changes.
+/
+
+eutrality
+
+N
+
+The ramework uses published methods only and does
+not depend on any product from any entity.
+F
+
+/IP
+
+18
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+19
+
+2.2 Levels of Assessment
+QRA-S, the Simple Assessment, is applied to every assessment
+unit: an application, a shared cryptographic service, or a
+network or perimeter transport layer such as an internet-facing
+load balancer, an application delivery controller, or a datacentre interconnect. It is an 18-parameter questionnaire
+completed by the application, business, and vendor owners
+using information already available to them. It yields a Quantum
+Risk Score and a Priority Category for each application. It is
+described in Chapter 3.
+
+QRA-S
+
+I
+
+Category I
+Immediate action
+
+II
+
+Category II
+Planned action
+
+III
+
+Category III
+Lifecycle remediation
+
+IV
+
+Category IV
+Monitoring
+
+The Simple Assessment
+
+Every assessment unit
+
+QRA-C, the Comprehensive Assessment, is applied to the
+applications that QRA-S places in Categories I and II, to every
+shared trust service and market infrastructure core function
+under paragraph 2.4, and to any system designated by a
+regulator. It examines the individual cryptographic artefacts
+within each application, assesses the likelihood and
+consequences year by year, aggregates the results at the
+enterprise level, and projects them forward against the
+remediation plan.
+
+QRA-S constitutes the current assessment and prioritisation
+framework. QRA-C will be issued separately as the detailed
+companion methodology.
+
+QRA-C
+The Comprehensive Assessment
+
+and every shared trust service
+and market infrastructure core
+function under paragraph 2.4,
+and any system designated by a
+regulator
+
+Assessment and management. Quantum risk assessment is the first part of a closed loop that continues through the
+management of the risk. Assessment without consistent management can leave gaps between interconnected market participants
+and across sectors. The Framework supports each stage of the loop as follows:
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+20
+
+Assessment
+
+Identify and Discover
+
+The inventory of assessment units, the purposes of public-key
+cryptography in each, and their dependencies, with evidence
+graded under paragraph 2.5. QRA-C extends this to individual
+artefacts.
+
+Quantify and Prioritise
+
+The Quantum Risk Score and Priority Categories under Chapter
+3, with the gates, indicators and override rules in paragraph 2.4.
+
+Management
+
+Mitigate and Remediate
+
+Remediation in the order set by the Priority Categories,
+supported by the Remediation parameters, the vendor
+readiness stages and the contract clauses in Annexure B.
+Remediation techniques are the subject of separate guidance
+under paragraph 1.3.
+
+Govern and Monitor
+
+The assessment record, recalibration under paragraph 2.5, the
+roles in paragraph 2.7 and reporting through existing
+governance.
+
+Each recalibration returns the institution to the assessment stages, so that the order of remediation stays current as systems are
+remediated and the threat estimate changes.
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+2.3 Common Elements between
+QRA-S and QRA-C
+
+2.3.1
+
+Scoring Scale
+
+2.3.2
+
+Priority Categories
+
+2.3.3
+
+Planning Year
+
+2.3.4
+
+Institution Profile
+
+2.3.5
+
+Profile Adjustment Rule
+
+21
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+2.3.1 Scoring Scale
+
+All QRA scores are expressed out of 100, with each parameter
+scored from 1 to 100. The criteria for each parameter are written
+for five bands: up to 20, 21 to 40, 41 to 60, 61 to 80 and 81 to
+100. The assessor selects the band whose criteria match the
+evidence, then assigns a score within that band, nearer its
+upper end where the case is less favourable. The assessor
+records the reason for the score chosen. A parameter that the
+owner cannot answer is scored at 100 until evidence is
+supplied, under paragraph 2.5.
+
+Low
+
+22
+
+1 to 20
+
+Low to moderate
+
+21 to 40
+
+Moderate
+
+41 to 60
+
+Moderate to high
+
+61 to 80
+
+High
+
+Table 3: Scoring Bands
+
+81 to 100
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+2.3.2 Priority Categories
+
+Every assessment unit (application, shared cryptographic
+service, or network or perimeter transport layer) assessed
+under QRA-S is placed into one of four Priority Categories
+based on its Quantum Risk Score, subject to the rules in
+paragraph 2.4. The categories determine what the institution
+does next.
+
+Category IV
+Monitoring
+
+Category III
+Lifecycle remediation
+
+1
+
+Category II
+Planned action
+
+20.0
+
+Category I
+Immediate action
+
+I
+
+II
+
+III
+
+IV
+
+23
+
+45.0
+
+78.0
+
+100
+
+Quantum Risk Score
+
+Category
+
+Score
+
+Meaning
+
+Indicative action
+
+Category I: Immediate action
+
+78.0 to 100
+
+The application is highly
+exposed and severe in
+consequence
+
+Initiate a quantum resiliency programme
+within the current quarter; open formal
+engagement with the vendors and
+ecosystem bodies concerned
+
+Category II: Planned action
+
+45.0 to 77.9
+
+The application is materially
+exposed or severe in
+consequence
+
+Build quantum resilience for this
+application in the next annual plan;
+monitor vendor roadmaps
+
+Category III: Lifecycle
+remediation
+
+20.0 to 44.9
+
+Exposure or consequence is
+bounded
+
+Apply the institution’s crypto-agility
+standard at the next scheduled upgrade;
+reassess annually
+
+Category IV: Monitoring
+
+Below 20.0
+
+Negligible quantum exposure or Record; reassess annually or on any
+consequence
+change. If placed here by the timing gate,
+begin remediation by the recorded year
+
+Table 4: Quantum Risk Priority Categories
+
+The thresholds are provisional and will be calibrated in the pilot assessments. An application that scored 60 on every parameter
+has a Quantum Risk Score of 60.0 and is placed in Category II; one that scored 40 across all parameters has a Quantum Risk
+Score of 40.0 and is placed in Category III. Any Quantum Risk Score within two points below a category threshold is flagged, and
+the boundary rule in paragraph 2.4 applies.
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+24
+
+2.3.3
+Planning Year
+QRA-S uses a planning year, Z, to order the work. Z is a planning
+assumption, not a compliance deadline. Z is set by reference to
+the national timeline in Quantum Safe Ecosystem in India, which
+seeks quantum resiliency across Critical Information
+Infrastructure by 2029 and enterprise-wide adoption of
+quantum-resilient cryptography by 2033. The financial sector’s
+payment, settlement and market systems are Critical
+Information Infrastructure or support it, so the Framework
+adopts 2029 as the sector default for the whole estate. Every
+assessment is also run with Z set to 2033, and the applications
+that change category are reported to the board.
+An institution may adopt an earlier planning year. Any
+completion date for regulated entities is a matter for the sector
+regulator.
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+25
+
+2.3.4 Institution Profile
+Financial institutions differ in their exposure to cryptographic
+compromise. A retail bank that serves its customers principally
+through internet and mobile channels carries a different risk
+profile from a life insurer that holds policy records for several
+decades, or from a stock exchange on which the market
+depends. A single set of weights applied uniformly across the
+sector would understate the risk that matters most to each
+institution. The Framework, therefore, provides for the weights
+to be adjusted according to an institution’s profile, determined
+by rule rather than by individual judgment.
+The institution profile comprises the seven attributes set out in
+Table 5. Each attribute is answered yes or no against the stated
+criterion. The attributes describe the institution as a whole and
+not any individual system. They are: whether the institution is
+digital-first; whether it holds long-lived records; whether it is of
+systemic importance; whether its infrastructure and systems
+are predominantly vendor-supplied; whether it uses hardwarebased cryptography in the field; whether its business depends
+on digital signatures; and whether it is a small institution.
+
+The profile shall be recorded once, in the assessment header, at
+the commencement of the assessment. It is approved through
+the institution’s existing IT governance arrangements, such as
+the IT Strategy Committee, and reported to the board. It shall be
+reviewed annually and whenever a change in the institution’s
+business, such as a merger, the acquisition of a new licence or
+the adoption of a new channel, alters the answer to any
+attribute. A change to the profile changes the weights; existing
+answers are re-scored without fresh assessment.
+The profile determines the weights applied to the eighteen
+parameters of QRA-S by the rule set out in paragraph 2.3.5. No
+other characteristic of the institution enters the calculation. Two
+institutions with the same profile apply the same weights, and
+two assessors at the same institution derive the same weights
+from the same profile.
+
+Attribute
+
+Criterion
+
+Typical institutions
+
+Digital-first
+
+More than 70 per cent of customer interactions occur
+through the internet or mobile channels
+
+Private sector banks, brokers, and payment
+processors
+
+Long-life
+
+Many of the records are retained beyond seven years
+
+Insurers, housing finance companies,
+depositories, registrars
+
+Systemic
+
+Designated as a domestic systemically important
+bank, a market infrastructure institution, a payment
+system operator or a critical information
+infrastructure
+
+The D-SIB banks, MII, clearing corporations,
+depositories, and NPCI
+
+Vendor-heavy
+
+More than 60 per cent of application systems are
+vendor-supplied
+
+Most banks and insurers, cooperative
+banks
+
+Hardware
+
+Cards, ATMs, terminals or a substantial HSM form a
+large part of the business
+
+Card issuers and acquirers, ATM operators
+
+Signature
+
+The business depends on digital signatures for its
+core transactions
+
+Capital markets intermediaries,
+depositories, and lenders using electronic
+execution
+
+Small
+
+Fewer than ten lakh customers, or a cooperative,
+small finance or payments bank
+
+District cooperative banks, small nonbanking financial companies
+
+Table 5: Institution profile attributes
+
+Quantum Risk Assessment Framework
+
+2.3.5 Profile Adjustment Rule
+
+Chapter 2 · Overview of the Framework
+
+For each attribute of the institution profile that answers “yes”,
+add the points shown in Table 6 to the standard weight of the
+named parameters, which is the sector default stated under
+each parameter in Chapter 3. The weights within each factor are
+then rescaled proportionally so that they again sum to 100 and
+are rounded to whole numbers. Where rounding leaves a total
+other than 100, the remaining points go to the parameters with
+the largest fractional parts, taken in parameter order where
+these are equal. The permitted range also bounds any sectorspecific adjustment that a regulator may direct.
+
+Attribute
+
+Parameters raised
+
+Basis
+
+Digital-first
+
+Route (E1) +5; Going concern (S5) +5
+
+Customer traffic crosses the public
+internet; withdrawal of a digital channel has
+no branch fallback at scale
+
+Long-life
+
+Endurance (E2) +5; Existing exposure (E4) +5
+
+Long retention extends harvest-nowdecrypt-later exposure
+
+Systemic
+
+Network of dependents (M4) +5; Market and
+systemic role (S3) +5
+
+Failure propagates to members and
+counterparties
+
+Vendor-heavy
+
+Control of the fix (M1) +5; External readiness (M6) +5
+
+Remediation dates are set by vendors
+
+Hardware
+
+Hardware and key material (M2) +10
+
+Reissuance and refresh cycles set a floor
+on remediation time
+
+Signature
+
+Application of cryptography (E5) +5; Enforceability
+(S6) +5
+
+Trust-now-forge-later exposure on signed
+
+Small
+
+Control of the fix (M1) +5; External readiness (M6) +5
+
+Hosted services and sponsor
+arrangements leave little leverage over
+
+instruments
+
+dates
+
+Table 6: Profile adjustment rule
+
+26
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+For illustration, a large private bank that is digital-first, systemic
+and vendor-heavy derives the following weights.
+
+27
+
+Exposure
+Reveal
+
+E1
+
+Route
+
+24
+
+E2
+
+Endurance
+
+19
+
+E3
+
+Value
+
+14
+
+E4
+
+Existing exposure
+
+10
+
+E5
+
+Application of cryptography
+
+19
+
+E6
+
+Lead time
+
+14
+
+Remediation
+
+Severity
+
+Change
+
+Damage
+
+M1
+
+Control
+
+22
+
+S1
+
+Data and customers
+
+18
+
+M2
+
+Hardware
+
+13
+
+S2
+
+Amount at risk
+
+18
+
+M3
+
+Agility
+
+18
+
+S3
+
+Market role
+
+23
+
+M4
+
+Network
+
+17
+
+S4
+
+Accountability
+
+14
+
+M5
+
+Governance
+
+13
+
+S5
+
+Going concern
+
+14
+
+M6
+
+External readiness
+
+17
+
+S6
+
+Enforceability
+
+13
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+28
+
+2.4 Prioritisation Rules
+The weighted averages and the Quantum Risk Score rank applications based on a
+combination of exposure, remediation difficulty, and severity. The rules outlined below
+are applied mechanically from the answers and require no additional questions.
+
+2.4.1
+
+Gates
+
+2.4.2
+
+Indicators
+
+2.4.3
+
+Override Rules
+
+2.4.4
+
+Boundary Rule
+
+2.4.5
+
+Quick Wins
+
+2.4.6
+
+Order of Application
+Correlation between Parameters
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+29
+
+2.4.1 Gates
+
+Two gates apply, in the order set out in paragraph 2.4.6. An
+application stopped by a gate is placed in Category IV, recorded,
+and reassessed annually or on any change.
+Note: An application that handles customer data, payment
+instructions or credentials without cryptography does not
+meet the application gate and is treated under paragraph 1.3.
+
+Gate
+
+Condition
+
+Effect
+
+Application gate
+
+Application of cryptography (E5) is scored 20 or below:
+the application uses symmetric cryptography and hash
+functions only, or is remediated under paragraph 3.2.5.
+
+Category IV. Symmetric cryptography
+and hash functions are reviewed under
+paragraph 1.3
+
+Timing gate
+
+The current year, plus the elapsed time to remediate, plus
+the endurance, falls before the planning year
+
+Category IV. The protected material
+ceases to matter before the planning
+year
+
+Table 7: Gates
+
+2.4.2 Indicators
+
+Four indicators are recorded alongside every score.
+
+HNDL
+
+TNFL
+
+Harvest now, decrypt later
+
+Trust now, forge later
+
+Route and Endurance are each at 80 or above, and a
+confidentiality purpose (session key establishment,
+encryption at rest or key distribution) is recorded under
+
+Enforceability and Endurance are each at 80 or above,
+and a signature or certificate purpose is recorded under
+Application of cryptography
+
+Fleet
+
+Ecosystem
+
+Deploy now, exploit later
+
+Control of the fix is scored 80 or above because an
+ecosystem body governs the specification
+
+Application of cryptography
+
+Hardware and key material are scored 80 or above
+Table 8: Indicators
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+2.4.3 Override Rules
+
+An override sets a minimum Priority Category. The recorded
+category is the higher of the category provided by the Quantum
+Risk Score and the minimum set by any override. The
+assessment record states which rule applied.
+
+Override
+
+Condition
+
+Minimum category
+
+Harvest exposure
+
+HNDL indicator set, and Data and customers at 80 or
+above
+
+Category II
+
+Forgery exposure
+
+TNFL indicator set
+
+Category II
+
+Field hardware
+
+Fleet indicator set; the reissuance or refresh cycle is
+entered as the floor of the remediation schedule
+
+Category II
+
+Shared trust service
+
+A root or issuing certificate authority, a hardware
+security module estate, an identity provider, a key
+management service, or any application with a
+Network of dependents scored 80 or above
+
+The highest category of any application
+that depends on it, and at least
+Category II; assessment under QRA-C
+once issued
+
+Market infrastructure
+core function
+
+Settlement, clearing, depository ledger, order matching
+or payment switching operated by a market
+infrastructure institution or payment system operator
+
+Category I
+
+30
+
+Table 9: Override rules
+
+2.4.4 Boundary Rule
+
+A Quantum Risk Score that is within two points below a
+category threshold is flagged in the assessment record. Where
+a flagged score has at least one indicator set, the application is
+placed in the higher category.
+
+2.4.5 Quick Wins
+
+An application whose Exposure and Severity factor scores are
+each 75 or above, and whose Remediation factor score is 40 or
+below, may be remediated first, ahead of the order its category
+would otherwise give, without changing its priority category. The
+typical case is an internet-facing load balancer or application
+delivery controller whose current firmware supports
+configuring hybrid key exchange. Taking such systems first
+reduces harvest-now-decrypt-later exposure on the most
+exposed paths while longer programmes proceed.
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+2.4.6 Order of Application
+
+For each application under assessment, the application gate is
+to be tested first. An application that uses no public-key
+cryptography is placed in Category IV. Its Quantum Risk Score,
+the override rules and the timing gate are not applied.
+
+Field hardware, shared trust services and market infrastructure
+core functions commonly use public-key cryptography for key
+loading, firmware signing or certificates. Where such an
+application appears to meet the application gate, the institution
+confirms the Application of cryptography score with Grade A
+evidence before placing it in Category IV. Without that evidence,
+the application is assessed in full.
+
+The override rules are applied next. Where an override applies,
+the application is placed in the higher of the category set by its
+score and the minimum category set by the override.
+
+For every other application, the Quantum Risk Score sets the
+Priority Category under paragraph 2.3.2, adjusted where needed
+by the boundary rule.
+
+Correlation between Parameters
+
+31
+
+The timing gate is tested last. An application whose current year,
+plus time to remediate, plus endurance falls before the planning
+year is placed in Category IV. The timing gate does not apply to
+an application covered by an override. Such an application retains
+the category determined after applying the override rules. Its
+assessment record states the latest year in which remediation
+can begin, which is the planning year less the time to remediate
+and the endurance. The institution enters this year in its
+remediation plan.
+
+Some parameters may move together in practice: Route and
+Existing exposure; Governance of change and Lead time;
+Control of the fix and External readiness; Application of
+cryptography and Enforceability; Value and Data and
+customers. The pilot assessments will measure the correlation
+within each pair. Pairs that move together will be merged,
+reweighted, or more clearly differentiated in a later version
+based on statistical evidence from the pilots and expert review.
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+32
+
+2.5 Evidence Quality and Unknown Answers
+Self-assessment understates risk. Consultations indicate that cryptographic discovery
+finds several times the dependencies that inventories record. Each answer therefore
+carries an evidence grade, and answers without evidence are scored conservatively.
+
+Grade
+
+Basis of the answer
+
+Treatment
+
+A: Verified
+
+Discovery tool output, configuration export, network flow record,
+contract clause, documented retention rule or vendor release
+note
+
+Level used as recorded
+
+B: Attested
+
+Owner statement supported by partial documentation
+
+Level used as recorded; evidence
+completed before QRA-C
+
+C: Estimated
+
+Owner judgement without supporting evidence
+
+The estimated score is raised by 20,
+to a maximum of 100
+
+Unknown
+
+The owner cannot answer
+
+A score of 100 is recorded until
+evidence is supplied
+
+Table 10: Evidence grades
+
+The completeness of an assessment is the share of its answers graded A or B. Completeness is reported with every set of results,
+and an assessment below 70 percent completeness is presented to the board as provisional. Tooling that automates discovery and
+scoring raises completeness and reduces assessor subjectivity, and institutions are encouraged to adopt it once the method is
+stable.
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+33
+
+Recalibration. The QRA should be rerun for the affected applications, when:
+Cryptographic artefacts not previously recorded are discovered;
+When a vendor’s readiness stage, roadmap or product status changes;
+When an ecosystem body publishes a specification or timetable;
+When remediation budget, team capacity or schedule changes;
+When the institution profile changes;
+When a shared service completes remediation and
+When the planning year changes or a regulator issue their own directions.
+
+The sector defaults are reviewed annually against the results of pilot assessments and anonymised assessment records. In
+calibrating the standard weights and permitted ranges, structured expert judgement, including pairwise comparison methods such
+as the Analytic Hierarchy Process and its fuzzy variants, may be used centrally alongside the pilot results. Institutions continue to
+derive their weights from the institution profile by the rule in paragraph 2.3.5.
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+34
+
+2.6 Third-Party and Supply Chain Assurance
+Quantum resiliency depends on the cryptography of every vendor and partner with
+which an application exchanges data or instructions. Recent incidents in which a single
+compromised partner integration exposed several financial institutions show that a
+counterparty’s statement of readiness may not be fully sufficient.
+For every vendor product and every partner interface, the
+institution establishes whether it can verify the following: the
+counterparty’s cryptographic inventory, delivered as a
+Cryptography Bill of Materials; the algorithms and key lengths
+actually negotiated on the interface, observed by the
+institution’s own monitoring; the custody of the keys and
+certificates that authenticate the counterparty, and the
+institution’s ability to revoke them; the results of testing
+quantum-resilient releases in the institution’s own environment;
+and the counterparty’s obligation to notify a compromise of its
+keys or systems within a defined period.
+A readiness stage that the institution cannot verify is treated as
+stage 1, regardless of what the counterparty states.
+
+Capital market institutions operate as a closely coupled
+network. Stock exchanges, clearing corporations, depositories,
+custodians, clearing banks and brokers exchange orders, trades,
+settlement instructions and holdings through interfaces whose
+cryptography is specified by the market infrastructure
+institution. A market infrastructure institution cannot complete
+the remediation of such an interface without the readiness of its
+members, and members cannot remediate ahead of the
+specification. The Framework recognises this through the
+market infrastructure core function override, the Ecosystem
+indicator and Control of the fix, under which the timeline
+belongs to the body that governs the specification. Coordinated
+readiness across members, through published specifications,
+timetables and interoperability testing, is a matter for the
+market infrastructure institutions and the sector regulator.
+The vendor readiness register, the ecosystem list and the thirdparty interface register maintained under paragraph 2.7 record
+each institution’s third-party cryptographic dependencies,
+including cloud service providers, settlement gateways, order
+management systems and core software vendors. Where a
+sector regulator, or regulators acting together, choose to assess
+these dependencies across the ecosystem, the registers
+provide a common basis for a sector or inter-regulatory
+dependency map. The Framework itself creates no reporting
+obligation for this purpose.
+
+Quantum Risk Assessment Framework
+
+Chapter 2 · Overview of the Framework
+
+35
+
+2.7 Governance
+
+Responsibilities are indicative. An
+institution may assign them to equivalent
+functions according to its size, complexity
+and structure.
+
+Role
+
+Responsibility
+
+Board and senior management
+
+Hold overall accountability for quantum resiliency within
+existing IT and risk governance; receive the priority plan.
+
+Chief information security officer/Equivalent
+
+Coordinates the assessment; maintains the register and the
+assessment records; reports through existing governance
+channels
+
+Chief risk officer
+
+Owns the severity criteria and their calibration to the institution;
+reviews weight validation
+
+Chief information officer and chief technology officer
+
+Own the application register, the dependency map, remediation
+estimates and the quantum resiliency programme
+
+Application, business and vendor owners
+
+Answer the parameters for their systems with evidence;
+challenge scores through the assessment record
+
+Vendor management and procurement
+
+Maintain the vendor readiness register and its evidence;
+maintain the ecosystem list; include the clauses in Annexure B
+where applicable, including dated quantum-resilience
+roadmaps, crypto-agility service levels, delivery of a
+Cryptography Bill of Materials, the right to verify and
+compromise notification; maintain the third-party interface
+register
+
+Chief data officer or data privacy head
+
+Co-owns the data classification and retention records that
+determine Endurance and Data and customers, mapped to
+obligations under the Digital Personal Data Protection Act, 2023
+
+Internal audit
+
+Reviews weight derivation, sensitivity testing and completeness
+scores before external reporting
+
+Table 11: Roles and responsibilities
+
+Note: The function responsible for answering a parameter should not review its own assessment. The chief information security
+officer or chief risk officer reviews scores, and internal audit provides independent assurance.
+
+Chapter THREE
+
+Simple Quantum
+Risk Assessment
+(QRA-S)
+
+3.1
+ Structure
+
+3.2
+ Exposure Parameters (REVEAL)
+
+3.3
+ Remediation Parameters (CHANGE)
+
+3.4
+ Severity Parameters (DAMAGE)
+
+3.5 Method of Calculation
+
+03
+
+Quantum Risk Assessment Framework
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+3.1 Structure
+QRA-S asks three questions about each application:
+Each of these questions is answered using six parameters, with the following
+acronyms: REVEAL, CHANGE, and DAMAGE.
+
+REVEAL
+
+CHANGE
+
+DAMAGE
+
+Exposure
+
+Remediation
+
+Severity
+
+What would a quantum attack reveal?
+
+What would have to change to prevent
+it?
+
+What would the damage be if it were
+not prevented?
+
+E1
+
+Route
+
+M1
+
+Control of the fix
+
+S1
+
+Data and customers
+
+E2
+
+Endurance
+
+M2
+
+Hardware and key material
+
+S2
+
+Amount at risk
+
+E3
+
+Value
+
+M3
+
+Agility
+
+S3
+
+Market and Systemic Role (M)
+
+E4
+
+Existing exposure
+
+M4
+
+Network of dependents
+
+S4
+
+Accountability
+
+E5
+
+Application of cryptography
+
+M5
+
+Governance of change
+
+S5
+
+Going concern
+
+E6
+
+Lead time
+
+M6
+
+External readiness
+
+S6
+
+Enforceability
+
+36
+
+Quantum Risk Assessment Framework
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+37
+
+Exposure:
+
+What would a quantum attack REVEAL?
+
+E1
+
+Route (R):
+
+The network path over which the protected traffic and stored
+data travel, and hence, which parties can record the ciphertext
+today (HNDL Threat).
+
+Ranges from institution-controlled facilities to the public
+internet.
+
+E2
+
+Endurance (E):
+
+The number of years for which the data or signatures protected
+by the application remain sensitive, as determined by regulatory
+retention and by the nature of the information.
+
+E
+
+Value (V):
+
+The attractiveness of the application as a target for an
+adversary whose quantum capability is scarce, judged by the
+volume and concentration of valuable material it produces.
+
+E4
+
+Existing Exposure (E):
+
+The period for which the protected material has already been
+available for recording on the path assessed under Route.
+(Exposure that remediation cannot remove.)
+
+E5
+
+Application of Crypto (A):
+
+The purpose that public-key cryptography serves, from session
+establishment and authentication to encryption at rest, nonrepudiation signatures and certificate issuance. The purpose
+determines whether an attack can be carried out on material
+recorded today.
+
+E6
+
+Lead time (L):
+
+hether the current year, the remediation time, and the
+endurance together extend beyond the planning year the
+timing test is applied as a single parameter.
+
+3
+
+W
+
+;
+
+Quantum Risk Assessment Framework
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+38
+
+Remediation:
+
+What would have to CHANGE?
+
+M1
+
+Control (C):
+
+The party that must change the cryptography and the position
+from which the change is delivered. For example, this could be a
+cloud or platform provider whose remediation flows
+downstream, a vendor with a published roadmap, the institution
+itself for software it has built and hosts, or an ecosystem body
+such as NPCI.
+
+M2
+
+Hardware (H):
+
+Whether the cryptography or its keys reside in hardware that
+cannot be changed by a software release: Hardware security
+modules, chip cards, terminals, ATMs, encryptors, signature
+tokens or network appliances.
+
+M3
+
+Agility (A):
+
+The ease with which the application can change algorithms, key
+sizes and protocols: by configuration, by a software release, or
+only by redevelopment or an external specification.
+
+M4
+
+Network of dependents (N):
+
+The number of other applications that rely on this one for
+identity, keys, certificates or trust, and that cannot be
+remediated until it is.
+
+M5
+
+Governance (G):
+
+The elapsed time a cryptographic change requires, given the
+application's integrations, release windows and any regulatory
+notification or external recertification.
+
+M6
+
+External readiness (E):
+
+The vendor's stage of quantum-resilient support for the
+product, from no statement to support enabled by default, and
+the institution's contractual leverage over the date. Also,
+whether the institution can verify the vendor's or partner's
+cryptography.
+
+Quantum Risk Assessment Framework
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+39
+
+Severity:
+
+What would the DAMAGE be?
+
+S1
+
+Data and customers (D):
+
+The proportion of the customer base whose data the
+application handles and the sensitivity of that data, from
+Personally Identifiable Information (PII) to identity, biometric,
+health and complete financial records.
+
+S2
+
+Amount at risk (A):
+
+The value of data that move through or are controlled by the
+application under threat, and the loss the institution could
+sustain if instructions or authorisations were forged.
+
+S3
+
+Market and systemic role (M):
+
+Whether a failure would extend beyond the institution, leading
+to cascading impact, or whether the application is itself market
+infrastructure.
+
+S4
+
+Accountability (A):
+
+The regulatory and legal obligations that a disclosure or forgery
+would engage: incident reporting, notification under the Digital
+Personal Data Protection (DPDP), licence conditions, critical
+information infrastructure requirements.
+
+S5
+
+Going concern (G):
+
+Whether the business could continue to operate if the
+application had to be withdrawn from service because its
+cryptography could no longer be trusted, and what fallback
+exists.
+
+S6
+
+Enforceability (E):
+
+Whether the application produces signatures that are required
+for legal or financial rights, such as payment instructions,
+contracts, contract notes, demat instructions, and regulatory
+filings.
+
+Quantum Risk Assessment Framework
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+40
+
+3.2 Exposure Parameters (REVEAL)
+The Exposure factor assesses whether an adversary in possession of a CRQC could
+obtain material protected by the application, and whether that material would retain
+value at the time. Four parameters concern the material that could be recorded today.
+Two concern its volume and the period for which it remains sensitive.
+
+3.2.1
+
+E1 Route
+
+3.2.2
+
+E2 Endurance
+
+3.2.3
+
+E3 Value
+
+3.2.4
+
+E4 Existing exposure
+
+3.2.5
+
+E5 Application of cryptography
+
+3.2.6
+
+E6 Lead time
+
+Quantum Risk Assessment Framework
+
+E1
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+41
+
+3.2.1
+
+Route
+
+Standard weight 20%; permitted range 10% to 30%.
+Route assesses the network path taken by the traffic and the
+data stored by the application that the application protects with
+public-key cryptography, and therefore, which parties can
+record the ciphertext. Traffic on the public internet crosses
+networks outside the control of any institution. Traffic on leased
+lines, multiprotocol label switching circuits and partner
+networks is visible to the carrier and the partner. Only traffic
+that remains within the institution's own facilities is beyond the
+reach of external recording (Assuming there’s no breach
+already/will take place). A segment carried within a link
+encryptor, tunnel, or virtual private network is treated as
+protected when three conditions are met:
+
+The link encrypts traffic with a symmetric cipher using a 256-bit
+key.
+The keys for that cipher are established by quantum-resilient
+algorithms or supplied by quantum key distribution.
+The endpoints of the link are authenticated by quantumresilient means, as is the classical channel between the key
+distribution devices where quantum key distribution is used.
+
+The Route level is set by the least-protected segment through
+which the traffic or its copies travel.
+
+Evidence to be recorded. Network diagram or flow record for
+each external interface; backup and replication destinations
+for each protected segment; the link encryption configuration
+showing the cipher; the source of keys; and the
+authentication of endpoints.
+
+81 to 100
+
+61 to 80
+
+41 to 60
+
+21 to 40
+
+Up to 20
+
+Protected traffic
+
+Secure partner
+
+Protected traffic
+
+Internal, with
+
+All protected traffic
+and data remain within
+institution-controlled
+networks and facilities
+
+crosses the public
+internet, or stored data
+is held by a third party
+outside the
+institution's control
+
+Table 12: Route: level criteria
+
+networks for all of the
+traffic
+
+crosses partner,
+vendor or cloud
+networks under
+contract, including
+leased lines
+
+encrypted backups or
+replicas held by a
+contracted provider
+
+Quantum Risk Assessment Framework
+
+E2
+
+3.2.2
+
+Endurance
+Standard weight 20%; permitted range 10% to 30%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+42
+
+Endurance assesses the number of years for which the data or
+signatures protected by the application remain sensitive after
+their creation. Recorded material has value to an adversary only
+if its contents still matter when a CRQC becomes available.
+Session tokens expire within minutes; know-your-customer
+records, loan files, insurance proposals, demat holdings and
+executed contracts remain sensitive for a decade or indefinitely.
+Endurance is the principal determinant of harvest-nowdecrypt-later exposure and is fixed by law and by the nature of
+the business rather than by technology.
+Evidence to be recorded. The applicable retention rule and
+the number of years recorded in the questionnaire.
+
+81 to 100
+
+61 to 80
+
+41 to 60
+
+21 to 40
+
+Up to 20
+
+Ten years or more, or
+permanent: knowyour-customer and
+identity records, loan
+and policy files, demat
+holdings, executed
+contracts, long-lived
+keys and certificates
+
+Seven to up to ten
+years: most regulatory
+retention periods
+
+Four to up to seven
+years: transaction
+logs, order books,
+correspondence
+
+Two to up to four
+years
+
+Under two years:
+session data, one-time
+passwords, short-lived
+tokens, market data
+
+Table 13: Endurance: level criteria
+
+Quantum Risk Assessment Framework
+
+E3
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+43
+
+3.2.3
+
+Value
+
+Standard weight 15%; permitted range 5% to 25%.
+
+Note: Value is measured as two shares of the
+institution:
+The customer share is the number of customers whose
+records the application holds or processes, as a
+percentage of the institution’s customers on the
+assessment date.
+The value share is the value of transactions the application
+processed in the last completed financial year, as a
+percentage of the value processed by the institution in
+that year.
+
+Value assesses the attractiveness of the application as a target
+for an adversary with scarce, costly quantum capabilities (as of
+2026). Early capability will be applied to the targets that yield
+the most per decryption: a payment switch processing tens of
+crores of transactions, a depository holding the ownership
+records of a market, a bank with crores of customers. Volume
+and concentration of value are assessed alongside sensitivity.
+The criteria are proportional to the institution: the core system
+of a small institution is that institution's most concentrated
+target, irrespective of absolute scale.
+
+The application is placed in the band of the higher of the
+two shares. The shares are not to be added or averaged,
+since a customer record and a rupee of transaction value
+carry different worth to an adversary. Data and customers
+(S1) and Amount at risk (S2) score that difference.
+
+Evidence to be recorded: Customer share and value share,
+each with its source and measurement date; the share that
+sets the band; a statement of the value of the material to an
+external party.
+
+81 to 100
+
+61 to 80
+
+41 to 60
+
+21 to 40
+
+Up to 20
+
+50 per cent or more, or
+
+25 per cent to under
+50 per cent, or high
+value per record, but
+not the institution’s
+most concentrated
+store
+
+5 per cent to under 25
+
+1 per cent to under 5
+per cent; low value per
+record
+
+Under 1 per cent; not a
+
+the institution’s most
+concentrated store of
+customer, transaction
+or ownership data
+
+Table 14: Value: level criteria
+
+per cent; a segment of
+customers or a line of
+business
+
+plausible early target
+
+Quantum Risk Assessment Framework
+
+E4
+
+3.2.4
+
+Existing exposure
+Standard weight 10%; permitted range 5% to 20%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+44
+
+Existing exposure assesses the period for which the
+application's protected material has already been available for
+recording on the path assessed under Route. An internet
+banking channel operating on RSA key exchange since 2005
+has 20 years of traffic potentially held by an adversary, and no
+action taken now can recover it. Where existing exposure and
+endurance are both long, remediation reduces future exposure
+but cannot remove the past. The institution should treat the
+disclosure of historical data as a residual risk and plan
+accordingly.
+Evidence to be recorded. Year of go-live and year of
+adoption of the current path.
+
+81 to 100
+
+61 to 80
+
+41 to 60
+
+21 to 40
+
+Up to 20
+
+Ten years or more on
+the public internet, or
+archives already held
+by third parties.
+
+Three to ten years on
+the public internet, or
+more than ten years
+on partner networks
+
+Three to ten years on
+partner networks, or
+one to three years on
+the public internet
+
+One to three years on
+partner networks
+
+Under one year on the
+assessed path, or the
+path is internal
+
+Table 15: Existing exposure: level criteria
+
+Quantum Risk Assessment Framework
+
+E5
+
+3.2.5
+
+Application of cryptography
+Standard weight 20%; permitted range 10% to 30%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+45
+
+The application assesses the purpose served by public-key
+cryptography, classified under the seven purposes in Annexure
+A. The same RSA key carries different risks in different uses.
+Used for session key establishment, it is exposed to
+retrospective attack on recorded traffic. Used for
+authentication, it can be attacked only while in use and
+becomes safe upon replacement. Used to sign a contract, a
+payment instruction or a demat transfer, it is exposed to
+retrospective forgery. Used as a certificate authority, it places
+every certificate beneath it at risk. The purpose determines
+whether the exposure is present or future and how far it
+extends.
+Evidence to be recorded. The purpose codes applicable and
+the protocol or product carrying each.
+
+81 to 100
+
+61 to 80
+
+41 to 60
+
+21 to 40
+
+Up to 20
+
+Non-repudiation
+signatures, or a
+certificate authority
+
+Encryption of data at
+rest, or key wrapping
+
+Session key
+establishment for
+recordable sessions,
+or code and firmware
+signing
+
+Authentication only:
+logins, client
+certificates, device
+binding
+
+Symmetric
+cryptography and
+hash functions only.
+
+Table 16: Application of cryptography: level criteria
+
+Quantum Risk Assessment Framework
+
+E6
+
+3.2.6
+
+Lead time
+
+Standard weight 15%; permitted range 5% to 25%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+46
+
+Lead time assesses the margin between the expected
+completion of remediation and the planning year of the
+application. Its single input is the elapsed time to remediate,
+estimated by the owner from the constraints recorded under
+Governance of change. The current year plus the elapsed time
+gives the expected completion year, which is compared with
+the planning year. Endurance is not an input to lead time. It is
+assessed once, under Endurance, and the combined test of the
+current year, remediation time and endurance is applied as the
+timing gate in paragraph 2.4.
+Evidence to be recorded: Current year; estimated elapsed
+time to remediate, in months, with its basis; expected
+completion year; planning year of the application.
+
+81 to 100
+
+61 to 80
+
+41 to 60
+
+21 to 40
+
+Up to 20
+
+Completes more than
+two years after the
+planning year, or no
+completion date can
+be estimated
+
+Completes within two
+years after the
+planning year
+
+Completes within two
+years before the
+planning year
+
+Completes two to four
+years before the
+planning year
+
+Remediation
+completes four years
+or more before the
+planning year
+
+Table 17: Lead time: level criteria
+
+Quantum Risk Assessment Framework
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+47
+
+3.3 Remediation Parameters (CHANGE)
+The Remediation factor assesses the difficulty of remediation and the extent to which
+it lies within the institution's control. Difficult remediations take years and must begin
+first. Remediation that depends on a vendor or an ecosystem body cannot be
+scheduled by the institution alone.
+
+M1
+
+M2
+
+3.3.1
+
+M1 Control of the fix
+
+3.3.4
+
+M4 Network of
+dependents
+
+M3
+
+M4
+
+M5
+
+M6
+
+3.3.2
+
+M2 Hardware and key
+material
+
+3.3.3
+
+M3 Agility
+
+3.3.5
+
+M5 Governance of
+change
+
+3.3.6
+
+M6 External readiness
+
+Quantum Risk Assessment Framework
+
+M1
+
+3.3.1
+
+Control of the fix
+Standard weight 20%; permitted range 10% to 30%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+48
+
+Control assesses who must change the cryptography: the
+institution, a vendor, or a body outside both. Consultations
+indicate that two-thirds or more of a typical bank's estate is
+vendor-supplied, and the rails and market infrastructure are
+shared. An institution cannot remediate what it does not control.
+Where remediation depends on NPCI, a card scheme, SWIFT, an
+exchange, a depository, the Unique Identification Authority of
+India or the Controller of Certifying Authorities, the institution's
+role is to prepare and engage, and the timeline belongs to the
+body concerned. This parameter distinguishes an internal
+programme from an ecosystem engagement.
+Evidence to be recorded: Statement of ownership: in-house;
+vendor with contract reference; or ecosystem body with
+specification reference.
+
+81 to 100
+
+Vendor with no statement or product at the end of life; or
+remediation depends on the ecosystem body
+
+61 to 80
+
+Vendor-supplied and maintained, with no dated roadmap
+
+41 to 60
+
+Developed and hosted wholly in-house with no upstream
+provider or vendor-supplied, with a dated roadmap
+
+21 to 40
+
+Developed in-house on vendor platforms or libraries under
+current support, the change is delivered via platform or library
+updates.
+
+Up to 20
+
+Consumed from a public cloud or managed platform whose
+provider has published a quantum-resilience roadmap, the
+change is delivered upstream and adopted by configuration.
+
+Table 18: Control of the fix: level criteria
+
+Quantum Risk Assessment Framework
+
+M2
+
+3.3.2
+
+Hardware and key material
+Standard weight 15%; permitted range 5% to 25%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+49
+
+Hardware assesses whether the cryptography, or the keys on
+which it depends, reside in hardware or in objects distributed to
+customers and branches. Cryptography in an HSM firmware line,
+on an EMV chip, in a point-of-sale terminal, in an ATM, in a
+signature token or in a network appliance cannot be changed
+by a software release. It awaits a firmware release, a reissuance
+cycle or a hardware refresh, each measured in years and each
+under the control of a manufacturer. Three crore cards in
+circulation with five-year validity impose a five-year floor on
+remediation irrespective of the software.
+Evidence to be recorded: Inventory of hardware holding
+keys or performing cryptography, with firmware status.
+
+81 to 100
+
+Cryptography on cards, tokens, terminals, ATMs or appliances
+in the field requiring physical replacement or reissuance
+
+61 to 80
+
+Appliances or an HSM line requiring scheduled physical refresh,
+or with no quantum-resilient firmware yet announced
+
+41 to 60
+
+Keys in HSMs or appliances that the vendor can update by
+firmware within a release cycle
+
+21 to 40
+
+Keys in HSMs that can be changed by policy without a firmware
+release
+
+Up to 20
+
+All cryptography in software under the institution's control
+
+Table 19: Hardware and key material: level criteria
+
+Quantum Risk Assessment Framework
+
+M3
+
+3.3.3
+
+Agility
+
+Standard weight 20%; permitted range 10% to 30%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+50
+
+Agility assesses the ease with which the application can
+change algorithms, key sizes and protocols without redesign. An
+application that selects algorithms by policy, uses current
+libraries and supports hybrid classical and quantum-resilient
+schemes is remediated through configuration and testing. An
+application with algorithms fixed in maintained software is
+remediated through a release. An application with cryptography
+embedded in unmaintained code, or fixed by an external
+specification, is remediated through redevelopment or awaits
+the specification. The difference is measured in years.
+Evidence to be recorded: Answers to three questions, with
+library versions.
+Are algorithms selected by configuration or policy?
+Are the cryptographic libraries maintained and current?
+Has a hybrid or quantum-resilient option been tested end-toend through the production path, including load balancers,
+firewalls and inspection appliances?
+
+81 to 100
+
+Cryptography in unmaintained code, or fixed by an external
+specification outside the institution's control
+
+61 to 80
+
+Algorithms fixed in a protocol defined by the application
+
+41 to 60
+
+Algorithms fixed in software that is maintained and released
+
+21 to 40
+Up to 20
+Table 20: Agility: level criteria
+
+Algorithms set by policy and libraries current; no hybrid option
+yet
+
+Algorithms set by policy; libraries current; hybrid or quantumresilient option available
+
+Quantum Risk Assessment Framework
+
+M4
+
+3.3.4
+
+Network of dependents
+Standard weight 15%; permitted range 5% to 25%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+51
+
+Network of dependents assesses the number of other
+applications that rely on this one for cryptography, identity, keys
+or trust. Shared services carry the risk of every system behind
+them. An identity provider, a certificate authority, an HSM
+estate, an application programming interface gateway, a
+messaging layer, or a payment switch cannot be remediated in
+isolation, and no dependent system can be treated as
+remediated until the shared service has been remediated. A
+high level indicates that the remediation must begin first and be
+sequenced with its dependents. QRA-C, to be issued separately,
+will propagate risk along the same dependency map.
+A shared service therefore takes the highest Priority Category
+of any application that depends on it.
+Evidence to be recorded: Dependency register with the
+count of consuming systems.
+
+81 to 100
+
+A shared service used across the enterprise: identity, public key
+infrastructure, HSM, gateway, messaging, payment switch
+
+61 to 80
+
+A line of business depends on the application
+
+41 to 60
+
+Several named dependent systems
+
+21 to 40
+
+One or two named dependent systems
+
+Up to 20
+
+No dependent systems
+
+Table 21: Network of dependents: level criteria
+
+Quantum Risk Assessment Framework
+
+M5
+
+3.3.5
+
+Governance of change
+Standard weight 15%; permitted range 5% to 25%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+52
+
+Governance of change assesses the structural constraints that
+govern a cryptographic change in the application: its
+integrations, release windows, approvals and external
+recertification. The same change may be completed within a
+release cycle in an isolated service. It may require a multi-year
+programme on a core platform with 200 integrations, annual
+change windows, regulatory notification and recertification with
+NPCI or an exchange. This parameter scores those constraints.
+The resulting elapsed time is recorded once under Lead time so
+that the same information is not scored twice. Where the
+integrations, change windows and approvals point to different
+bands, the higher band applies.
+Evidence to be recorded: Count of integrations; release and
+change-window calendar; internal and external approvals
+and certifications required.
+
+81 to 100
+
+Core or mainframe platform; annual change windows; or
+recertification by a payment network, card scheme, exchange
+or depository
+
+61 to 80
+
+More than 50 integrations; half-yearly change windows; or
+regulatory notification required
+
+41 to 60
+
+20 to 50 integrations; quarterly change windows
+
+21 to 40
+
+5 to 19 integrations; monthly or more frequent change windows;
+internal approval only
+
+Up to 20
+
+Up to 4 integrations; monthly or more frequent change
+windows; internal approval only; tested rollback available
+
+Table 22: Governance of change: level criteria
+
+Quantum Risk Assessment Framework
+
+M6
+
+3.3.6
+
+External readiness
+Standard weight 15%; permitted range 5% to 25%. 
+Note: In case two bands overlap, the precedence of
+the higher band should be considered.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+53
+
+External readiness assesses the vendor's progress toward
+quantum-resilient support for the product and the institution's
+influence over the vendor's timeline. For a vendor-supplied
+system, the remediation date is the vendor's date. Five
+readiness stages are defined: stage 0, no statement; stage 1, a
+statement of intent without dates; stage 2, a published
+roadmap with a date for the product; stage 3, quantum-resilient
+or hybrid support available in a current release; stage 4,
+quantum-resilient cryptography enabled by default in the
+version in use. Leverage determines whether the institution can
+influence the date. A large institution on a multi-year contract
+can; a cooperative bank on a hosted service generally cannot.
+Readiness alone is insufficient when the institution exchanges
+data or instructions with a vendor or partner through an
+interface. The parameter, therefore, also assesses whether the
+institution can verify the counterparty's cryptography under
+paragraph 2.6. A readiness stage that the institution cannot
+verify is treated as stage 1.
+Evidence to be recorded: Vendor statement, roadmap or
+release note; contract term; assessment of leverage.
+Verification evidence under paragraph 2.6: Cryptography Bill
+of Materials, observed negotiation on the interface, key
+custody and revocation, test results, and compromise
+notification clause.
+
+81 to 100
+
+Vendor at stage 0 or product at end of life, or the application
+exchanges payment instructions, customer data or credentials
+with a counterparty whose cryptography and key management
+the institution cannot verify
+
+61 to 80
+
+Vendor at stage 2 without leverage, or stage 1; the
+counterparty's cryptography cannot be verified
+
+41 to 60
+
+Vendor at stage 2 with leverage, but the date is uncertain, or
+verification is partial.
+
+21 to 40
+
+Vendor at stage 2, with a date within the lead time, contractual
+leverage to hold it, and the right to verify
+
+Up to 20
+Table 23: External readiness: level criteria
+
+n-house, or vendor at stage 3 or 4 with verification complete
+under paragraph 2.6
+I
+
+Quantum Risk Assessment Framework
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+54
+
+3.4 Severity Parameters (DAMAGE)
+The Severity factor assesses the consequence if the cryptography fails and the failure
+is exploited. The criteria are proportional to the institution wherever possible, so that a
+district cooperative bank and a systemically important bank apply the same table and
+each assigns level 100 to its own most serious case.
+
+3.4.1
+
+S1 Data and customers
+
+3.4.2
+
+S2 Amount at risk
+
+3.4.3
+
+S3 Market and systemic role
+
+3.4.4
+
+S4 Accountability
+
+3.4.5
+
+S5 Going concern
+
+3.4.6
+
+S6 Enforceability
+
+S1
+
+S2
+
+S3
+
+S4
+
+S5
+
+S6
+
+Quantum Risk Assessment Framework
+
+S1
+
+3.4.1
+
+Data and customers
+Standard weight 20%; permitted range 10% to 30%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+55
+
+Data and customers assess the proportion of the customer
+base affected and the data's sensitivity. Disclosure of a
+customer segment's transaction history is a serious incident.
+Disclosure of the know-your-customer, biometric, medical, or
+complete financial history of the majority of the customer base
+threatens the institution itself, and the Digital Personal Data
+Protection Act, 2023, imposes steep penalties for such
+breaches. Reach and sensitivity compound.
+Evidence to
+classification.
+
+be
+
+recorded.
+
+Customer
+
+share;
+
+data
+
+81 to 100
+The majority of the base has a complete financial history, or know-yourcustomer, biometric or health data at any scale
+
+61 to 80
+The majority of the customer base, standard personal and financial data
+
+41 to 60
+A customer segment, standard personal and financial data
+
+21 to 40
+A customer segment, contact data only
+
+Up to 20
+Internal users; no personal data
+
+Table 24: Data and customers: level criteria
+
+Quantum Risk Assessment Framework
+
+S2
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+56
+
+Amount at risk assesses the value that moves through or is
+controlled by the application, and the loss the institution could
+sustain if instructions or authorisations were forged. Retail
+transactions are subject to limits; wholesale, treasury,
+settlement and card issuance are not. The criteria are
+proportional to the institution’s net worth, so the question is
+whether a loss would be material to the institution.
+
+3.4.2
+
+Amount at risk
+Standard weight 20%; permitted range 10% to 30%.
+Evidence to be recorded: The one-week forgery loss, with
+the limits and controls applied and the amounts treated as
+recoverable; net worth and the date of the balance sheet;
+the resulting percentage.
+
+Materiality is measured as the one-week forgery loss,
+expressed as a percentage of the institution’s net worth. The
+one-week forgery loss is the value of instructions or
+authorisations that an adversary capable of forging the
+application’s signatures or authentication could have accepted
+within seven days. It takes into account the per-transaction,
+daily, and aggregate limits, as well as the fraud controls that do
+not depend on the cryptography under assessment. It excludes
+amounts recoverable within one year through reversal, recall or
+chargeback. Net worth is taken from the latest audited balance
+sheet. Profit is not used, as it varies from year to year and may
+be negative. For a market infrastructure institution or payment
+system operator, a forged instruction causes loss to
+participants rather than to the institution. An application of such
+an institution that carries settlement, clearing or switching
+instructions is therefore scored in the 81 to 100 band.
+
+81 to 100
+1 per cent or more; typically wholesale, treasury, settlement, card
+issuance or custody
+
+61 to 80
+
+0.5 per cent to under 1 per cent; typically high-value retail or corporate
+flows
+
+41 to 60
+
+0.1 per cent to under 0.5 per cent; typically retail transactions with limits
+
+21 to 40
+
+0.01 per cent to under 0.1 per cent; typically retail transactions with low
+limits
+
+Up to 20
+
+No movement of funds, or under 0.01 per cent of net worth
+
+Table 25: Amount at risk: level criteria
+
+Quantum Risk Assessment Framework
+
+S3
+
+3.4.3
+
+Market and systemic role
+Standard weight 20%; permitted range 10% to 30%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+57
+
+Market role assesses whether a failure in the application would
+extend beyond the institution into a payment rail, a market or a
+network of counterparties. The Indian financial system operates
+on shared infrastructure, and an application connected to it can
+cause a failure in it. Market infrastructure institutions are
+assigned level 100 by definition, since every member inherits
+their risk.
+Evidence to be recorded: Register of rail and infrastructure
+connections.
+
+81 to 100
+Directly connected to a rail market infrastructure where failure would
+propagate; or Score of 100 if the application is itself market infrastructure
+
+61 to 80
+Connected to a rail as a member, where the rail's controls would contain
+a failure
+
+41 to 60
+Shared across the institution, or connected to a rail through a sponsor or
+aggregator
+
+21 to 40
+Shared within one line of business
+
+Up to 20
+Standalone; failure contained within the institution
+
+Table 26: Market and systemic role: level criteria
+
+Quantum Risk Assessment Framework
+
+S4
+
+3.4.4
+
+Accountability
+Standard weight 15%; permitted range 5% to 25%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+58
+
+Accountability assesses the regulatory and legal obligations
+that apply to the application and that a cryptographic failure
+would engage. Quantum resiliency is not yet the subject of
+specific regulatory directions. A failure that results in disclosure
+or forgery would nonetheless engage obligations that already
+exist: incident reporting to the Indian Computer Emergency
+Response Team and to the sector regulator; notification under
+the Digital Personal Data Protection Act; licence conditions
+under the Reserve Bank of India, the Securities and Exchange
+Board of India, the Insurance Regulatory and Development
+Authority of India or NPCI; and the requirements attaching to
+designated critical information infrastructure.
+Evidence to be recorded: Applicable directions and licence
+conditions.
+
+81 to 100
+Designated critical information infrastructure or protected system; a
+licensed core function of a payment system operator or market
+infrastructure institution; or the integrity of regulatory filings or
+statutory records
+
+61 to 80
+Sector directions apply, and a failure would require notification of
+affected customers or would engage customer liability and
+compensation rules for unauthorised electronic transactions
+
+41 to 60
+Sector directions apply, or a personal data breach would require
+notification under the DPDP Act
+
+21 to 40
+
+Incident reporting to CERT-In only; no personal data and no sector
+direction specific to the application
+
+Up to 20
+
+No external obligation; internal policy or contract only
+Table 27: Accountability: level criteria
+
+Quantum Risk Assessment Framework
+
+S5
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+59
+
+Going concern assesses whether the business can continue to
+operate if the cryptography in the application can no longer be
+trusted. Once a CRQC exists, an institution may be required to
+withdraw trust from an artefact before it has been replaced: to
+suspend a channel, to refuse a protocol, or to revoke a
+certificate authority. Where the application is the sole path for a
+service, the result is an outage measured against the recovery
+time objective. This parameter captures the cost of the
+emergency case.
+
+3.4.5
+
+Going concern
+Standard weight 10%; permitted range 5% to 20%.
+
+Evidence to be recorded: Business continuity tier; recovery
+time objective; description of fallback.
+
+81 to 100
+A core channel or service ceases; no fallback
+
+61 to 80
+A core service ceases; manual fallback available for days
+
+41 to 60
+A fallback exists but service is degraded beyond the recovery time
+objective
+
+21 to 40
+A fallback exists within the recovery time objective
+
+U
+
+p to 20
+
+on-essential; withdrawal has no effect on service
+
+N
+
+Table 28: Going concern: level criteria
+
+Quantum Risk Assessment Framework
+
+S6
+
+3.4.6
+
+Enforceability
+Standard weight 15%; permitted range 5% to 25%.
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+60
+
+Enforceability assesses whether the application produces
+signatures on which legal or financial rights depend. A payment
+instruction, a loan agreement, a contract note, a demat transfer,
+an insurance proposal and a regulatory filing are each a
+signature relied upon by a court, a regulator or a counterparty. A
+CRQC that recovers the signing key permits the forgery of new
+documents and of historical ones. The Information Technology
+Act, 2000 confers evidentiary weight on signatures issued
+under the Controller of Certifying Authorities; the compromise
+of a signature scheme places that weight in question for every
+document signed with it. A trusted timestamp bound to the
+signature reduces the historical exposure.
+Evidence to be recorded: Register of signed instruments
+and reliance; timestamping status.
+
+81 to 100
+Signatures relied upon by customers, courts or regulators: payment
+instructions, contracts, contract notes, demat instructions, filings
+
+61 to 80
+Signatures relied upon by counterparties under the scheme or exchange
+rules
+
+41 to 60
+Signatures relied upon within the institution: approvals and
+authorisations
+
+21 to 40
+Signatures on internal audit trails only
+
+Up to 20
+No signatures, or signatures without legal or financial reliance
+
+Table 29: Enforceability: level criteria
+
+Quantum Risk Assessment Framework
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+61
+
+3.5 Method of Calculation
+The calculation has five steps.
+
+1
+2
+
+First, each of the eighteen parameters is scored from 1 to 100
+under paragraph 2.3.1, with an evidence grade under paragraph
+2.5.
+
+Second, the gates in paragraph 2.4 are applied, and an
+application stopped by a gate is placed in Category IV.
+
+3
+
+Third, each factor score is the weighted average of its six levels,
+using the weights derived from the institution profile under
+paragraph 2.3.5.
+
+4
+
+Fourth, the three factor scores are combined as a weighted
+geometric mean to give the Quantum Risk Score, which gives
+the Priority Category.
+
+5
+
+Fifth, the indicators are derived, the override and boundary rules
+in paragraph 2.4 are applied, and quick wins are noted.
+
+Quantum Risk Assessment Framework
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+62
+
+Factor score = Σ (weight × score) / 100 (1 to 100)
+
+Quantum Risk Score = Exposure⁰·⁴ × Remediation⁰·² ×
+Severity⁰·⁴ (1 to 100)
+
+0.4 0.2 0.4
+Exposure
+
+Remediation
+
+Severity
+
+The Quantum Risk Score is the weighted geometric mean of the three factor scores. Exposure and Severity each carry a weight of
+0.4, and Remediation a weight of 0.2. The weights are fixed for the sector and are not adjusted by the institution profile. In a
+spreadsheet, the score is calculated as E⁰·⁴ × M⁰·² × S⁰·⁴.
+The method has three properties. First, the score lies on the same 1 to 100 scale as the parameter scores, so an application scored
+60 throughout scores 60.0 and one scored 100 throughout scores 100.0. Second, a low score on any factor holds the result down:
+an application that is severe in consequence and hard to remediate, but barely exposed (Exposure 10), scores 39.8 and is placed in
+Category III. Third, Remediation carries half the weight of Exposure and of Severity, so an application that is highly exposed and
+severe but easy to fix is not pushed to the bottom of the order. Such an application with Exposure and Severity at 100 and
+Remediation at 20 scores 72.5 and is placed in Category II.
+
+Quantum Risk Assessment Framework
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+Assessment unit
+
+1
+
+2
+
+Score the 18 parameters
+
+Each scored 1 to 100 against its bands, with an evidence grade
+(Unknown 100; Grade C +20, max 100)
+
+Application gate
+
+Yes
+
+Symmetric and hash only, or remediated?
+
+Category IV
+
+Reassess annually or on any change
+
+No
+3
+
+4
+
+5
+
+Calculate the factor scores
+
+Weighted averages using the profile weights: Exposure (E),
+Remediation (M), Severity (S)
+
+Calculate the Quantum Risk Score
+E⁰·⁴ × M⁰·² × S⁰·⁴
+
+The score sets the Priority Category
+
+Cat. III
+20.0 to 44.9
+
+Cat. IV
+Below 20.0
+
+HNDL, TNFL, Fleet, Ecosystem
+
+Yes
+
+Within two points below a threshold, with an indicator set?
+No
+
+Move up one category
+
+Raise to the minimum
+
+Override rules
+
+Yes
+
+Does any override condition apply?
+
+No
+
+7
+
+Cat. II
+45.0 to 77.9
+
+Derive the indicators
+
+Boundary rule
+
+6
+
+Cat. I
+78.0 to 100
+
+Harvest exposure, Forgery exposure,
+Field hardware, Shared trust service or
+MII core function sets the minimum
+category
+Timing gate not tested
+
+Timing gate
+
+Current year + time to remediate + endurance before the
+planning year?
+
+Yes
+
+Category IV
+
+Record the latest start year
+
+No
+8
+
+Quick win
+
+Yes
+
+Exposure and Severity 75 or above; Remediation 40 or below?
+
+Mark as a quick win
+
+May go first, category unchanged
+
+No
+
+Record the category, indicators and rules applied
+
+Process
+
+Decision
+
+Category IV
+
+Category raised or noted
+
+63
+
+Quantum Risk Assessment Framework
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+Ref
+
+Parameter
+Band and reason recorded
+
+Score
+
+E1
+
+Route
+98
+20
+24
+23.5
+81 to 100. All customer sessions cross the public internet to the API gateway; no private path exists
+
+E2
+
+Endurance
+88
+20
+19
+81 to 100. Login and transaction history retained for ten years, the lower edge of the band
+
+E3
+
+Value
+95
+15
+14
+13.3
+81 to 100. About 4 crore customers and lakhs of sessions a day; the bank's most concentrated store of customer data
+
+E4
+
+Existing exposure
+96
+10
+81 to 100. n the public internet since the mid 2000s, about twenty years
+O
+
+E5
+
+E6
+
+pplication o cr ptograp
+41 to 60. L key exchange P1 and
+f
+
+y
+
+hy
+
+S
+
+(
+
+)
+
+58
+20
+19
+256 session tokens P2 ; no long term signatures
+
+RS
+
+(
+
+f
+
+h
+
+f
+
+3
+
+w
+
+k
+
+4
+
+11.
+
+0
+
+7.7
+
+SDK
+
+00
+
+20
+22
+vendors have dated roadmaps
+
+1.
+
+8
+
+9
+
+12.
+
+8
+
+y m
+
+3
+
+-
+
+HSM
+
+gilit
+60
+20
+18
+41 to 60. L 1. available at the gateway; pinning and token library hard coded in the app
+
+1 .
+
+et or o dependents
+95
+15
+1
+81 to 100. he channel includes the shared identity service used by six other channels
+
+16.1
+
+A
+
+y
+
+T
+
+M
+
+.6
+
+9
+
+ard are and e aterial
+55
+15
+1
+7.2
+41 to 60. P and pinning in software; token signing keys in
+s the vendor can update by firmware
+H
+
+OT
+
+M
+
+1
+
+00
+
+-
+
+2
+
+16.7
+
+-
+
+1
+
+AL)
+
+ontrol o t e ix
+58
+41 to 60. Application built in house; gateway and
+C
+
+Contribution
+(score × profile
+weight ÷ 100)
+
+-
+
+(
+
+M
+
+)
+
+m
+
+Exposure REVE
+1
+
+10
+
+ead ti e
+55
+15
+14
+41 to 60. hree year remediation completes in 2029, the planning year itself
+L
+
+T
+
+M
+
+Profile weight
+(paragraph
+2.3.5)
+
+-
+
+A
+
+T
+
+Standard
+weight
+
+N
+
+w
+
+k
+
+S
+
+3
+
+08
+
+-
+
+f
+
+7
+
+T
+
+5
+
+M
+
+6
+
+M
+
+o ernance o c ange
+5
+15
+61 to 80. About sixty integrations to regress; monthly release windows
+G
+
+v
+
+f
+
+h
+
+7
+
+External readiness
+41 to 60. ateway and
+G
+
+Re ediation
+m
+
+3
+
+SDK
+
+)
+
+.
+
+98
+
+50
+15
+1
+.5
+vendors at stage 2; multi year contracts give leverage; date not yet fixed
+7
+
+E
+
+(CHANG
+
+1
+
+8
+
+-
+
+1
+
+00
+
+1
+
+00
+
+65.1
+
+64
+
+Quantum Risk Assessment Framework
+
+Chapter 3 · Simple Quantum Risk Assessment (QRA-S)
+
+Ref
+
+Parameter
+
+Score
+
+S1
+
+Data and customers 95
+
+S2
+
+Amount at risk
+
+S3
+
+Band and reason recorded
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+81 to 100. The majority of customers, with a 20
+complete financial history
+
+18
+
+17.1
+
+58
+
+41 to 60. Retail transaction limits apply;
+loss recoverable within a quarter
+
+20
+
+18
+
+10.4
+
+Market and
+systemic role
+
+78
+
+61 to 80. Direct UPI and IMPS member
+through the bank's switch; NPCI controls
+would contain a failure
+
+20
+
+23
+
+17.9
+
+S4
+
+Accountability
+
+78
+
+61 to 80. RBI directions apply; significant
+personal data under the DPDP Act
+
+15
+
+14
+
+10.9
+
+S5
+
+Going concern
+
+98
+
+81 to 100. Withdrawal stops all digital
+banking; branches cannot absorb the
+volume
+
+10
+
+14
+
+13.7
+
+S6
+
+Enforceability
+
+92
+
+81 to 100. Carries customer payment
+instructions relied upon by customers and
+by NPCI
+
+15
+
+13
+
+12.0
+
+100
+
+100
+
+82.1
+
+Severity (DAMAGE)
+
+Standard
+weight
+
+65
+
+Quantum Risk Score
+
+78.3
+
+Exposure⁰·⁴ × Remediation⁰·² × Severity⁰·⁴
+Table 30: Calculation for the retail internet and mobile banking application (profile: digital-first, systemic, vendor-heavy)
+
+Quantum Risk Score = 81.9⁰·⁴ × 65.1⁰·² × 82.1⁰·⁴ = 78.3. The application is placed in Priority Category I. The full assessment record,
+with the reasons for each level, is in paragraph 4.1.
+
+81.9
+Exposure
+
+65.1
+
+82.1
+
+Remediation
+
+Severity
+
+Quantum Risk Score 78.3
+Category IV
+
+Category III
+
+Category II
+
+Category I
+
+Chapter FOUR
+
+Examples
+
+4.1
+ Retail internet and mobile banking
+
+4.2
+ Depository participant and electronic delivery instructions
+
+4.3
+ Life insurance policy administration
+
+4.4
+ Cooperative bank on a hosted core banking system
+
+4.5
+ ATM, POS and card estate
+
+4.6
+ Internet-facing application delivery controllers
+
+4.7
+ Partner API gateway
+
+4.8
+ Internal management information system
+
+4.9 Summary of Worked Examples
+
+04
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+66
+
+4.1 Retail internet and mobile banking
+A large private bank runs a mobile app and a browser channel for about 4 crore
+customers. Sessions terminate at an API gateway behind a web application firewall over
+TLS 1.2 and 1.3 with RSA or ECDHE key exchange; certificate pinning is compiled into
+the app; OTP and device binding run through a shared identity service that also serves
+the contact centre, the wallet and the corporate portal; session tokens are JWTs signed
+with RS256. Login and transaction history are retained for ten years. The channel has
+been on the public internet since the mid-2000s. Remediation of the gateway and app
+stack is estimated to take 3 years.
+Institution profile: digital-first, systemic, vendor-heavy. Current year 2026; planning year 2029.
+
+81.9
+Exposure
+
+65.1
+
+82.1
+
+Remediation
+
+Severity
+
+Quantum Risk Score 78.3
+Category IV
+
+Category III
+
+Category II
+
+Category I
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+67
+
+Ref
+
+Parameter
+
+Score
+
+Band and reason recorded
+
+Standard
+weight
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+E1
+
+Route
+
+98
+
+81 to 100. All customer sessions cross the
+public internet to the API gateway; no
+private path exists
+
+20
+
+24
+
+23.5
+
+E2
+
+Endurance
+
+88
+
+81 to 100. Login and transaction history
+retained for ten years, the lower edge of
+the band
+
+20
+
+19
+
+16.7
+
+E3
+
+Value
+
+95
+
+81 to 100. About 4 crore customers and
+lakhs of sessions a day; the bank's most
+concentrated store of customer data
+
+15
+
+14
+
+13.3
+
+E4
+
+Existing exposure
+
+96
+
+81 to 100. On the public internet since the
+mid-2000s, about twenty years
+
+10
+
+10
+
+9.6
+
+E5
+
+Application of
+cryptography
+
+58
+
+41 to 60. TLS key exchange (P1) and RS256 20
+session tokens (P2); no long-term
+signatures
+
+19
+
+11.0
+
+E6
+
+Lead time
+
+55
+
+41 to 60. Three-year remediation
+15
+completes in 2029, the planning year itself
+
+14
+
+7.7
+
+100
+
+100
+
+81.9
+
+Exposure (REVEAL)
+
+M1
+
+Control of the fix
+
+58
+
+41 to 60. Application built in-house;
+gateway and SDK vendors have dated
+roadmaps
+
+20
+
+22
+
+12.8
+
+M2
+
+Hardware and key
+material
+
+55
+
+41 to 60. OTP and pinning in software;
+token-signing keys in HSMs the vendor
+can update by firmware
+
+15
+
+13
+
+7.2
+
+M3
+
+Agility
+
+60
+
+41 to 60. TLS 1.3 available at the gateway; 20
+pinning and token library hard-coded in the
+app
+
+18
+
+10.8
+
+M4
+
+Network of
+
+95
+
+81 to 100. The channel includes the shared 15
+identity service used by six other channels
+
+17
+
+16.1
+
+Governance of
+
+75
+
+61 to 80. About sixty integrations to
+regress; monthly release windows
+
+15
+
+13
+
+9.8
+
+External readiness
+
+50
+
+41 to 60. Gateway and SDK vendors at
+stage 2; multi-year contracts give
+leverage; date not yet fixed
+
+15
+
+17
+
+8.5
+
+100
+
+100
+
+65.1
+
+M5
+M6
+
+dependents
+change
+
+Remediation (CHANGE)
+
+Quantum Risk Assessment Framework
+
+Ref
+
+Parameter
+
+S1
+
+Chapter 4 · Examples
+
+Score
+
+68
+
+Band and reason recorded
+
+Standard
+weight
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+Data and customers 95
+
+81 to 100. Majority of customers, with
+complete financial history
+
+20
+
+18
+
+17.1
+
+S2
+
+Amount at risk
+
+58
+
+41 to 60. Retail transaction limits apply;
+loss recoverable within a quarter
+
+20
+
+18
+
+10.4
+
+S3
+
+Market and
+systemic role
+
+78
+
+61 to 80. Direct UPI and IMPS member
+through the bank's switch; NPCI controls
+would contain a failure
+
+20
+
+23
+
+17.9
+
+S4
+
+Accountability
+
+78
+
+61 to 80. RBI directions apply; significant
+personal data under the DPDP Act
+
+15
+
+14
+
+10.9
+
+S5
+
+Going concern
+
+98
+
+81 to 100. Withdrawal stops all digital
+banking; branches cannot absorb the
+volume
+
+10
+
+14
+
+13.7
+
+S6
+
+Enforceability
+
+92
+
+81 to 100. Carries customer payment
+instructions relied upon by customers and
+by NPCI
+
+15
+
+13
+
+12.0
+
+100
+
+100
+
+82.1
+
+Severity (DAMAGE)
+Quantum Risk Score
+Exposure⁰·⁴ × Remediation⁰·² × Severity⁰·⁴
+Table 31: Example: QRA of retail banking application
+
+Factor scores:
+Exposure 81.9
+
+Remediation 65.1
+Severity 82.1.
+Quantum Risk Score: 81.9⁰·⁴ × 65.1⁰·² × 82.1⁰·⁴ = 78.3. The score falls in the Category I range (78.0 to 100).
+
+Overrides & Boundaries: No override or boundary rule applies.
+The application is placed in Priority Category I.
+
+78.3
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+69
+
+4.2 Depository participant and electronic delivery
+instructions
+A depository participant within a digital-first broking group service about 25 lakh
+demat accounts. Clients submit delivery instructions through its mobile application
+and website; the participant signs each instruction under the depository's scheme with
+keys held in hardware security modules and forwards it over a leased line. Holding
+statements remain sensitive for as long as the holdings exist. The depository's
+specification governs any change to the signature scheme, and remediation is
+estimated at five years.
+Institution profile: digital-first, long-life, signature. Current year 2026; planning year 2029.
+
+86.3
+Exposure
+
+75.2
+
+77.6
+
+Remediation
+
+Severity
+
+Quantum Risk Score 80.5
+Category IV
+
+Category III
+
+Category II
+
+Category I
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+Ref
+
+Parameter
+
+Score
+
+Band and reason recorded
+
+E1
+
+Route
+
+85
+
+E2
+
+Endurance
+
+E3
+
+70
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+81 to 100. Clients submit instructions over 20
+the public internet; the depository link runs
+on a leased line
+
+21
+
+17.9
+
+98
+
+81 to 100. Holding records remain sensitive
+for as long as the holdings exist
+
+20
+
+21
+
+20.6
+
+Value
+
+76
+
+61 to 80. About 25 lakh demat accounts;
+high value, though the depository holds
+the master record
+
+15
+
+13
+
+9.9
+
+E4
+
+Existing exposure
+
+78
+
+61 to 80. Internet channels live since 2016,
+about ten years
+
+10
+
+12
+
+9.4
+
+E5
+
+Application of
+cryptography
+
+94
+
+81 to 100. Delivery instructions signed for
+non-repudiation (P4)
+
+20
+
+21
+
+19.7
+
+E6
+
+Lead time
+
+74
+
+61 to 80. Five-year remediation completes
+in 2031, two years after the planning year
+
+15
+
+12
+
+8.9
+
+100
+
+100
+
+86.3
+
+Exposure (REVEAL)
+
+Standard
+weight
+
+M1
+
+Control of the fix
+
+95
+
+81 to 100. The depository's specification
+governs the signature scheme
+
+20
+
+20
+
+19.0
+
+M2
+
+Hardware and key
+material
+
+78
+
+61 to 80. Signing keys in HSMs awaiting re- 15
+certified firmware
+
+15
+
+11.7
+
+M3
+
+Agility
+
+72
+
+61 to 80. Signature format fixed in the
+depository's message specification
+
+20
+
+20
+
+14.4
+
+M4
+
+Network of
+dependents
+
+55
+
+41 to 60. About fifteen back-office
+systems consume the instructions
+
+15
+
+15
+
+8.2
+
+M5
+
+Governance of
+change
+
+76
+
+61 to 80. Depository certification and halfyearly windows before any change
+
+15
+
+15
+
+11.4
+
+M6
+
+External readiness
+
+70
+
+61 to 80. Back-office vendor at stage 2
+without leverage
+
+15
+
+15
+
+10.5
+
+100
+
+100
+
+75.2
+
+Remediation (CHANGE)
+
+Quantum Risk Assessment Framework
+
+Ref
+
+Parameter
+
+S1
+
+Chapter 4 · Examples
+
+Score
+
+71
+
+Band and reason recorded
+
+Standard
+weight
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+Data and customers 78
+
+61 to 80. Majority of clients; standard
+personal and financial data
+
+20
+
+18
+
+14.0
+
+S2
+
+Amount at risk
+
+75
+
+61 to 80. Forged transfers of securities;
+high value, recoverable within a year
+
+20
+
+18
+
+13.5
+
+S3
+
+Market and
+systemic role
+
+78
+
+61 to 80. Participant of the depository; the
+depository's controls would contain a
+failure
+
+20
+
+18
+
+14.0
+
+S4
+
+Accountability
+
+76
+
+61 to 80. SEBI directions and significant
+personal data under the DPDP Act
+
+15
+
+14
+
+10.6
+
+S5
+
+Going concern
+
+58
+
+41 to 60. Branch processing of physical
+
+10
+
+14
+
+8.1
+
+S6
+
+Enforceability
+
+96
+
+81 to 100. Delivery instructions relied upon
+by the depository, clients and courts
+
+15
+
+18
+
+17.3
+
+100
+
+100
+
+77.6
+
+instructions available, with service
+degraded
+
+Severity (DAMAGE)
+Quantum Risk Score
+
+80.5
+
+Exposure⁰·⁴ × Remediation⁰·² × Severity⁰·⁴
+Table 32: Example: Depository participant and electronic delivery instructions
+
+Factor scores: Exposure 86.3, Remediation 75.2, Severity 77.6. Quantum Risk Score = 86.3⁰·⁴ × 75.2⁰·² × 77.6⁰·⁴ = 80.5. The
+score falls in the Category I range (78.0 to 100). Indicators set: HNDL, TNFL. No override or boundary rule applies. The
+application is placed in Priority Category I.
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+72
+
+4.3 Life insurance policy administration
+A life insurer administers about 60 lakh policies with terms of up to forty years on a
+vendor-supplied policy administration system. It issues electronic policies with digital
+signatures, holds proposal forms that include health information, and serves agents and
+customers through portals on the public internet. Remediation is estimated at four
+years.
+Institution profile: long-life, vendor-heavy, signature. Current year 2026; planning year 2029.
+
+82.5
+Exposure
+
+62.8
+Remediation
+
+68.1
+Severity
+
+Quantum Risk Score 72.3
+Category IV
+
+Category III
+
+Category II
+
+Category I
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+Ref
+
+Parameter
+
+Score
+
+Band and reason recorded
+
+E1
+
+Route
+
+80
+
+E2
+
+Endurance
+
+E3
+
+73
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+61 to 80. Agent and customer portals cross 20
+the public internet; policy administration
+stays internal
+
+17
+
+13.6
+
+100
+
+81 to 100. Policy terms of up to forty years; 20
+records kept for the term and beyond
+
+22
+
+22.0
+
+Value
+
+55
+
+41 to 60. About 60 lakh policies, a
+15
+segment of the insurer's business by value
+
+13
+
+7.2
+
+E4
+
+Existing exposure
+
+78
+
+61 to 80. Portals on the public internet
+since 2012
+
+10
+
+13
+
+10.1
+
+E5
+
+Application of
+cryptography
+
+92
+
+81 to 100. Electronic policies signed for
+non-repudiation (P4); data at rest
+encrypted (P3)
+
+20
+
+22
+
+20.2
+
+E6
+
+Lead time
+
+72
+
+61 to 80. Four-year remediation completes
+in 2030, one year after the planning year
+
+15
+
+13
+
+9.4
+
+100
+
+100
+
+82.5
+
+Exposure (REVEAL)
+
+Standard
+weight
+
+M1
+
+Control of the fix
+
+74
+
+61 to 80. Vendor-supplied system with no
+dated roadmap
+
+20
+
+23
+
+17.0
+
+M2
+
+Hardware and key
+material
+
+35
+
+21 to 40. Keys in HSMs changeable by
+policy without new firmware
+
+15
+
+14
+
+4.9
+
+M3
+
+Agility
+
+70
+
+61 to 80. Signature algorithm fixed in the
+policy document format
+
+20
+
+18
+
+12.6
+
+M4
+
+Network of
+dependents
+
+52
+
+41 to 60. Claims, agent portal and
+reinsurance feeds depend on it
+
+15
+
+14
+
+7.3
+
+M5
+
+Governance of
+change
+
+56
+
+41 to 60. About thirty integrations;
+quarterly windows
+
+15
+
+13
+
+7.3
+
+M6
+
+External readiness
+
+76
+
+61 to 80. Vendor at stage 1, with leverage at 15
+renewal in 2027
+
+18
+
+13.7
+
+Remediation (CHANGE)
+
+100
+
+100
+
+62.8
+
+Quantum Risk Assessment Framework
+
+Ref
+
+Parameter
+
+S1
+
+Chapter 4 · Examples
+
+Score
+
+74
+
+Band and reason recorded
+
+Standard
+weight
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+Data and customers 96
+
+81 to 100. Proposal forms hold health data
+
+20
+
+19
+
+18.2
+
+S2
+
+Amount at risk
+
+52
+
+41 to 60. Retail premiums and claims
+within limits
+
+20
+
+19
+
+9.9
+
+S3
+
+Market and
+systemic role
+
+32
+
+21 to 40. Shared within one line of business 20
+
+19
+
+6.1
+
+S4
+
+Accountability
+
+76
+
+61 to 80. IRDAI directions and significant
+personal data under the DPDP Act
+
+15
+
+14
+
+10.6
+
+S5
+
+Going concern
+
+54
+
+41 to 60. Manual issuance possible, with
+service degraded beyond targets
+
+10
+
+10
+
+5.4
+
+S6
+
+Enforceability
+
+94
+
+81 to 100. Policies relied upon by
+policyholders, nominees and courts
+
+15
+
+19
+
+17.9
+
+100
+
+100
+
+68.1
+
+Severity (DAMAGE)
+
+Quantum Risk Score
+Exposure⁰·⁴ × Remediation⁰·² × Severity⁰·⁴
+
+72.3
+
+Table 33: Example: Life insurance policy administration
+
+Factor scores: Exposure 82.5, Remediation 62.8, Severity 68.1. Quantum Risk Score = 82.5⁰·⁴ × 62.8⁰·² × 68.1⁰·⁴ = 72.3. The
+score falls in the Category II range (45.0 to below 78). Indicators set: HNDL, TNFL. No override or boundary rule applies. The
+application is placed in Priority Category II.
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+75
+
+4.4 Cooperative bank on a hosted core banking
+system
+A district cooperative bank with about 8 lakh customers runs on a core banking
+system hosted by a service provider. Its sixty branches reach the hosted core over the
+public internet through VPN tunnels. The provider has made no statement on quantum
+resiliency, and the bank cannot verify the provider's cryptography. Remediation is
+estimated at six years.
+Institution profile: vendor-heavy, small. Current year 2026; planning year 2029.
+
+85.8
+Exposure
+
+74.2
+Remediation
+
+73.7
+Severity
+
+Quantum Risk Score 78.4
+Category IV
+
+Category III
+
+Category II
+
+Category I
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+76
+
+Ref
+
+Parameter
+
+Score
+
+Band and reason recorded
+
+Standard
+weight
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+E1
+
+Route
+
+95
+
+81 to 100. Branches reach the hosted core
+over the public internet
+
+20
+
+20
+
+19.0
+
+E2
+
+Endurance
+
+92
+
+81 to 100. Account and loan records
+retained beyond ten years
+
+20
+
+20
+
+18.4
+
+E3
+
+Value
+
+95
+
+81 to 100. The bank's single, most
+concentrated store of customer and
+transaction data
+
+15
+
+15
+
+14.2
+
+E4
+
+Existing exposure
+
+78
+
+61 to 80. Hosted arrangement in place
+since 2015
+
+10
+
+10
+
+7.8
+
+E5
+
+Application of
+cryptography
+
+58
+
+41 to 60. TLS and VPN key exchange (P1)
+
+20
+
+20
+
+11.6
+
+E6
+
+Lead time
+
+98
+
+81 to 100. Six-year remediation completes
+in 2032, three years after the planning
+year
+
+15
+
+15
+
+14.7
+
+100
+
+100
+
+85.8
+
+Exposure (REVEAL)
+
+M1
+
+Control of the fix
+
+78
+
+61 to 80. Provider-supplied, with no dated
+
+20
+
+25
+
+19.5
+
+M2
+
+Hardware and key
+material
+
+38
+
+21 to 40. Keys in provider HSMs
+changeable by policy
+
+15
+
+13
+
+4.9
+
+M3
+
+Agility
+
+72
+
+61 to 80. Algorithms fixed in maintained
+provider software
+
+20
+
+17
+
+12.2
+
+M4
+
+Network of
+dependents
+
+80
+
+61 to 80. Every line of business depends on 15
+
+12
+
+9.6
+
+M5
+
+Governance of
+change
+
+58
+
+41 to 60. About twenty-five integrations;
+quarterly windows
+
+15
+
+12
+
+7.0
+
+M6
+
+External readiness
+
+100
+
+81 to 100. Provider at stage 0; the bank
+has no leverage and cannot verify the
+provider's cryptography
+
+15
+
+21
+
+21.0
+
+100
+
+100
+
+74.2
+
+Remediation (CHANGE)
+
+roadmap
+
+the core
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+Ref
+
+Parameter
+
+Score
+
+S1
+
+Data and customers 95
+
+S2
+
+Amount at risk
+
+S3
+
+Band and reason recorded
+
+77
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+81 to 100. Complete financial history of the 20
+customer base
+
+20
+
+19.0
+
+75
+
+61 to 80. High-value retail and agricultural
+loan flows
+
+20
+
+20
+
+15.0
+
+Market and
+systemic role
+
+55
+
+41 to 60. Reaches payment rails through a
+sponsor bank
+
+20
+
+20
+
+11.0
+
+S4
+
+Accountability
+
+70
+
+61 to 80. RBI directions apply; a breach
+would require notification of affected
+customers under the DPDP Act
+
+15
+
+15
+
+10.5
+
+S5
+
+Going concern
+
+100
+
+81 to 100. The core is the sole channel; no
+fallback
+
+10
+
+10
+
+10.0
+
+S6
+
+Enforceability
+
+55
+
+41 to 60. Approvals and authorisations
+relied upon within the bank
+
+15
+
+15
+
+8.2
+
+100
+
+100
+
+73.7
+
+Severity (DAMAGE)
+Quantum Risk Score
+
+Standard
+weight
+
+78.43
+
+Exposure⁰·⁴ × Remediation⁰·² × Severity⁰·⁴
+Table 34: Example: Cooperative bank on a hosted core banking system
+
+Factor scores: Exposure 85.8, Remediation 74.2, Severity 73.7. Quantum Risk Score = 85.8⁰·⁴ × 74.2⁰·² × 73.7⁰·⁴ = 78.4. The
+score falls in the Category I range (78.0 to 100). Indicators set: HNDL. The Harvest exposure override sets a minimum of
+Category II and does not change the category. The application is placed in Priority Category I.
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+78
+
+4.5 ATM, POS and card estate
+A large bank issues about 3 crore cards with five-year validity, operates about 12,000
+ATMs and acquires on about 3 lakh point-of-sale terminals. Public-key cryptography is
+used in remote key loading to ATMs and terminals, in offline data authentication on
+the chip and in TLS between devices and the switch; PIN translation and authorisation
+cryptograms are symmetric and outside scope. The reissuance cycle bounds
+remediation, estimated at six years.
+Institution profile: digital-first, systemic, vendor-heavy, hardware. Current year 2026; planning year 2029.
+
+74.4
+Exposure
+
+85.5
+Remediation
+
+73.3
+Severity
+
+Quantum Risk Score 76
+Category IV
+
+Category III
+
+Category II
+
+Category I
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+Ref
+
+Parameter
+
+Score
+
+Band and reason recorded
+
+E1
+
+Route
+
+74
+
+E2
+
+Endurance
+
+E3
+
+79
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+61 to 80. Card scheme and partner
+20
+networks, with some segments over public
+networks
+
+24
+
+17.8
+
+55
+
+41 to 60. Card keys valid five years;
+transaction records kept four to seven
+years
+
+20
+
+19
+
+10.4
+
+Value
+
+76
+
+61 to 80. High volume across 3 crore cards; 15
+not the bank's most concentrated store
+
+14
+
+10.6
+
+E4
+
+Existing exposure
+
+78
+
+61 to 80. Partner networks for more than
+ten years
+
+10
+
+10
+
+7.8
+
+E5
+
+Application of
+cryptography
+
+76
+
+61 to 80. Remote key loading to ATMs and
+terminals (P7); TLS to the switch (P1)
+
+20
+
+19
+
+14.4
+
+E6
+
+Lead time
+
+95
+
+81 to 100. Reissuance bounds remediation
+to 2032, three years after the planning
+year
+
+15
+
+14
+
+13.3
+
+100
+
+100
+
+74.4
+
+Exposure (REVEAL)
+
+Standard
+weight
+
+M1
+
+Control of the fix
+
+96
+
+81 to 100. Card scheme specifications
+govern the change
+
+20
+
+20
+
+19.2
+
+M2
+
+Hardware and key
+material
+
+98
+
+81 to 100. Cryptography on cards, ATMs
+and terminals in the field
+
+15
+
+20
+
+19.6
+
+M3
+
+Agility
+
+95
+
+81 to 100. Algorithms fixed by external
+specification
+
+20
+
+16
+
+15.2
+
+M4
+
+Network of
+dependents
+
+56
+
+41 to 60. Switch, fraud engine and
+settlement depend on it
+
+15
+
+16
+
+9.0
+
+M5
+
+Governance of
+change
+
+92
+
+81 to 100. Scheme recertification of cards
+and terminals required
+
+15
+
+12
+
+11.0
+
+M6
+
+External readiness
+
+72
+
+61 to 80. Terminal vendors at stage 1, with
+leverage
+
+15
+
+16
+
+11.5
+
+100
+
+100
+
+85.5
+
+Remediation (CHANGE)
+
+Quantum Risk Assessment Framework
+
+Ref
+
+Parameter
+
+S1
+
+Chapter 4 · Examples
+
+Score
+
+80
+
+Band and reason recorded
+
+Standard
+weight
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+Data and customers 58
+
+41 to 60. Cardholder segment; standard
+personal and financial data
+
+20
+
+18
+
+10.4
+
+S2
+
+Amount at risk
+
+95
+
+81 to 100. Card issuance; a week of forged
+authorisations would be material
+
+20
+
+18
+
+17.1
+
+S3
+
+Market and
+systemic role
+
+78
+
+61 to 80. Member of the card networks;
+scheme controls would contain a failure
+
+20
+
+23
+
+17.9
+
+S4
+
+Accountability
+
+76
+
+61 to 80. Sector directions and significant
+personal data
+
+15
+
+14
+
+10.6
+
+S5
+
+Going concern
+
+52
+
+41 to 60. UPI and other channels absorb
+transactions, with service degraded
+
+10
+
+14
+
+7.3
+
+S6
+
+Enforceability
+
+76
+
+61 to 80. Authorisations relied upon by
+counterparties under scheme rules
+
+15
+
+13
+
+9.9
+
+100
+
+100
+
+73.3
+
+Severity (DAMAGE)
+Quantum Risk Score
+
+76.0
+
+Exposure⁰·⁴ × Remediation⁰·² × Severity⁰·⁴
+Table 35: Example: ATM, POS and card estate
+
+Factor scores: Exposure 74.4, Remediation 85.5, Severity 73.3. Quantum Risk Score = 74.4⁰·⁴ × 85.5⁰·² × 73.3⁰·⁴ = 76.0. The
+score falls in the Category II range (45.0 to 77.9). Indicators set: Fleet. The score lies within two points below the Category I
+threshold of 78.0 and an indicator is set, so the boundary rule applies. The application is placed in Priority Category I.
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+81
+
+4.6 Internet-facing application delivery controllers
+A large private bank terminates all customer TLS for its internet and mobile channels
+on a pair of application delivery controllers at the perimeter. This perimeter transport
+layer is assessed as a unit in its own right. The current firmware supports hybrid key
+exchange, enabled by configuration after a test already completed in the bank's
+environment. Remediation is estimated at six months.
+Institution profile: digital-first, systemic, vendor-heavy. Current year 2026; planning year 2029.
+
+78.6
+Exposure
+
+19.4
+
+Remediation
+
+79.4
+Severity
+
+Quantum Risk Score 59.7
+Category IV
+
+Category III
+
+Category II
+
+Category I
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+82
+
+Ref
+
+Parameter
+
+Score
+
+Band and reason recorded
+
+Standard
+weight
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+E1
+
+Route
+
+98
+
+81 to 100. Terminates every customer TLS
+session from the public internet
+
+20
+
+24
+
+23.5
+
+E2
+
+Endurance
+
+88
+
+81 to 100. Sessions carry data retained for
+ten years
+
+20
+
+19
+
+16.7
+
+E3
+
+Value
+
+95
+
+81 to 100. Every digital customer session
+passes through it
+
+15
+
+14
+
+13.3
+
+E4
+
+Existing exposure
+
+96
+
+81 to 100. Perimeter on the public internet
+for about twenty years
+
+10
+
+10
+
+9.6
+
+E5
+
+Application of
+cryptography
+
+58
+
+41 to 60. TLS key exchange (P1) only
+
+20
+
+19
+
+11.0
+
+E6
+
+Lead time
+
+32
+
+21 to 40. Six-month change completes in
+2027, two years before the planning year
+
+15
+
+14
+
+4.5
+
+100
+
+100
+
+78.6
+
+Exposure (REVEAL)
+M1
+
+Control of the fix
+
+15
+
+1 to 20. Vendor delivers hybrid support in
+20
+current firmware; enabled by configuration
+
+22
+
+3.3
+
+M2
+
+Hardware and key
+material
+
+32
+
+21 to 40. Keys in modules changeable by
+policy without new firmware
+
+15
+
+13
+
+4.2
+
+M3
+
+Agility
+
+12
+
+1 to 20. Algorithms selected by policy;
+hybrid option tested end to end
+
+20
+
+18
+
+2.2
+
+M4
+
+Network of
+dependents
+
+35
+
+21 to 40. Two channels sit behind it
+
+15
+
+17
+
+6.0
+
+M5
+
+Governance of
+change
+
+10
+
+1 to 20. Standalone change in a monthly
+window
+
+15
+
+13
+
+1.3
+
+M6
+
+External readiness
+
+15
+
+1 to 20. Vendor at stage 3; verified by test
+in the bank's environment
+
+15
+
+17
+
+2.5
+
+100
+
+100
+
+19.4
+
+Remediation (CHANGE)
+
+Quantum Risk Assessment Framework
+
+Ref
+
+Parameter
+
+S1
+
+Chapter 4 · Examples
+
+Score
+
+83
+
+Band and reason recorded
+
+Standard
+weight
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+Data and customers 80
+
+61 to 80. Majority of customers; standard
+personal and financial data in transit
+
+20
+
+18
+
+14.4
+
+S2
+
+Amount at risk
+
+58
+
+41 to 60. Retail transaction limits apply
+
+20
+
+18
+
+10.4
+
+S3
+
+Market and
+systemic role
+
+78
+
+61 to 80. Fronts channels connected to UPI 20
+and IMPS
+
+23
+
+17.9
+
+S4
+
+Accountability
+
+78
+
+61 to 80. Sector directions and significant
+personal data
+
+15
+
+14
+
+10.9
+
+S5
+
+Going concern
+
+98
+
+81 to 100. Withdrawal stops every digital
+channel; no fallback
+
+10
+
+14
+
+13.7
+
+S6
+
+Enforceability
+
+92
+
+81 to 100. Carries customer payment
+instructions relied upon by customers and
+NPCI
+
+15
+
+13
+
+12.0
+
+100
+
+100
+
+79.4
+
+Severity (DAMAGE)
+Quantum Risk Score
+
+59.7
+
+Exposure⁰·⁴ × Remediation⁰·² × Severity⁰·⁴
+Table 36: Example: Internet-facing application delivery controllers
+
+Factor scores: Exposure 78.6, Remediation 19.4, Severity 79.4. Quantum Risk Score = 78.6⁰·⁴ × 19.4⁰·² × 79.4⁰·⁴ = 59.7. The
+score falls in the Category II range (45.0 to 77.9). Indicators set: HNDL. No override or boundary rule applies. The application
+is placed in Priority Category II. Exposure and Severity are each 75 or above and Remediation is 19.4, so the application
+qualifies as a quick win under paragraph 2.4 and may be remediated first.
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+84
+
+4.7 Partner API gateway
+A large private bank exposes application programming interfaces to about two
+hundred fintech, aggregator and co-lending partners through a gateway. Partners
+authenticate with certificates and signed requests, initiate payments and receive
+customer data. Partners hold their own keys and run their own stacks, and the bank
+cannot inspect their cryptography or key custody. Remediation of the bank's side is
+estimated at three years.
+Institution profile: digital-first, systemic, vendor-heavy. Current year 2026; planning year 2029.
+
+80.5
+Exposure
+
+67.3
+Remediation
+
+70.1
+Severity
+
+Quantum Risk Score 73.5
+Category IV
+
+Category III
+
+Category II
+
+Category I
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+85
+
+Ref
+
+Parameter
+
+Score
+
+Band and reason recorded
+
+Standard
+weight
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+E1
+
+Route
+
+95
+
+81 to 100. About two hundred partners
+connect over the public internet
+
+20
+
+24
+
+22.8
+
+E2
+
+Endurance
+
+78
+
+61 to 80. Shared customer data retained
+for up to eight years
+
+20
+
+19
+
+14.8
+
+E3
+
+Value
+
+78
+
+61 to 80. High volume of customer and
+payment data
+
+15
+
+14
+
+10.9
+
+E4
+
+Existing exposure
+
+72
+
+61 to 80. Partner APIs on the public
+internet since 2019
+
+10
+
+10
+
+7.2
+
+E5
+
+Application of
+cryptography
+
+90
+
+81 to 100. Signed partner requests (P4) and 20
+TLS key exchange (P1)
+
+19
+
+17.1
+
+E6
+
+Lead time
+
+55
+
+41 to 60. Three-year remediation
+completes in 2029, the planning year
+
+15
+
+14
+
+7.7
+
+100
+
+100
+
+80.5
+
+Exposure (REVEAL)
+
+M1
+
+Control of the fix
+
+78
+
+61 to 80. Each partner controls its own side 20
+of the interface
+
+22
+
+17.2
+
+M2
+
+Hardware and key
+material
+
+32
+
+21 to 40. Gateway keys in modules
+changeable by policy
+
+15
+
+13
+
+4.2
+
+M3
+
+Agility
+
+56
+
+41 to 60. Algorithms fixed in maintained
+gateway software
+
+20
+
+18
+
+10.1
+
+M4
+
+Network of
+dependents
+
+74
+
+61 to 80. Lending, payments and deposits
+depend on the gateway
+
+15
+
+17
+
+12.6
+
+M5
+
+Governance of
+change
+
+54
+
+41 to 60. Several integrations per partner;
+
+15
+
+13
+
+7.0
+
+M6
+
+External readiness
+
+96
+
+81 to 100. Partners carry payment
+instructions and customer data; their
+cryptography and key custody cannot be
+verified
+
+15
+
+17
+
+16.3
+
+100
+
+100
+
+67.3
+
+Remediation (CHANGE)
+
+quarterly windows
+
+Quantum Risk Assessment Framework
+
+Ref
+
+Parameter
+
+S1
+
+Chapter 4 · Examples
+
+Score
+
+86
+
+Band and reason recorded
+
+Standard
+weight
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+Data and customers 78
+
+61 to 80. Majority of customers; standard
+personal and financial data
+
+20
+
+18
+
+14.0
+
+S2
+
+Amount at risk
+
+76
+
+61 to 80. Payment initiation for high-value
+retail and corporate flows
+
+20
+
+18
+
+13.7
+
+S3
+
+Market and
+systemic role
+
+52
+
+41 to 60. Shared across the institution
+
+20
+
+23
+
+12.0
+
+S4
+
+Accountability
+
+76
+
+61 to 80. Sector directions and significant
+personal data
+
+15
+
+14
+
+10.6
+
+S5
+
+Going concern
+
+56
+
+41 to 60. Partners can fall back to branch
+and portal channels, with service
+degraded
+
+10
+
+14
+
+7.8
+
+S6
+
+Enforceability
+
+92
+
+81 to 100. Signed partner instructions
+relied upon by customers
+
+15
+
+13
+
+12.0
+
+100
+
+100
+
+70.1
+
+Severity (DAMAGE)
+Quantum Risk Score
+
+73.5
+
+Exposure⁰·⁴ × Remediation⁰·² × Severity⁰·⁴
+Table 37: Example: Partner API gateway
+
+Factor scores: Exposure 80.5, Remediation 67.3, Severity 70.1. Quantum Risk Score = 80.5⁰·⁴ × 67.3⁰·² × 70.1⁰·⁴ = 73.5. The
+score falls in the Category II range (45.0 to 77.9). Indicators set: none. No override or boundary rule applies. The application
+is placed in Priority Category II.
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+87
+
+4.8 Internal management information system
+Internal dashboards aggregate branch performance within the data centre and are
+accessed by staff through internal authentication. The data loses sensitivity within
+about a year, and remediation is estimated at one year.
+Institution profile: systemic, vendor-heavy. Current year 2026; planning year 2029.
+
+18.9
+Exposure
+
+19.6
+
+Remediation
+
+7.3
+Severity
+
+Quantum Risk Score 13
+Category IV
+
+Category III
+
+Category II
+
+Category I
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+88
+
+Ref
+
+Parameter
+
+Score
+
+Band and reason recorded
+
+Standard
+weight
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+E1
+
+Route
+
+10
+
+1 to 20. Internal data-centre network only
+
+20
+
+20
+
+2.0
+
+E2
+
+Endurance
+
+15
+
+1 to 20. Data loses sensitivity within about
+a year
+
+20
+
+20
+
+3.0
+
+E3
+
+Value
+
+12
+
+1 to 20. Aggregated branch metrics; low
+value
+
+15
+
+15
+
+1.8
+
+E4
+
+Existing exposure
+
+8
+
+1 to 20. Internal path
+
+10
+
+10
+
+0.8
+
+E5
+
+Application of
+cryptography
+
+30
+
+21 to 40. Staff authentication only (P2)
+
+20
+
+20
+
+6.0
+
+E6
+
+Lead time
+
+35
+
+21 to 40. One-year change completes in
+2027, two years before the planning year
+
+15
+
+15
+
+5.2
+
+100
+
+100
+
+18.9
+
+Exposure (REVEAL)
+
+M1
+
+Control of the fix
+
+30
+
+21 to 40. Built in-house on maintained
+platforms
+
+20
+
+22
+
+6.6
+
+M2
+
+Hardware and key
+material
+
+10
+
+1 to 20. Software only
+
+15
+
+13
+
+1.3
+
+M3
+
+Agility
+
+28
+
+21 to 40. Algorithms set by policy; hybrid
+option not yet tested
+
+20
+
+18
+
+5.0
+
+M4
+
+Network of
+dependents
+
+5
+
+1 to 20. No dependent systems
+
+15
+
+17
+
+0.8
+
+M5
+
+Governance of
+change
+
+12
+
+1 to 20. Two integrations; monthly releases 15
+
+13
+
+1.6
+
+M6
+
+External readiness
+
+25
+
+21 to 40. Library vendor at stage 2 with a
+dated roadmap
+
+15
+
+17
+
+4.2
+
+100
+
+100
+
+19.6
+
+Remediation (CHANGE)
+
+Quantum Risk Assessment Framework
+
+Ref
+
+Parameter
+
+S1
+
+Chapter 4 · Examples
+
+Score
+
+89
+
+Band and reason recorded
+
+Standard
+weight
+
+Profile
+weight
+(paragraph
+2.3.5)
+
+Contribution
+(score ×
+profile
+weight ÷ 100)
+
+Data and customers 10
+
+1 to 20. Internal users; no personal data
+
+20
+
+19
+
+1.9
+
+S2
+
+Amount at risk
+
+5
+
+1 to 20. No movement of funds
+
+20
+
+19
+
+0.9
+
+S3
+
+Market and
+systemic role
+
+8
+
+1 to 20. Standalone
+
+20
+
+24
+
+1.9
+
+S4
+
+Accountability
+
+6
+
+1 to 20. No external reliance
+
+15
+
+14
+
+0.8
+
+S5
+
+Going concern
+
+10
+
+1 to 20. Non-essential; withdrawal has no
+effect on service
+
+10
+
+10
+
+1.0
+
+S6
+
+Enforceability
+
+5
+
+1 to 20. No signatures
+
+15
+
+14
+
+0.7
+
+100
+
+100
+
+7.3
+
+Severity (DAMAGE)
+Quantum Risk Score
+
+13.0
+
+Exposure⁰·⁴ × Remediation⁰·² × Severity⁰·⁴
+Table 38: Example: Internal management information system
+
+Factor scores: Exposure 18.9, Remediation 19.6, Severity 7.3. Quantum Risk Score = 18.9⁰·⁴ × 19.6⁰·² × 7.3⁰·⁴ = 13.0. The
+timing gate applies first: the current year (2026), plus one year to remediate, plus about one year of endurance, ends in
+2028, before the planning year. The application is placed in Priority Category IV.
+
+Quantum Risk Assessment Framework
+
+Chapter 4 · Examples
+
+90
+
+4.9 Summary of Worked Examples
+The eight worked examples cover a retail channel, a depository participant, an insurer,
+a hosted cooperative bank, an ATM and point-of-sale estate, a perimeter transport
+layer, a partner interface and an internal system. All are computed with the planning
+year at 2029, the weights derived from each institution's profile and the weighted
+geometric mean in paragraph 3.5.
+4.3 72.3
+4.7 73.5
+4.5 76.0
+4.1 78.3
+4.4 78.4
+4.2 80.5
+4.8 13.0
+Category IV
+1
+
+4.6 59.7
+Category III
+
+Category II
+
+20
+
+Example
+
+Category I
+
+45
+
+100
+
+Remediation
+
+Severity
+
+Score
+
+Indicators
+
+Category
+
+Retail internet and mobile banking 81.9
+
+65.1
+
+82.1
+
+78.3
+
+HNDL
+
+I
+
+Depository participant and
+electronic delivery instructions
+
+86.3
+
+75.2
+
+77.6
+
+80.5
+
+HNDL, TNFL
+
+I
+
+Life insurance policy
+
+82.5
+
+62.8
+
+68.1
+
+72.3
+
+HNDL, TNFL
+
+II
+
+Cooperative bank on a hosted
+core banking system
+
+85.8
+
+74.2
+
+73.7
+
+78.4
+
+HNDL
+
+I (boundary rule)
+
+ATM, POS and card estate
+
+74.4
+
+85.5
+
+73.3
+
+76.0
+
+Fleet
+
+I (boundary rule)
+
+Internet-facing application
+delivery controllers
+
+78.6
+
+19.4
+
+79.4
+
+59.7
+
+HNDL
+
+II; quick win
+
+Partner API gateway
+
+80.5
+
+67.3
+
+70.1
+
+73.5
+
+None
+
+II
+
+Internal management information
+system
+
+18.9
+
+19.6
+
+7.3
+
+13.0
+
+None
+
+IV (timing gate)
+
+administration
+
+Table 39: Summary of worked examples
+
+Exposure
+
+78
+
+Chapter FIVE
+
+Challenges
+
+05
+
+Quantum Risk Assessment Framework
+
+Chapter 5 · Challenges
+
+91
+
+Challenges
+Actual quantum risk assessment and quantification would be inherently complex, as
+data shelf life varies across customer credit profiles, long-term deposits and loans, and
+long-term sovereign bonds. Grouping these dynamic values in a single score would be
+overwhelming. The statements in this chapter on standards, algorithm status, product
+availability, and certification reflect the position as of November 2026.
+01
+
+Multiplying crypto dependencies
+
+08
+
+Exponential decay of
+cryptographic shelf life
+
+02
+
+Interdependency trap
+
+09
+
+Crypto agility in a financial sector
+organisation
+
+03
+
+Latency and performance impact
+
+10
+
+Crypto agility of interdependent
+financial transaction
+
+04
+
+Real-time payment transaction
+
+11
+
+Challenges of middle boxes
+
+05
+
+End-to-end PQC implementation
+
+12
+
+Performance of Hardware Security
+Module
+
+06
+
+Hybrid mode complexity
+
+13
+
+Cost burden
+
+07
+
+Validation Lag
+
+14
+
+Consumer experience
+
+Quantum Risk Assessment Framework
+
+Chapter 5 · Challenges
+
+92
+
+Multiplying crypto
+dependencies
+
+Consultations indicate that organisations discover several times
+more cryptographic dependencies than they initially estimated.
+Secondly, dependencies dynamically mutate over the period of
+time.
+
+Interdependency trap
+
+Even if the primary transaction database is secure, getting
+assurance over data replicated in different environments,
+shared over API, cached on servers, accessed by a variety of
+applications, and shared with vendors and third parties wouldn’t
+be easy.
+
+Latency and performance
+impact
+
+PQC signatures present greater challenges due to their larger
+size. A standardised approach to address this has not yet
+emerged. Small quantum-safe signatures would be available in
+the foreseeable future. However, for TLS and lattice-based key
+exchange, the performance impact would be manageable,
+though it still needs to be examined.
+Performing benchmarking of PQC-empowered transactions
+would be a complex exercise. Adopting quantum-resilient
+cryptography in financial systems may bring performance
+bottlenecks. For end-user devices, it would drain memory and
+battery. At the network, it would introduce latency, and at
+switches, throughput would be compromised.
+
+Real-time payment transaction
+
+The edge devices running QR payment utilise lightweight
+cryptography. The merchant soundboxes running on
+microcontrollers have tiny RAM. The connection between the
+acquirer bank and the payment central switch is optimised for
+ultra-small payload. For providing seamless and instant
+transaction execution, the core banking system processes its
+portion of the authorisation loop in milliseconds, which it runs
+with HSMs. Payment processors and acquirers are required to
+store transaction data, including cryptographic proof of
+authorisation and non-repudiation, for a designated compliance
+period. Current cryptographic signatures take up minimal
+space. Settlement demands clearing thousands of transactions
+simultaneously. In the ledger, the digital signature of every
+transaction is verified. The settlements rely on long-lived
+system keys. Larger keys and computationally heavier
+handshakes will challenge the microsecond latency and
+payload limits of real-time transactions.
+
+Quantum Risk Assessment Framework
+
+Chapter 5 · Challenges
+
+93
+
+End-to-end PQC
+implementation
+
+End-to-end financial transactions operate as a tightly coupled,
+synchronised, and atomic system. Every single node must
+perform its role in the transaction within the given latency
+budget. Systemic latency accumulated across the chain would
+pose a significant challenge. The number of devices,
+infrastructure components, and security solutions would add to
+their latency.
+
+Hybrid mode complexity
+
+During remediation, hybrid mode would be preferred. The double
+overload of two cryptographic pipelines would burden the
+network and systems. Hybrid cryptography will pose significant
+challenges to system resilience and rollback capabilities.
+Running two different cryptographic stacks in parallel doubles
+the implementation surface and depth. Combining both in a
+hybrid handshake may burden the underlying systems and
+network. Performance bottlenecks due to the heavy PQC layer
+might prompt a fallback or rollback to classical mode, creating
+opportunities for exploitation.
+
+Validation Lag
+
+PQC standards, especially their validation, are still evolving,
+while the mathematics of crypto algorithms moves relatively
+fast; validating and evaluating the crypto algorithms and
+systems remain complex and slow-moving. Algorithmic
+standards are published, but product validation against them is
+in its early stages. Module validation takes considerably longer
+and costs more than algorithm validation, and few validated
+quantum-resilient modules are yet available. This creates
+validation lag.
+
+Exponential decay of
+cryptographic shelf life
+
+The cryptographic algorithm would remain strong for decades
+until now. Depreciation of any assets was based on physical
+wear or software end-of-life. Cryptographic useful life would
+now determine the shelf life. The financial sector has long-lived
+data, transactions, infrastructure components, and products.
+Quantum computing would bring exponential decay of
+cryptographic strength, which would demand a change in
+crypto algorithms even before the physical wear of software's
+end of life. The artefacts, such as long-term corporate loans and
+sovereign bonds, are signed by financial institutions with
+decades of validity. Exponential decay of cryptographic
+strength and uncertainty in the date of CRQC make the risk
+difficult to handle.
+
+Quantum Risk Assessment Framework
+
+Chapter 5 · Challenges
+
+94
+
+Crypto agility in a financial
+sector organisation
+
+Legacy applications and, to some extent, modern applications
+often miss keeping the application independent of the crypto
+algorithm. Replacing the algorithm or adding a parameter to it
+would not be possible without reengineering the applications.
+Dependence is often hardcoded. Some devices might not be
+capable of updating the crypto algorithm. Systems might not
+allow plug-and-play installation of the different cryptographic
+modules. All subcomponents might not be crypto agile. Crypto
+tasks, such as key generation or decryption, would have a
+significant impact on operational overhead. Every transaction
+flows through many microservices providing capabilities such
+as fraud management, ledger and accounting, order
+management, and customer notification. Every single internal
+hop should understand the changing cryptographic formats.
+Development teams might not have been trained to select
+solutions or engineer them with greater crypto agility. Crypto
+agility often is not ingrained in the DevOps cycle. The
+codebases were most likely written decades ago. Hardwarebound implementations would be inherently rigid and inflexible.
+Third-party systems, products, libraries, and open-source
+components might not be capable of supporting. The agility
+would get capped by the slowest vendor’s release cycle.
+
+Crypto agility of
+interdependent financial
+transaction
+
+The customer’s PSP application, acquirer bank, central payment
+switch, and core banking of issuer bank must negotiate and
+agree on which PQC algorithm to use. The update cycle of the
+payment participants varies. For the agility, message formats
+must support variable-length payload to accommodate both
+classical and PQC keys simultaneously. Legacy messaging
+protocols use fixed-length payloads. While payment gateway in
+India uses modern architecture based on XML and JSON API,
+banks are likely to use fixed-length ISO 8583 for their card
+networks. Internal account switches are mostly built natively on
+ISO 8583, although migration to new packaging ISO 20022 has
+started. Real-time payment. The volume and scale of India’s
+transaction demand high-throughput and low-latency
+environments between the parties involved in the transaction
+processing. PQC would pose a significant challenge to this use
+due to its payload bottleneck, compute bottleneck, and
+infrastructure and hardware bottleneck.
+
+Quantum Risk Assessment Framework
+
+Chapter 5 · Challenges
+
+95
+
+Challenges of middle boxes
+
+Middle boxes such as Balancers, Firewalls, Web Application
+Firewalls (WAFs), Denial of Service Protection (DDoS), Content
+Delivery Network (CDN), Intrusion Detection Systems (IDS),
+Deep Packet Inspection (DPI) proxies, Network Detection and
+Response (NDR), and SSL Offloaders would bring engineering
+challenges during remediation. Legacy security devices, such as
+firewalls or load balancers, would not be able to recognise the
+new hybrid PQC algorithm extension. Assuming it is malicious
+fuzzing or a protocol violation, they will silently drop the
+packets. Larger quantum-resilient handshakes may span
+several TCP segments. It might choke the middle boxes that are
+designed to handle a single TCP segment to maintain
+microsecond performance. In the hybrid crypto implementation,
+if middle boxes drop PQC-fragmented packets, the application
+might trigger a fallback to classical encryption, leaving the
+transaction without quantum protection. For fraud investigation
+and security protection, financial institutions use SSL offloading
+to decrypt, deep inspect, and re-encrypt. If the DPI inspection
+box cannot decrypt in real-time due to a missing firmware
+update or a crypto-accelerating processor, security and fraud
+inspection on the transaction would be turned off, or the
+transaction would be blocked.
+
+Performance of Hardware
+Security Module
+
+The HSMs used in financial transactions are designed for
+extreme optimisation of specific crypto mathematics (RSA and
+ECC). HSM performance may degrade significantly with
+quantum-resilient algorithms, owing to memory and hardware
+constraints. The dual-processing requirements of hybrid
+cryptography policies would strain HSM devices. The HSMs are
+specialised computing appliances with a processor, an OS, and
+cryptographic firmware. Changing the crypto algorithm would
+mean retrofitting them significantly or replacing them. It is one
+of the significant problems in crypto agility. FPGAs (FieldProgrammable Gate Arrays) promise to solve the problem by
+offering true silicon reconfigurability. PQC algorithms require
+massive parallel matrix and polynomial multiplications. FPGAbased HSMs excel in parallel processing. However, it remains to
+be seen how they meet compliance requirements, as they
+currently rely on the absolute integrity of the hardware
+boundary.
+
+Quantum Risk Assessment Framework
+
+Chapter 5 · Challenges
+
+96
+
+Cost burden
+
+Building quantum resiliency would demand spending on crypto
+agility engineering, augmenting and deploying PQC solutions,
+replacing and retrofitting middle boxes and devices, upgrading
+critical components such as HSMs, likely replacement of POS
+and merchant terminals, augmenting infrastructure for size and
+latency, running hybrid crypto operations, and monitoring the
+programme.
+
+Consumer experience
+
+Due to PQC-induced latency, payload increase, and hardware
+bottleneck, the day-to-day consumer experience might face
+severe degradation if the change is not managed well. If intense
+PQC mathematical processing causes data queues to rise,
+technical declines may occur. Payment applications on the enduser devices are lightweight. The mobile devices must handle
+client-side PQC execution to sign the payment request.
+Processing complex lattice-based algorithms might strain
+consumer devices and drain their batteries. A single bar 3G or
+4G connection is enough to pass the ECC payload. In poor
+network zones, fragmented PQC packets might be dropped by
+cellular towers.
+
+Quantum Risk Assessment Framework
+
+Annexures
+
+97
+
+Annexure A: Purposes of Public-Key Cryptography
+Code
+
+Purpose
+
+Examples in the sector
+
+Exposure
+
+Band
+
+P1
+
+Session key
+establishment
+
+TLS and IPsec key exchange on channels,
+APIs, partner links and replication
+
+Harvest now, decrypt later
+
+41 to 60
+
+P2
+
+Entity authentication
+
+Logins, client certificates, device binding,
+mutual TLS, card offline data authentication
+
+Attack while in use
+
+21 to 40
+
+P3
+
+Data encryption at rest
+and key wrapping
+
+RSA-wrapped data keys in backups and
+databases; encrypted files and mail
+
+Harvest now, decrypt later
+
+61 to 80
+
+P4
+
+Signatures with legal or
+financial reliance
+
+Payment instructions, eSign agreements,
+contract notes, demat instructions,
+electronic policies, filings
+
+Trust now, forge later
+
+81 to 100
+
+P5
+
+Code, firmware and
+
+Mobile application signing; terminal and
+ATM firmware; software updates
+
+Attack while trusted
+
+41 to 60
+
+P6
+
+Certificate issuance
+
+CCA Root and issuing certificate authorities; Trust now, forge later
+OCSP responders
+across all subordinates
+
+81 to 100
+
+P7
+
+Key distribution to
+devices
+
+Remote key loading to ATMs and terminals;
+card personalisation; PIN encryption under
+a public key
+
+61 to 80
+
+update signing
+
+Harvest now, decrypt later
+of every key carried
+
+Table 40: Purpose codes
+
+Where an application serves several purposes, the least favourable purpose sets the band of Application of cryptography.
+
+Quantum Risk Assessment Framework
+
+Annexures
+
+98
+
+Annexure B: Contract Clauses for Vendors and
+Partners
+Procurement may include the following clauses in every new contract and renewal for
+products and services that use public-key cryptography, and in every agreement that
+governs a partner interface.
+Clause
+
+Requirement
+
+Cryptographic inventory
+
+Delivery of a Cryptography Bill of Materials for the product or interface, updated with
+every major release
+
+Dated roadmap
+
+A dated roadmap for quantum-resilient support of the product in use, with notification of
+any change
+
+Crypto-agility service level
+
+Selection of algorithms by configuration, support for hybrid operation, and delivery of
+quantum-resilient updates within standard support
+
+Right to verify
+
+The right to test quantum-resilient releases in the institution’s environment, to observe
+the algorithms negotiated on the interface, and to audit key custody
+
+ey custody and revocation
+
+Disclosure of who holds the keys and certificates that authenticate the counterparty,
+and the institution’s ability to revoke them
+
+K
+
+Compromise notification
+
+Certification
+
+nd of life
+
+E
+
+nteroperability
+
+I
+
+otification of any compromise of the counterparty’s keys, certificates or systems within
+a defined period
+N
+
+Disclosure of the certification status of cryptographic modules and of plans for recertification
+otice of end of life sufficient for remediation within the institution’s lead time
+
+N
+
+Participation in interoperability testing of quantum-resilient releases with the institution
+and the payment and market networks it connects to
+
+ontinued support
+
+C
+
+Support for the quantum-resilient release for the term of the contract
+
+able 41: Contract clauses for vendors and partners
+
+T
+
+Quantum Risk Assessment Framework
+
+Annexures
+
+99
+
+Annexure C: Sources of Evidence - QRA
+Most QRA-S parameters can be answered from records an institution already holds.
+
+Code Parameter
+
+Usual source
+
+E1
+
+Route
+
+Network architecture diagrams; firewall and flow records; backup and replication
+configuration; link encryption configuration, including the cipher, key source and
+endpoint authentication
+
+E2
+
+Endurance
+
+Records retention schedule; product terms; backup retention settings; data
+classification register
+
+E3
+
+Value
+
+Transaction volume reports; customer counts by system
+
+E4
+
+Existing exposure
+
+Go-live date; change history of external interfaces
+
+E5
+
+Application of cryptography
+
+Architecture documents; TLS scans; certificate inventory; code and configuration
+review
+
+E6
+
+Lead time
+
+Owner estimate of elapsed time to remediate, with its basis
+
+M1
+
+Control of the fix
+
+Application register; contracts; ecosystem specifications
+
+M2
+
+Hardware and key material
+
+Hardware security module inventory; card and device inventory; asset register
+
+M3
+
+Agility
+
+Library inventory; software bill of materials; results of end-to-end hybrid tests
+
+M4
+
+Network of dependents
+
+Dependency map; configuration management database relationships; integration
+
+M5
+
+Governance of change
+
+Change calendar; release history; certification requirements of payment networks and
+exchanges
+
+M6
+
+External readiness
+
+Vendor statements and roadmaps; contracts and renewal dates; verification evidence
+under paragraph 2.6
+
+S1
+
+Data and customers
+
+Data classification register; DPDP Act records
+
+S2
+
+Amount at risk
+
+Treasury and payment volumes; limits; operational loss scenarios
+
+S3
+
+Market and systemic role
+
+Register of payment system and market infrastructure connections
+
+S4
+
+Accountability
+
+Compliance register of applicable directions, licences and designations
+
+S5
+
+Going concern
+
+Business continuity plan; business impact analysis; recovery time objectives
+
+S6
+
+Enforceability
+
+Register of signed instruments; legal opinions on reliance; timestamping configuration
+
+register
+
+Table 42: Usual sources of evidence for QRA-S parameters
+
+Quantum Risk Assessment Framework
+
+Annexures
+
+100
+
+Annexure D: Note on Data Safety and Process
+Ownership
+Note: This Annexure is informative. It does not alter the method in Chapter 3 or the
+governance arrangements in paragraph 2.7.
+
+D.1 Context
+
+D.2 Application Owners and Process
+Owners
+The Framework assesses applications, but the exposure it
+measures arises from the data those applications carry and from
+the business processes that create, retain and exchange it.
+Quantum resiliency, as described in paragraph 1.2, depends on
+decisions that rest with the business: how long data is kept,
+where it is sent, which vendors are engaged and when change
+can be absorbed. An institution that remediates its cryptography
+without governing this data protects its channels while leaving
+long-lived stores, and the informal routes through which data
+moves, exposed. Treating data governance and cryptographic
+remediation as one programme reduces exposure earlier, often
+before vendor releases are available.
+
+Applications serve as containers for data. Application owners are
+responsible for the container and its cryptography. Process
+owners, being heads of business lines, product owners and
+operations managers, own the data and the business risk
+attached to it: why it is created, how long it retains value, who
+consumes it and what its disclosure or forgery would cost. An
+assessment led by application owners alone tends to judge each
+system by its technology stack. Table D1 shows how the two
+roles may be aligned. Business sponsorship through process
+owners also helps Category I and II remediation secure budget
+and release capacity against revenue-bearing change.
+In the financial sector, data is the principal asset at risk, and
+much of it is held for long periods under regulatory and
+contractual obligation. Know-your-customer records, life
+insurance policies running for decades, loan and security
+documentation, and demat holdings remain sensitive well
+beyond the planning year. An institution that remediates its
+cryptography without governing this data protects its channels
+while leaving long-lived stores, and the informal routes through
+which data moves, exposed. Treating data governance and
+cryptographic remediation as one programme allows exposure to
+be reduced earlier, often before vendor releases are available,
+and directs remediation effort to where business value is
+concentrated.
+
+Quantum Risk Assessment Framework
+
+Annexures
+
+101
+
+Factor
+
+Application owner
+
+Process owner
+
+Outcome of alignment
+
+Exposure
+(REVEAL)
+
+Route, Existing exposure,
+Application of cryptography,
+Lead time
+
+Endurance and Value, from
+retention rules and business
+value
+
+Systems holding long-lived data
+are ordered by the life of that data
+
+Remediation
+(CHANGE)
+
+Agility, hardware,
+dependencies, vendor release
+stage
+
+Change windows, workflows,
+vendor terms through
+procurement
+
+Available vendor releases are
+deployed without delay
+
+Severity
+(DAMAGE)
+
+Recovery time, fallback,
+technical dependencies
+
+Customer reach, financial loss,
+legal consequence, reputation
+
+Severity reflects business risk
+and secures sponsorship
+
+Table D1: Aligning application owners and process owners
+
+D.3 Data Safety
+
+D.4 Data Administration
+
+Know-your-customer
+
+Where functions keep separate systems, data is often moved by
+
+and biometric records, long-term
+insurance, loan and demat records, and sensitive business
+information remain valuable beyond the planning year and are
+exposed to harvest-now-decrypt-later attack on any recordable
+path, as captured by Route, Endurance and the HNDL indicator in
+paragraph 2.4. Process owners are best placed to review
+whether such data is retained beyond legal and business need,
+which also serves the purpose limitation and erasure
+requirements of the Digital Personal Data Protection Act, 2023.
+Data safety may be run as a cycle: classification at creation (for
+example Public, Internal, Confidential or Restricted) with a
+recorded retention period; purging, anonymising, tokenising or
+masking data no longer required; quantum-resilient protection of
+Category I and II data flows; and review when the process or
+threat estimate changes. Minimisation reduces exposure for
+stored data and future flows only; material already recorded
+remains residual risk under paragraph 3.2.4.
+Weaknesses in operating practice, such as unowned data sets,
+
+classifications misread between teams, excess access and
+unapproved tools, are control gaps under paragraph 1.3 and do
+not alter the Quantum Risk Score.
+
+manual export, email or ad hoc script. These transfers degrade
+decisions, create inconsistent copies and form routes outside the
+documented interfaces that may cross recordable networks. A
+common data dictionary and standard exchange formats, agreed
+by process owners across functions and built on any existing
+data governance programme, keep data within approved
+systems. Routes found in this way are scored under Route and
+Existing exposure. Records of ownership, classification and
+retention also support the institution’s obligations as a Data
+Fiduciary and serve as evidence under Annexure C.
+
+D.5 Data Intelligence
+At the scale of a large institution, cryptographic discovery and
+data flow mapping are carried out by automated tools that
+maintain the Cryptography Bill of Materials, trace data between
+services and third parties, and assemble evidence that may
+reach Grade A under paragraph 2.5. The use of tools does not
+transfer understanding: process owners remain responsible for
+knowing where their data originates, resides and moves, and
+scores are still assigned against the criteria in Chapter 3.
+
+Quantum Risk Assessment Framework
+
+Annexures
+
+102
+
+D.6 Vendors and Procurement
+
+D.7 Indicative Sequence
+
+Consultations indicate that two-thirds or more of a typical
+bank’s infrastructure, systems are vendor-supplied, and many
+systems depend on shared national infrastructure whose
+timetables no single institution controls. Procurement is
+therefore a function of the quantum resiliency programme.
+Contracts signed today may run beyond the planning year, and
+each new contract and renewal is an opportunity to apply the
+clauses in Annexure B. Involving process owners in planning
+ensures that available vendor releases are not held back by
+change windows, service levels or contract terms.
+
+Institutions may adopt these practices alongside their first QRAS assessment in four stages: data inventory and classification,
+led by process owners; flow mapping and joint assessment with
+application owners; vendor and partner alignment through
+procurement; and continuing discovery and minimisation, with
+re-scoring on the triggers in paragraph 2.5. The sequence is
+indicative, sets no timeline, and results are reported through
+existing governance under paragraph 1.3.
+
+Quantum Risk Assessment Framework
+
+Epilogue
+
+103
+
+Epilogue
+The Quantum Risk Assessment framework took shape over many iterations through
+interviews with practitioners, institutions and regulators across the BFSI and Capital
+Markets sector. It equips institutions to measure and strengthen their cryptographic
+readiness ahead of a threat.
+
+A cryptographically relevant quantum computer, assumed
+available by 2029, served as its reference adversary for planning.
+
+The quantum horizon has served the sector well in this respect.
+It gave institutions a dated and credible reason to build this
+
+The capacity of artificial intelligence to challenge cryptography
+has long been recognised. As this work drew to a close, that
+
+capacity early. Work already under way across the sector
+therefore retains its full value. The same capacity must now
+
+capacity gained sharp prominence. Recent advances in AI point
+to new analytical approaches against the mathematical
+
+answer a threat that has arrived with far less notice.
+
+problems that underpin public-key cryptography. These
+approaches reach the foundations of the post-quantum
+
+DSCI therefore recommends that regulated entities adhere to
+the course laid out in this framework and in the national
+
+algorithms now standardised for quantum safety.
+
+roadmap for quantum resiliency under the National Quantum
+Mission and move along it more quickly. Institutions should treat
+
+DSCI has examined these developments closely. The signals
+point to a threat that is near at hand. AI shortens the distance
+
+their Category I and Category II systems with greater urgency
+than the 2029 Planning Year alone would demand. They should
+
+between a mathematical insight and a usable attack, and it does
+so at a pace that quantum hardware does not. The sector can no
+
+prioritise cryptographic agility so that a weakened algorithm can
+be replaced within weeks rather than years. Regulators and
+
+longer assume that any cryptographic algorithm will remain
+sound over a long horizon, including those adopted for quantum
+
+institutions should track AI-driven cryptanalysis as closely as
+they track progress in quantum hardware. The Planning Year, the
+
+safety. This raises a strategic question for regulators and
+regulated entities alike: whether the pursuit of quantum
+
+parameter criteria and the Priority Category thresholds can be
+recalibrated as these developments mature, without altering the
+
+resiliency now requires a different course. DSCI's assessment is
+that the course holds and the pace must rise.
+
+structure of the assessment. National policy and sectoral
+guidance should evolve on the same footing.
+
+The design of this framework supports that assessment. Its
+three factors measure the institution's own cryptographic
+
+Cryptographic assurance in the sector will depend on how
+quickly and reliably an institution can change its cryptography
+
+posture, and none of them depends on the nature of the
+adversary. REVEAL establishes where cryptography sits and how
+
+once a weakness is known, regardless of its source.
+
+exposed it is. CHANGE establishes how readily the institution
+can alter it. DAMAGE establishes the cost of a failure. The
+framework therefore holds for any threat to cryptography.
+Quantum computing gave it a first planning horizon, and its
+method applies equally to AI-driven cryptanalysis and to any
+subsequent advances. An institution that knows where its
+cryptography resides and can replace it without re-architecting
+its systems stands prepared, whichever way the threat arrives.
+
+Quantum Risk Assessment Framework
+
+References
+
+104
+
+References
+Indian National Documents
+
+Department of Science & Technology (DST), National Quantum
+Mission. (2026). Quantum-Safe Ecosystem in India: Roadmap to
+Quantum Resiliency. Government of India.
+
+https://www.dsci.in/resource/content/quantum-safeecosystem-india
+
+Alliance for Telecommunications Industry Solutions (ATIS).
+(2024). Strategic Framework for Crypto Agility and Quantum
+Risk Assessment. ATIS.
+
+https://atis.org/resources/strategic-framework-for-cryptoagility-and-quantum-risk-assessment/
+
+Baseri, Y., Chouhan, V., Ghorbani, A., & Chow, A. (2025).
+Evaluation framework for quantum security risk assessment: A
+comprehensive strategy for quantum-safe transition.
+Computers & Security, 150, 104272.
+
+https://doi.org/10.1016/j.cose.2024.104272
+
+Baseri, Y., Chouhan, V., & Ghorbani, A. (2024). Cybersecurity in
+the Quantum Era: Assessing the Impact of Quantum Computing
+on Infrastructure. arXiv:2404.10659.
+
+https://arxiv.org/abs/2404.10659
+
+Baseri, Y., Chouhan, V., & Hafid, A. (2024). Navigating quantum
+security risks in networked environments: A comprehensive
+study of quantum-safe network protocols. Computers &
+Security, 142, 103883.
+
+https://doi.org/10.1016/j.cose.2024.103883
+
+Cybersecurity Ventures. (n.d.). Strategy: Quantum Risk
+Assessment and Data Protection. Cybercrime Magazine.
+
+https://cybersecurityventures.com/strategy-quantum-riskassessment-and-data-protection/
+
+Cystel. (2024). Assessing Quantum Cybersecurity Risks: An
+Introduction to Navigating the New Threat Landscape. LinkedIn.
+
+https://www.linkedin.com/pulse/assessing-quantumcybersecurity-risks-introduction-navigating-new-edhee/
+
+Davey, L. (n.d.). Quantum How: What Every Board Member and
+Executive Needs to Know to Lead in the Quantum Era.
+
+https://img1.wsimg.com/blobby/go/
+fad62f6c-4009-4eac-9d91-786827eb4602/
+downloads/21753f46-66af-41a1-88b8-06347fe8aa82/
+Quantum%20How_English_V1.2.pdf
+
+Deloitte. (2022). Future Forward Readiness: Quantum Risk.
+Deloitte Development LLC.
+
+https://www2.deloitte.com/content/dam/Deloitte/us/
+Documents/risk/us-risk-future-forward-readiness-quantumrisk.pdf
+
+evolutionQ. (n.d.). Quantum Risk Assessment.
+
+https://www.evolutionq.com/services/quantum-riskassessment
+
+Financial Services Information Sharing and Analysis Center (FSISAC) Post-Quantum Cryptography Working Group. (2023).
+Post-Quantum Cryptography: Current State. FS-ISAC.
+
+https://www.fsisac.com/hubfs/Knowledge/PQC/
+CurrentState.pdf
+
+Financial Services Information Sharing and Analysis Center (FSISAC) Post-Quantum Cryptography Working Group. (2023). PostQuantum Cryptography: Risk Model. FS-ISAC. https://
+www.fsisac.com/hubfs/Knowledge/PQC/RiskModel.pdf
+
+Financial Services Information Sharing and Analysis Center (FSISAC) Post-Quantum Cryptography Working Group. (2023).
+Preparing for a Post-Quantum World by Managing Cryptographic
+Risk. FS-ISAC. https://www.fsisac.com/hubfs/Knowledge/PQC/
+PreparingForAPostQuantumWorldByManagingCryptographicRis
+k.pdf
+
+Quantum Risk Assessment Framework
+
+References
+
+Future Point of View. (n.d.). Quantum Computing Risk
+Assessment. https://fpov.com/quantum-computing-riskassessment/
+
+Global System for Mobile Communications Association (GSMA).
+(2023). Guidelines for Quantum Risk Management for Telco
+(PQ.02), Version 1.0. GSM Association. https://www.gsma.com/
+get-involved/working-groups/wp-content/uploads/2023/09/
+Guidelines-for-Quantum-Risk-Management-for-Telco-v1.0.pdf
+
+Global System for Mobile Communications Association (GSMA).
+(2023). Guidelines for Quantum Risk Management for Telco:
+Executive Summary. GSM Association. https://www.gsma.com/
+get-involved/working-groups/wp-content/uploads/2023/09/
+Executive-Summary-Risk-Guidelines-GSMA-v1.0.pdf
+
+Global System for Mobile Communications Association (GSMA).
+(2024). Post Quantum Cryptography: Guidelines for Telecom Use
+Cases (PQ.03). GSM Association. https://www.gsma.com/
+newsroom/wp-content/uploads/PQ.03-Post-QuantumCryptography-Guidelines-for-Telecom-Use-v1.0.pdf
+
+Hasan, K. F., Simpson, L., Baee, M. A. R., Islam, C., Rahman, Z.,
+Armstrong, W., Gauravaram, P., & McKague, M. (2024). A
+
+Mosca, M., & Mulholland, J. (2017). A Methodology for Quantum
+Risk Assessment. Global Risk Institute. https://
+globalriskinstitute.org/publication/a-methodology-for-quantumrisk-assessment/
+
+framework for migrating to post-quantum cryptography:
+Security dependency analysis and case studies. IEEE Access, 12,
+23427–23450. https://arxiv.org/abs/2307.06520
+
+National Cyber Security Centre (NCSC). (2026, December 1).
+NCSC statement on recent post-quantum cryptography research
+[Statement]. NCSC. https://www.ncsc.gov.uk/news/ncsc-
+
+105
+
+National Security Agency (NSA). (2026, December 2). NSA
+Advises Immediate Transition to Post-Quantum Cryptography to
+Protect National Security Systems [Press release]. National
+
+statement-on-recent-post-quantum-cryptography-research
+
+Security Agency/Central Security Service. https://www.nsa.gov/
+Press-Room/Press-Releases-Statements/Press-Release-View/
+Article/4662430/nsa-advises-immediate-transition-to-postquantum-cryptography-to-protect-nation/
+
+PQC Framework. (n.d.). Post-Quantum Cryptography Framework.
+https://pqcframework.com/
+
+Quantropi. (n.d.). Assessing Quantum Risk and Protecting Data.
+https://www.quantropi.com/assessing-quantum-riskprotecting-data/
+
+Quantum Xchange. (n.d.). Cryptographic Discovery & Risk
+Assessment with CipherInsights. https://quantumxc.com/
+featured/cryptographic-discovery-risk-assessment-withcipherinsights/
+
+Taurus. (n.d.). Quantum Doomsday Planning (1/2): Doing Your
+Risk Assessment and the Real Cost of Quantum Attacks. https://
+www.taurushq.com/blog/quantum-doomsday-planning-1-2doing-your-risk-assessment-and-the-real-cost-of-quantumattacks/
+
+Thales. (n.d.). Post-Quantum Crypto Agility. https://
+cpl.thalesgroup.com/encryption/post-quantum-crypto-agility
+
+World Economic Forum. (2023). Quantum Readiness Toolkit:
+Building a Quantum-Secure Economy. World Economic Forum.
+
+https://www3.weforum.org/docs/
+WEF_Quantum_Readiness_Toolkit_2023.pdf
+
+Key Stakeholders
+
+The committee thanks the following for their written comments
+on the draft during the stakeholder consultation in October and
+November 2026:
+Dr. Raj Kumar Upadhyay, CEO,  
+Centre for Development of Telematics
+Sh. Abdul Kayum, Advisor,  
+Telecom Regulatory Authority of India
+Prof. Anil Prabhakar,  
+Project Director, Samgnya Technologies Foundation
+Sh. Atul Kumar Gupta,  
+Scientist G, Centre for Development of Telematics
+Sh. Ben Ambrose,  
+Chief Information Security Officer,  
+National Payments Corporation of India
+Sh. Deepak Singh,  
+Asst. Gen. Manager (FinTech Department), Reserve Bank of India
+Ms. Mridusmita Goswami,  
+
+Chief General Manager & Chief Information Security Officer,
+
+Securities and Exchange Board of India
+Sh. Nilesh Dhande,  
+
+Co-founder & CEO, Fortytwo Labs
+Sh. Ramesh Gurram,  
+
+Chief Information Security Officer, Bombay Stock Exchange
+Col. Sai Shankar,  
+
+Co-Founder & CEO, QClairvoyance Quantum Labs Pvt Ltd.
+Sh. Sunil Gupta,  
+CEO, QNu Labs
+
+Sh. Vinay Tiwari,  
+
+Chief Information Security Officer, Axis Bank
+
+
