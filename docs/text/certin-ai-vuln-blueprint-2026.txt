@@ -1,0 +1,7 @@
+CERT-In Blueprint for Reducing Exposure and Defending against AI-Assisted Vulnerabilities
+
+CISG-2026-02 & CISG-2026-03
+
+CERT-In (MeitY, Government of India)
+
+Defensive blueprint and OEM/tech-provider response guidelines for AI-accelerated vulnerability discovery and exploitation.

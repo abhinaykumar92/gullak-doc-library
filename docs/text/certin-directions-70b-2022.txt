@@ -1,0 +1,7 @@
+CERT-In Cyber Security Directions under Section 70B(6) of the Information Technology Act, 2000
+
+No. 20(3)/2022-CERT-In (Apr 28, 2022)
+
+Indian Computer Emergency Response Team (CERT-In, MeitY)
+
+Mandatory 6-hour cyber incident reporting to CERT-In, NTP clock synchronization with NIC/NPL servers, 180-day rolling ICT log retention within Indian jurisdiction, and designation of a Point of Contact.

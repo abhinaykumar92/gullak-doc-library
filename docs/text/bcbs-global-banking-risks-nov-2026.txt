@@ -1,0 +1,57 @@
+BCBS Discussion on Global Banking System Risks, Liquidity, and Vulnerabilities
+
+Assesses global banking liquidity risks, NBFI interconnections, sovereign-bank nexus, and ongoing Basel III implementation priorities.
+
+https://www.bis.org/media-releases/20261118-basel-committee-discusses-risks-and-vulnerabilities-faced-global-banking-system
+
+Basel Committee discusses risks and vulnerabilities faced by global banking system | Bank for International Settlements
+
+Basel Committee discusses risks and vulnerabilities faced by global banking system
+
+Exchanges views on operational risks and vulnerabilities, with information security and third-party dependency continuing to be leading supervisory priorities.
+
+Financial risks and vulnerabilities discussed include interest rate risk, interconnections between banks and non-bank financial institutions and financing related to data centres and artificial intelligence-related exposures.
+
+Agrees to consult on targeted updates to Principles for Sound Liquidity Risk Management and Supervision.
+
+The Basel Committee on Banking Supervision met in Basel on 18 November 2026 to discuss a range of analytical, supervisory and regulatory initiatives.
+
+This week’s meeting of the Basel Committee provided the opportunity for the Committee to discuss its work programme and strategic priorities for 2027–28 and related modernisation initiatives, which will be submitted to the Group of Governors and Heads of Supervision for endorsement in early 2027. The Committee also continued its discussions on ensuring that its governance and delivery mechanisms continue to be results-oriented, relevant and responsive to developments in the global banking system.
+
+Erik Thedéen, Chair of the Basel Committee and Governor of Sveriges Riksbank
+
+Financial stability outlook
+
+The Committee exchanged views on operational resilience, with information security and third-party dependency continuing to be leading supervisory priorities. The expanding use of digital channels, cloud services and AI can improve efficiency and innovation, but can also increase exposure to cyber attacks, operational incidents, digital fraud, technology failures and correlated dependencies. Supervisors are responding through increased focus on incident response, contingency planning and the resilience of critical services.
+
+The Committee exchanged views on current financial risks and vulnerabilities facing the global banking system. Members noted that macroeconomic and geopolitical risks remain elevated, including due to energy and commodity prices, trade developments and the prospect of interest rates remaining higher for longer. Particular attention was given to interest rate risk in the banking book, unrealised losses, refinancing risks in commercial real estate and growing links between banks and non-bank financial institutions, including private credit and financing related to data centres and artificial intelligence (AI). Banks’ capital and liquidity positions remain broadly strong, and asset quality has not deteriorated materially overall.
+
+The Committee is continuing its review of targeted elements of its prudential
+
+for banks’ exposures to cryptoassets.
+
+Principles for Sound Liquidity Risk Management and Supervision
+
+The Committee has also completed its assessment of targeted updates to its 2008
+
+Principles for Sound Liquidity Risk Management and Supervision
+
+. It agreed to consult on targeted revisions to the Principles. The consultation will be published next month.
+
+The Committee agreed to consult on technical amendments to the counterparty credit risk and Liquidity Coverage Ratio standards. The consultation will be published later this month.
+
+The Committee also discussed its
+
+Regulatory Consistency Assessment Programme
+
+(RCAP), which is a key aspect of ensuring full and consistent implementation of Basel III. The RCAP includes peer-reviewed assessments by the Committee of the extent to which domestic regulations in each member jurisdiction are aligned with the globally agreed standards. To date, the Committee has completed jurisdictional assessments of all aspects of the
+
+The Committee is now commencing the jurisdictional assessments for the
+
+Basel III standards. The first assessment will cover the implementation of the revised credit risk and operational risk standards in Hong Kong SAR and will be published in the coming months.
+
+Separately, the Committee agreed that supervisors may allow banks to apply a 0% risk weight on claims to the Inter-American Investment Corporation (IDB Invest), in line with the criteria set out in paragraph
+
+The Committee also discussed the result of a stocktake of the application of proportionality in Pillar 2 across members jurisdictions. This review included how jurisdictions apply proportionality in the internal capital adequacy assessment process, the Supervisory Review Process and Pillar 2 capital add-ons.
+
+The Basel Committee is the primary global standard setter for the prudential regulation of banks and provides a forum for cooperation on banking supervisory matters. Its mandate is to strengthen the regulation, supervision and practices of banks worldwide with the purpose of enhancing financial stability. The Committee reports to the Group of Central Bank Governors and Heads of Supervision and seeks its endorsement for major decisions. The Committee has no formal supranational authority, and its decisions have no legal force. Rather, the Committee relies on its members’ commitments to achieve its mandate. The Group of Central Bank Governors and Heads of Supervision is chaired by Tiff Macklem, Governor of the Bank of Canada. The Basel Committee is chaired by Erik Thedéen, Governor of Sveriges Riksbank.

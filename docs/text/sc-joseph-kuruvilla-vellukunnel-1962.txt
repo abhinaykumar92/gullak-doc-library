@@ -1,0 +1,21 @@
+Joseph Kuruvilla Vellukunnel vs. The Reserve Bank of India (RBI Depositor Protection & Winding Up Powers)
+
+1962 SCR Supl. (3) 632 (Constitution Bench, Mar 7, 1962)
+
+Supreme Court of India (Constitution Bench)
+
+Foundational ruling upholding RBI's statutory power under Section 38 of the Banking Regulation Act to seek mandatory winding up of a bank acting detrimentally to depositors, affirming RBI as the expert judge of depositor interest.
+
+RBI is the expert statutory judge of depositor interest; when RBI petitions to wind up a failing bank under Section 38, courts must act on its assessment.
+
+After years of inspection warnings and a 1960 depositor run on Palai Central Bank, RBI applied to the Kerala High Court under Section 38 of the Banking Companies Act (now Banking Regulation Act) to wind up the bank. Former directors challenged Section 38 as unconstitutional because it obliged the court to order winding up once RBI certified the bank's continuance was detrimental to depositors.
+
+Does empowering RBI to be the sole judge of whether a bank should be wound up under Section 38 violate Articles 14, 19, or 301 of the Constitution?
+
+By a 3-2 majority, the Constitution Bench upheld Section 38. The Court held that banking relies on public confidence and that delays caused by full adversarial trials while a bank bleeds deposits would destroy depositor money. Because RBI is a neutral expert central bank with no private interest, Parliament could validly entrust it with decisive supervisory judgment.
+
+Remains the foundational precedent cited by RBI in courts whenever UCBs challenge All Inclusive Directions (AID), licence cancellations, or supersession of boards.
+
+Establishes that depositor protection overrides shareholder or management claims when a bank's net worth or liquidity is impaired.
+
+Historically prompted Parliament to enact the Deposit Insurance Corporation Act, 1961 (now DICGC Act) to protect small depositors during bank failures.

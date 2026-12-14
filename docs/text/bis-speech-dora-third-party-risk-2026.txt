@@ -1,0 +1,153 @@
+--- Page 1 ---
+BIS - Central bankers' speeches 1 / 4
+CENTRAL BANKER'S SPEECH
+Third-party risk in the digital age - lessons learned
+from DORA and future challenges
+Denis Beau, Bank of France
+10 December 2026
+Speech by Mr Denis Beau, First Deputy Governor of the Bank of France and Delegated
+Chairman of the Prudential Supervision and Resolution Authority (ACPR), at the
+European Supervisory Authorities Joint Conference “The ﬁrst two years of DORA
+oversight”, Paris, 2 December 2026.
+Ladies and gentlemen,
+I would like to thank the European Supervisory Authorities (ESAs) for their invitation. It is a
+great pleasure to open this conference dedicated to the ﬁrst two years of DORA, a regulatory
+framework that our European ﬁnancial sector needs today more than ever. Indeed, and this
+assessment is shared internationally, ICT and cyber risks have now reached particularly high
+levels. This situation is, of course, the result of heightened geopolitical tensions, but also of a
+profound transformation of the ﬁnancial sector.
+In their pursuit of greater eﬃciency, agility and innovation, ﬁnancial institutions have gradually
+outsourced an increasing share of their IT infrastructure and services. This evolution is driven
+by compelling economic and technological factors, but it has also given rise to a new
+vulnerability: a growing dependence on third-party technology providers.
+Third-party risk has therefore become the most critical challenge for the digital resilience of the
+ﬁnancial sector. In France, 60% of major incidents reported to supervisors involve, directly or
+indirectly, an external service provider. An increasing share of ﬁnancial institutions’ resilience
+now depends on the resilience of their suppliers.
+Faced with this growing scale of third-party risk, Europe needed a new framework: DORA. Its
+major innovation is the ability for supervisors to act where risk is concentrated, namely at the
+level of the most critical technology providers, the Critical Third-Party Providers of Information
+and Communication Technology (CTPPs).
+Yet, at a time when technological dependencies continue to deepen and artiﬁcial intelligence
+(AI) is rapidly reshaping the digital landscape, one question arises: is this framework fully up to
+the challenges ahead?
+
+--- Page 2 ---
+BIS - Central bankers' speeches 2 / 4
+In that context, let me share a few thoughts on (i) the risks that technology providers pose to
+the resilience of ﬁnancial institutions and of the ﬁnancial system as a whole, (ii) the positive
+contribution brought by the European oversight framework for critical third-party providers to
+address them, (iii) and the need to further develop that framework.
+I/ Technology providers have become indispensable and now represent a major resilience
+challenge for the ﬁnancial sector.
+1/ Let me begin with a simple observation: ﬁnancial institutions today rely on a very large
+number of IT service providers. A major banking group may work with several thousand of
+them, ranging from general service providers such as cloud and telecommunications operators
+to more specialized services such as market data providers. This situation creates signiﬁcant
+complexity: institutions must maintain a precise understanding of their outsourced services,
+the related dependencies, and the responsibilities of each party. This is precisely the purpose
+of the dependency mapping and information registers required by DORA, which are not only
+supervisory tools but also essential instruments for managing third-party risk.
+Beyond complexity, the growing use of outsourcing can lead to a gradual erosion of operational
+control. By entrusting certain activities to external providers, institutions may become less
+capable of assessing the quality of the services delivered, and therefore less able to exercise
+eﬀective oversight over their IT providers. This dependency becomes particularly concerning
+when the functions involved are critical to business continuity.
+This loss of control may also be accompanied by increasing economic dependence on
+providers. Once systems, data and processes have become deeply integrated with those of a
+supplier, institutions may face a risk of vendor lock-in, which often materialises in the form of
+substantial cost increases or, equivalently, an obligation to pay for unnecessary bundled
+functionalities. 
+2/ An additional challenge arises when individual dependencies accumulate at the level of the
+ﬁnancial system. Today, many institutions rely on the same digital infrastructures, the same
+cloud platforms and the same technology service providers, which are themselves becoming
+increasingly interconnected. As a result, the consequences of a failure, cyberattack or service
+disruption may simultaneously aﬀect numerous ﬁnancial institutions and become a threat to
+the stability of the ﬁnancial system itself. 
+Added to this concentration risk is another dimension, even more strategic and speciﬁcally
+European: sovereignty. Most of the major technology providers on which the European ﬁnancial
+sector depends are established outside Europe. Beyond raising economic concerns – with one
+study in France estimating that Europeans spend €260 billion annually on US software and
+cloud services – this situation also raises operational questions in an increasingly uncertain
+geopolitical environment, as illustrated by recent discussions surrounding the possibility of a
+“kill switch” aﬀecting US digital services.
+II/ Because third-party risk has become simultaneously an operational, cyber, economic and
+increasingly strategic risk, the framework established by DORA represents a particularly
+signiﬁcant development.
+
+--- Page 3 ---
+BIS - Central bankers' speeches 3 / 4
+1/ European oversight of Critical Third-Party Providers is a major regulatory innovation. First
+and foremost, it provides a response at the very scale of the risk itself. No national supervisor
+can, on its own, have a complete view of the dependencies linking major technology providers
+to the thousands of ﬁnancial entities across the European Union. By contrast, the European
+Supervisory Authorities, acting through the Oversight Forum, the Lead Overseer and the Joint
+Examination Teams, are able to develop a consolidated understanding of vulnerabilities that
+may aﬀect the European ﬁnancial system as a whole. 
+This common Oversight framework also enables public authorities to act at a level
+commensurate with the European, and often global, reach of the providers concerned. The
+European level makes it possible to speak with one voice and promote improvements that
+beneﬁt all ﬁnancial institutions. 
+DORA therefore represents a shift in the supervisory approach. Until now, supervisory
+authorities addressed only ﬁnancial institutions, which were responsible for managing the risks
+associated with their service providers. This responsibility naturally remains essential.
+However, when a handful of providers support the critical activities of a large share of the
+European ﬁnancial sector, it also becomes necessary to act directly at the level where the risk
+is concentrated. It is worth noting that the AI Act adopts a similar approach by entrusting the
+European Commission with the oversight of providers of general-purpose AI models.
+The oversight of Critical Third-Party Providers will not, however, deliver its full beneﬁts without
+close cooperation among public authorities. Major technology providers are systemic actors
+whose activities simultaneously raise issues related to ﬁnancial stability, cybersecurity, digital
+regulation and competition policy. To be eﬀective, ﬁnancial supervisors must therefore work in
+close coordination with the competent authorities in all these ﬁelds, both at the European and
+national levels. 
+2/ European oversight complements and strengthens, rather than replaces, national
+supervision. National authorities remain the ﬁrst line of defense in managing third-party risk.
+They are best placed to assess each institution’s speciﬁc dependencies, the suitability of its
+technology choices and its ability to ensure operational continuity. The eﬀectiveness of the
+framework indeed relies on this complementarity. European authorities can identify
+vulnerabilities aﬀecting critical providers and formulate recommendations, while national
+supervisors possess the necessary leverage to ensure that ﬁnancial institutions fully
+incorporate these ﬁndings into their own risk management practices. 
+Moreover, certain concentration risks may emerge on a more limited scale, for example around
+mid-sized providers that are widely used by a speciﬁc sub-sector within a national market.
+National supervisors are currently reﬂecting on the notion of “nationally critical providers”, and
+exchanges of experience with the Oversight framework may prove highly valuable in this
+regard. 
+III/ While DORA is an essential milestone, it is probably not our ﬁnal destination. In a context of
+rapidly increasing cyber threats, the future DORA review process will provide an opportunity to
+assess what further developments may be needed.
+As regards Critical Third-Party Providers ﬁrst, it will be important to evaluate whether the
+
+--- Page 4 ---
+BIS - Central bankers' speeches 4 / 4
+current oversight framework is truly capable of driving changes in the practices of the largest
+technology providers, thereby ensuring that ﬁnancial institutions – and public authorities
+themselves – are able to eﬀectively uphold their legitimate requirements. When I say this, you
+can hear that I have my doubts, and that strengthening the incentives toolkit of the European
+overseers might be worthwhile considering.
+A second avenue concerns strengthening operational resilience requirements. Given the
+accelerating pace at which vulnerabilities are discovered and exploited, regulation could
+become more speciﬁc and more demanding. For example, the frequency of automated
+vulnerability assessments could be increased and their eﬀective coverage improved. In
+addition, maximum deadlines for deploying security patches, which today remain at the
+discretion of ﬁnancial entities, could be established.
+Finally, DORA will need to better integrate new technological risks, foremost among them
+artiﬁcial intelligence. Explicitly recognising AI services as a distinct category of ICT services
+would make it easier to map the rapidly emerging dependencies centred on a small number of
+major global providers and could, in the future, facilitate the designation of these actors as
+Critical Third-Party Providers. Similarly, the development of quantum computing justiﬁes
+strengthening crypto-agility requirements in order to anticipate future threats to existing
+cryptographic mechanisms.
+These developments are by no means incompatible with targeted simpliﬁcation. Reducing
+reporting burdens through the rationalisation of reporting frameworks, or adjusting certain
+procedures, for example by moving to a three-year designation cycle for Critical Third-Party
+Providers, could instead allow both institutions and supervisors to focus their attention more
+eﬀectively on the most important digital resilience challenges.
+The ﬁrst two years of DORA implementation have already conﬁrmed the soundness of the
+principle that inspired its adoption: when risk becomes collective, the response must also
+become collective. It is now our responsibility to further develop this framework, adapting it to
+technological change and continuously strengthening it through enhanced European
+cooperation and sustained eﬀorts to bolster Europe’s digital resilience. Thank you for your
+attention, and I wish you fruitful and productive discussions throughout this conference. 
+The views expressed in this speech are those of the speaker and do not necessarily reﬂect those of the BIS.

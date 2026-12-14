@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-14T19:51:14Z",
   "repo": "abhinaykumar92/gullak-doc-library",
   "categories": [
     {
@@ -738,8 +738,10 @@
       ],
       "summary": "Draft comprehensive Internal Grievance Redress Mechanism covering complaint lodgement, tracking, turnaround timelines, and vulnerable customer assistance.",
       "official_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64187",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-rbc-7th-amendment-2026-draft.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-ucb-rbc-7th-amendment-2026-draft.txt",
+      "pdf_size_bytes": 4682
     },
     {
       "id": "rbi-ucb-licensing-guidelines-2026",
@@ -754,8 +756,10 @@
       ],
       "summary": "Updated 2026 licensing, 4-tier regulatory classification, and Second Schedule inclusion framework for Urban Co-operative Banks.",
       "official_url": "https://m.rbi.org.in/Scripts/NotificationUser.aspx?Id=13772&Mode=0",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-licensing-guidelines-2026.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-ucb-licensing-guidelines-2026.txt",
+      "pdf_size_bytes": 15772
     },
     {
       "id": "rbi-ucb-kyc-2nd-amendment-2026",
@@ -787,8 +791,10 @@
       ],
       "summary": "Standalone consolidated UCB-specific Priority Sector Lending targets, PSLC trading rules, and classification norms issued for public comments.",
       "official_url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5208",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-psl-2026-draft.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-ucb-psl-2026-draft.txt",
+      "pdf_size_bytes": 33924
     },
     {
       "id": "rbi-ucb-governance-amendment-2026",
@@ -820,8 +826,10 @@
       ],
       "summary": "Revises rules for UCBs distributing mutual funds, acting as corporate insurance agents, and operating as pension PoPs.",
       "official_url": "https://m.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4879",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-financial-services-amendment-2026-draft.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-ucb-financial-services-amendment-2026-draft.txt",
+      "pdf_size_bytes": 7892
     },
     {
       "id": "rbi-raai-guidance-2026",
@@ -995,8 +1003,10 @@
       ],
       "summary": "Semi-annual macro-financial stability assessment, bank and NBFC stress tests, capital buffers, asset quality trends, and global systemic risks.",
       "official_url": "https://m.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63050",
-      "mirror_pdf_url": null,
-      "brief_id": "rbi-fsr-june-2026"
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-fsr-june-2026.pdf",
+      "brief_id": "rbi-fsr-june-2026",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-fsr-june-2026.txt",
+      "pdf_size_bytes": 3994
     },
     {
       "id": "rbi-annual-report-2025-26",
@@ -1014,8 +1024,10 @@
       ],
       "summary": "Full statutory review of monetary policy, Regulation & Supervision (Ch VI), Payment Systems & IT (Ch IX), and policy chronology for 2025-26.",
       "official_url": "https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx",
-      "mirror_pdf_url": null,
-      "brief_id": "rbi-annual-report-2025-26"
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-annual-report-2025-26.pdf",
+      "brief_id": "rbi-annual-report-2025-26",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-annual-report-2025-26.txt",
+      "pdf_size_bytes": 3347
     },
     {
       "id": "rbi-fsr-dec-2025",
@@ -1033,8 +1045,10 @@
       ],
       "summary": "December 2025 FSDC Sub-Committee assessment of domestic banking resilience, macro stress tests, and financial stability risks.",
       "official_url": "https://m.rbi.org.in/scripts/FSReports.aspx",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-fsr-dec-2025.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-fsr-dec-2025.txt",
+      "pdf_size_bytes": 2615
     },
     {
       "id": "rbi-trend-and-progress-2024-25",
@@ -1052,8 +1066,10 @@
       ],
       "summary": "Statutory report under Section 36(2) of the BR Act with a dedicated chapter on Co-operative Banks and Appendix Tables V.1 and V.2 on Scheduled UCB performance.",
       "official_url": "https://m.rbi.org.in/scripts/AnnualPublications.aspx?head=Trend%20and%20Progress%20of%20Banking%20in%20India",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-trend-and-progress-2024-25.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-trend-and-progress-2024-25.txt",
+      "pdf_size_bytes": 4694
     },
     {
       "id": "rbi-ucb-rbc-recovery-agents-amendment-2026-draft",
@@ -1068,8 +1084,10 @@
       ],
       "summary": "Comprehensive conduct rules governing recovery of loan dues and engagement of recovery agencies and Business Correspondents by UCBs.",
       "official_url": "https://m.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5033",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-rbc-recovery-agents-amendment-2026-draft.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-ucb-rbc-recovery-agents-amendment-2026-draft.txt",
+      "pdf_size_bytes": 17054
     },
     {
       "id": "rbi-ucb-credit-facilities-housing-amendment-2026-draft",
@@ -1084,8 +1102,10 @@
       ],
       "summary": "Updates housing loan tenor caps (20 years for Tier 1 and Tier 2 UCBs, Board policy for Tier 3 and Tier 4) and restricts moratorium to house construction.",
       "official_url": "https://m.rbi.org.in/scripts/bs_viewcontent.aspx?Id=4862",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-credit-facilities-housing-amendment-2026-draft.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-ucb-credit-facilities-housing-amendment-2026-draft.txt",
+      "pdf_size_bytes": 5169
     },
     {
       "id": "rbi-dp-digital-payments-fraud-safeguards-2026",
@@ -1102,8 +1122,10 @@
       ],
       "summary": "Consultation paper proposing preventive digital payment controls including customer-set channel limits and a Trusted Person Mechanism.",
       "official_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62535",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-dp-digital-payments-fraud-safeguards-2026.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-dp-digital-payments-fraud-safeguards-2026.txt",
+      "pdf_size_bytes": 3161
     },
     {
       "id": "rbi-dp-licensing-ucbs-2026",
@@ -1119,8 +1141,10 @@
       ],
       "summary": "Policy consultation reopening fresh UCB licensing after 2004, setting the foundation for the Nov 30, 2026 final 'on-tap' UCB licensing guidelines.",
       "official_url": "https://m.rbi.org.in/scripts/OccasionalPublications.aspx?head=Discussion%20Papers",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-dp-licensing-ucbs-2026.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-dp-licensing-ucbs-2026.txt",
+      "pdf_size_bytes": 2872
     },
     {
       "id": "rbi-board-risk-based-deposit-insurance-2025",
@@ -1137,8 +1161,10 @@
       ],
       "summary": "Central Board approval of a risk-based deposit insurance framework for banks, moving away from flat-rate deposit insurance premia.",
       "official_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61854",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-board-risk-based-deposit-insurance-2025.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-board-risk-based-deposit-insurance-2025.txt",
+      "pdf_size_bytes": 3240
     },
     {
       "id": "certin-digital-threat-report-2025-26",
@@ -1156,8 +1182,10 @@
       ],
       "summary": "Annual analysis of emerging Indian cyber threats, attack vectors, and defense strategies for institutional preparedness.",
       "official_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBADV01&CACODE=CICA-2026-3536",
-      "mirror_pdf_url": null,
-      "brief_id": "certin-digital-threat-report-2025-26"
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-digital-threat-report-2025-26.pdf",
+      "brief_id": "certin-digital-threat-report-2025-26",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/certin-digital-threat-report-2025-26.txt",
+      "pdf_size_bytes": 2871
     },
     {
       "id": "certin-ai-security-auditing-guidelines-2026",
@@ -1175,8 +1203,10 @@
       ],
       "summary": "Risk-based AI security and governance audit framework classifying AI systems into Low, Moderate, High, and Critical tiers.",
       "official_url": "https://www.cert-in.org.in/PDF/AI_Security_Auditing_Guidelines.pdf",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-ai-security-auditing-guidelines-2026.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/certin-ai-security-auditing-guidelines-2026.txt",
+      "pdf_size_bytes": 2897
     },
     {
       "id": "certin-ai-vuln-blueprint-2026",
@@ -1193,8 +1223,10 @@
       ],
       "summary": "Defensive blueprint and OEM/tech-provider response guidelines for AI-accelerated vulnerability discovery and exploitation.",
       "official_url": "https://www.cert-in.org.in/s2cMainServlet?pageid=GUIDLNVIEW01",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-ai-vuln-blueprint-2026.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/certin-ai-vuln-blueprint-2026.txt",
+      "pdf_size_bytes": 2957
     },
     {
       "id": "certin-sbom-cbom-aibom-v2",
@@ -1211,8 +1243,10 @@
       ],
       "summary": "Defines exact formats for Software, Quantum, Cryptographic (CBOM), AI, and Hardware Bills of Materials referenced in CERT-In CIAD-2026-0063 and QRAF.",
       "official_url": "https://www.cert-in.org.in/PDF/TechnicalGuidelines-on-SBOM,QBOM&CBOM,AIBOM_and_HBOM_ver2.0.pdf",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-sbom-cbom-aibom-v2.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/certin-sbom-cbom-aibom-v2.txt",
+      "pdf_size_bytes": 2995
     },
     {
       "id": "meity-dpdp-rules-2025",
@@ -1230,11 +1264,13 @@
       ],
       "summary": "Notified DPDP Rules, enforcement timeline, and establishment of the Data Protection Board of India governing customer data consent, breach notice, and retention.",
       "official_url": "https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/meity-dpdp-rules-2025.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-ks-puttaswamy-vs-uoi-2017"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/meity-dpdp-rules-2025.txt",
+      "pdf_size_bytes": 2995
     },
     {
       "id": "meity-india-ai-governance-guidelines-2025",
@@ -1250,8 +1286,10 @@
       ],
       "summary": "National cross-sector AI governance framework adapting the Seven Sutras from RBI's FREE-AI Committee report across six strategic pillars.",
       "official_url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
-      "mirror_pdf_url": null,
-      "brief_id": "meity-india-ai-governance-guidelines-2025"
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/meity-india-ai-governance-guidelines-2025.pdf",
+      "brief_id": "meity-india-ai-governance-guidelines-2025",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/meity-india-ai-governance-guidelines-2025.txt",
+      "pdf_size_bytes": 2741662
     },
     {
       "id": "rbi-ucb-vishwanathan-committee-2021",
@@ -1268,7 +1306,7 @@
       ],
       "summary": "Foundational roadmap for the UCB sector introducing the four-tier regulatory framework, differentiated CRAR and net worth norms, Board of Management governance, and the Umbrella Organisation architecture.",
       "official_url": "https://m.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=52094",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-vishwanathan-committee-2021.pdf",
       "brief_id": "rbi-ucb-vishwanathan-committee-2021",
       "related_doc_ids": [
         "rbi-nucfdc-membership-direction-2026",
@@ -1276,7 +1314,9 @@
         "rbi-ucb-dor-13032",
         "rbi-ucb-dor-13203",
         "rbi-ucb-gandhi-hpc-2015"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-ucb-vishwanathan-committee-2021.txt",
+      "pdf_size_bytes": 3292
     },
     {
       "id": "rbi-ucb-gandhi-hpc-2015",
@@ -1293,12 +1333,14 @@
       ],
       "summary": "Recommended introducing a Board of Management alongside the Board of Directors for UCBs, voluntary conversion thresholds into commercial or Small Finance Banks, and licensing norms for co-operative credit societies.",
       "official_url": "https://m.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=822",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-gandhi-hpc-2015.pdf",
       "brief_id": "rbi-ucb-gandhi-hpc-2015",
       "related_doc_ids": [
         "rbi-ucb-dor-13032",
         "rbi-ucb-vishwanathan-committee-2021"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-ucb-gandhi-hpc-2015.txt",
+      "pdf_size_bytes": 63919
     },
     {
       "id": "certin-directions-70b-2022",
@@ -1316,12 +1358,14 @@
       ],
       "summary": "Mandatory 6-hour cyber incident reporting to CERT-In, NTP clock synchronization with NIC/NPL servers, 180-day rolling ICT log retention within Indian jurisdiction, and designation of a Point of Contact.",
       "official_url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-directions-70b-2022.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "fsb-fire-incident-reporting-2025",
         "rbi-ucb-dos-13616"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/certin-directions-70b-2022.txt",
+      "pdf_size_bytes": 3066
     },
     {
       "id": "certin-cyber-audit-policy-guidelines-2025",
@@ -1338,11 +1382,13 @@
       ],
       "summary": "Standardizes cyber security audit scope, empanelled auditor independence, vulnerability assessment, and compliance reporting obligations across regulated Indian organizations.",
       "official_url": "https://cert-in.org.in/s2cMainServlet?pageid=GUIDLNVIEW02&refcode=CISG-2025-02",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-cyber-audit-policy-guidelines-2025.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-dos-13616"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/certin-cyber-audit-policy-guidelines-2025.txt",
+      "pdf_size_bytes": 2960
     },
     {
       "id": "statute-banking-regulation-act-1949",
@@ -1359,14 +1405,16 @@
       ],
       "summary": "Core statutory framework governing bank licensing, management, capital, CRR/SLR, inspection, supersession, amalgamation, and RBI regulatory powers over commercial and co-operative banks.",
       "official_url": "https://m.rbi.org.in/scripts/PublicationsView.aspx?id=16143",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/statute-banking-regulation-act-1949.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-central-bank-of-india-vs-ravindra-2001",
         "sc-joseph-kuruvilla-vellukunnel-1962",
         "sc-pandurang-ganpati-chaugule-2020",
         "sc-sbi-vs-rajesh-agarwal-2023"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/statute-banking-regulation-act-1949.txt",
+      "pdf_size_bytes": 20668
     },
     {
       "id": "statute-rbi-act-1934",
@@ -1384,11 +1432,13 @@
       ],
       "summary": "Establishes the Reserve Bank of India, monetary policy framework, Second Schedule bank inclusion, Cash Reserve Ratio (Section 42), lender of last resort facilities, and NBFC regulation.",
       "official_url": "https://m.rbi.org.in/scripts/OccasionalPublications.aspx?head=Reserve%20Bank%20of%20India%20Act",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/statute-rbi-act-1934.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-iamai-vs-rbi-2020"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/statute-rbi-act-1934.txt",
+      "pdf_size_bytes": 2876
     },
     {
       "id": "statute-banking-laws-amendment-act-2025",
@@ -1405,12 +1455,14 @@
       ],
       "summary": "Amends the RBI Act and Banking Regulation Act: extends UCB director tenure from 8 to 10 years, raises the substantial interest threshold from Rs 5 lakh to Rs 2 crore, allows up to 4 nominees per deposit account, and aligns fortnightly CRR/SLR reporting dates.",
       "official_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2150371",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/statute-banking-laws-amendment-act-2025.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-dor-13031",
         "rbi-ucb-dor-13032"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/statute-banking-laws-amendment-act-2025.txt",
+      "pdf_size_bytes": 7528
     },
     {
       "id": "statute-dicgc-act-1961",
@@ -1427,13 +1479,15 @@
       ],
       "summary": "Governs deposit insurance coverage (Rs 5 lakh per depositor), insurance premia, eligible co-operative bank registration, and Section 18A interim payouts within 90 days for banks placed under All Inclusive Directions.",
       "official_url": "https://www.dicgc.org.in/sites/default/files/2025-04/dicgc-act-1961-february-2025.pdf",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/statute-dicgc-act-1961.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "dicgc-annual-report-2025-26",
         "dicgc-section-18a-claims-settlement-faqs",
         "sc-joseph-kuruvilla-vellukunnel-1962"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/statute-dicgc-act-1961.txt",
+      "pdf_size_bytes": 1412452
     },
     {
       "id": "statute-pss-act-2007",
@@ -1450,11 +1504,13 @@
       ],
       "summary": "Empowers RBI to authorize, regulate, and supervise all payment and settlement systems in India, including UPI, RTGS, NEFT, card networks, and clearing houses.",
       "official_url": "https://m.rbi.org.in/scripts/PublicationsView.aspx?id=21042",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/statute-pss-act-2007.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-iamai-vs-rbi-2020"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/statute-pss-act-2007.txt",
+      "pdf_size_bytes": 37064
     },
     {
       "id": "statute-pmla-2002",
@@ -1471,12 +1527,14 @@
       ],
       "summary": "Statutory foundation for KYC/CDD verification, 5-year record maintenance, CTR/STR/CBTR reporting to FIU-IND under Chapter IV, and attachment or confiscation of proceeds of crime.",
       "official_url": "https://fiuindia.gov.in/pdfs/AML_legislation/PMLA_Act_2002.pdf",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/statute-pmla-2002.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-dor-13014",
         "sc-iamai-vs-rbi-2020"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/statute-pmla-2002.txt",
+      "pdf_size_bytes": 504120
     },
     {
       "id": "statute-mscs-amendment-act-2023",
@@ -1492,11 +1550,13 @@
       ],
       "summary": "Reforms governance, elections (Co-operative Election Authority), Co-operative Ombudsman, board composition, concurrent audit, and prudential norms for Multi-State Co-operative Societies including Multi-State UCBs.",
       "official_url": "https://www.cooperation.gov.in/sites/default/files/2023-11/MSCS_Amendment_Act_2023.pdf",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/statute-mscs-amendment-act-2023.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-pandurang-ganpati-chaugule-2020"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/statute-mscs-amendment-act-2023.txt",
+      "pdf_size_bytes": 2920
     },
     {
       "id": "statute-dpdp-act-2023",
@@ -1513,11 +1573,13 @@
       ],
       "summary": "Establishes India's statutory framework for digital personal data processing, verifiable consent, Data Principal rights, breach notification, Significant Data Fiduciary audits, and Data Protection Board penalties.",
       "official_url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/statute-dpdp-act-2023.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-ks-puttaswamy-vs-uoi-2017"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/statute-dpdp-act-2023.txt",
+      "pdf_size_bytes": 182082
     },
     {
       "id": "statute-rbi-acts-index",
@@ -1533,12 +1595,14 @@
       ],
       "summary": "Central RBI portal hosting official texts of major Indian banking statutes including SARFAESI Act 2002, Insolvency and Bankruptcy Code 2016, Negotiable Instruments Act 1881, FEMA 1999, and CICRA 2005.",
       "official_url": "https://m.rbi.org.in/Scripts/Act.aspx",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/statute-rbi-acts-index.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-pandurang-ganpati-chaugule-2020",
         "sc-swiss-ribbons-vs-uoi-2019"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/statute-rbi-acts-index.txt",
+      "pdf_size_bytes": 4537
     },
     {
       "id": "sc-sbi-vs-rajesh-agarwal-2023",
@@ -1555,13 +1619,15 @@
       ],
       "summary": "Held that classifying a borrower account as fraud carries severe civil consequences; banks must observe audi alteram partem by issuing prior notice, sharing the forensic audit report, and passing a reasoned order. Directly reshaped RBI's Fraud Risk Management Master Directions.",
       "official_url": "https://indiankanoon.org/doc/105925409/",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/sc-sbi-vs-rajesh-agarwal-2023.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-dor-13017",
         "rbi-ucb-dos-13614",
         "statute-banking-regulation-act-1949"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/sc-sbi-vs-rajesh-agarwal-2023.txt",
+      "pdf_size_bytes": 4933
     },
     {
       "id": "sc-pandurang-ganpati-chaugule-2020",
@@ -1578,14 +1644,16 @@
       ],
       "summary": "Constitution Bench ruling confirming that co-operative banks regulated under the Banking Regulation Act fall within banking under Entry 45 of the Union List and can enforce security interests directly under the SARFAESI Act, 2002.",
       "official_url": "https://indiankanoon.org/doc/156404699/",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/sc-pandurang-ganpati-chaugule-2020.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-dor-13018",
         "statute-banking-regulation-act-1949",
         "statute-mscs-amendment-act-2023",
         "statute-rbi-acts-index"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/sc-pandurang-ganpati-chaugule-2020.txt",
+      "pdf_size_bytes": 4121
     },
     {
       "id": "sc-iamai-vs-rbi-2020",
@@ -1602,7 +1670,7 @@
       ],
       "summary": "Upheld RBI's broad statutory mandate to regulate virtual currencies and payment systems, while setting aside the 2018 banking ban on the constitutional test of proportionality where less intrusive alternatives existed.",
       "official_url": "https://indiankanoon.org/doc/12397485/",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/sc-iamai-vs-rbi-2020.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "fatf-7th-vasp-update-2026",
@@ -1610,7 +1678,9 @@
         "statute-pmla-2002",
         "statute-pss-act-2007",
         "statute-rbi-act-1934"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/sc-iamai-vs-rbi-2020.txt",
+      "pdf_size_bytes": 4260
     },
     {
       "id": "sc-joseph-kuruvilla-vellukunnel-1962",
@@ -1627,14 +1697,16 @@
       ],
       "summary": "Foundational ruling upholding RBI's statutory power under Section 38 of the Banking Regulation Act to seek mandatory winding up of a bank acting detrimentally to depositors, affirming RBI as the expert judge of depositor interest.",
       "official_url": "https://indiankanoon.org/doc/103959/",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/sc-joseph-kuruvilla-vellukunnel-1962.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "dicgc-section-18a-claims-settlement-faqs",
         "rbi-ucb-dor-13036",
         "statute-banking-regulation-act-1949",
         "statute-dicgc-act-1961"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/sc-joseph-kuruvilla-vellukunnel-1962.txt",
+      "pdf_size_bytes": 4210
     },
     {
       "id": "sc-central-bank-of-india-vs-ravindra-2001",
@@ -1650,14 +1722,16 @@
       ],
       "summary": "Clarified rules on compounding of interest, prohibited capitalisation of penal interest, and reaffirmed that RBI directives issued under Sections 21 and 35A of the Banking Regulation Act carry statutory force binding on all banks.",
       "official_url": "https://indiankanoon.org/doc/1902234/",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/sc-central-bank-of-india-vs-ravindra-2001.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-dor-13013",
         "rbi-ucb-dor-13019",
         "rbi-ucb-dor-13022",
         "statute-banking-regulation-act-1949"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/sc-central-bank-of-india-vs-ravindra-2001.txt",
+      "pdf_size_bytes": 4059
     },
     {
       "id": "sc-swiss-ribbons-vs-uoi-2019",
@@ -1673,14 +1747,16 @@
       ],
       "summary": "Upheld the constitutional validity of the Insolvency and Bankruptcy Code, 2016 in its entirety, affirming the distinction between financial and operational creditors and Section 29A disqualifications for wilful defaulters.",
       "official_url": "https://indiankanoon.org/doc/17372683/",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/sc-swiss-ribbons-vs-uoi-2019.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-dor-13017",
         "rbi-ucb-dor-13018",
         "rbi-ucb-dor-13026",
         "statute-rbi-acts-index"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/sc-swiss-ribbons-vs-uoi-2019.txt",
+      "pdf_size_bytes": 3928
     },
     {
       "id": "sc-ks-puttaswamy-vs-uoi-2017",
@@ -1697,14 +1773,16 @@
       ],
       "summary": "Nine-judge Constitution Bench ruling recognizing informational privacy as a fundamental right under Article 21, establishing the legality, legitimate aim, and proportionality test underpinning India's DPDP Act and Aadhaar e-KYC rules.",
       "official_url": "https://indiankanoon.org/doc/91938676/",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/sc-ks-puttaswamy-vs-uoi-2017.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "meity-dpdp-rules-2025",
         "rbi-raai-guidance-2026",
         "rbi-ucb-dor-13014",
         "statute-dpdp-act-2023"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/sc-ks-puttaswamy-vs-uoi-2017.txt",
+      "pdf_size_bytes": 4161
     },
     {
       "id": "fsb-ai-sound-practices-2026",
@@ -1766,8 +1844,10 @@
       ],
       "summary": "Global minimum standard for prudential banking regulation and supervision, updated in 2024 for climate-related financial risks, operational resilience, digitalization, and liquidity stress.",
       "official_url": "https://www.bis.org/publications/202404-standards-core-principles-effective-banking-supervision",
-      "mirror_pdf_url": null,
-      "brief_id": "bcbs-core-principles-2024"
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/bcbs-core-principles-2024.pdf",
+      "brief_id": "bcbs-core-principles-2024",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/bcbs-core-principles-2024.txt",
+      "pdf_size_bytes": 803004
     },
     {
       "id": "bcbs-operational-resilience-2021",
@@ -1783,11 +1863,13 @@
       ],
       "summary": "Seven global principles requiring banks to map critical operations, set impact tolerances for severe disruptions, manage third-party dependencies, and strengthen cyber resilience.",
       "official_url": "https://www.bis.org/publications/202103-guidelines-principles-operational-resilience",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/bcbs-operational-resilience-2021.pdf",
       "brief_id": "bcbs-operational-resilience-2021",
       "related_doc_ids": [
         "rbi-ucb-dor-13012"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/bcbs-operational-resilience-2021.txt",
+      "pdf_size_bytes": 251998
     },
     {
       "id": "bis-fsi-insights-73-ai-data-2026",
@@ -1803,11 +1885,13 @@
       ],
       "summary": "Compares supervisory expectations across jurisdictions on data quality, lineage, bias controls, synthetic data, and privacy compliance for AI models in banking.",
       "official_url": "https://www.bis.org/publications/fsi-insight-73-data-we-trust-emerging-policy-and-supervisory-approaches-ai-data-use-financial-services",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/bis-fsi-insights-73-ai-data-2026.pdf",
       "brief_id": "bis-fsi-insights-73-ai-data-2026",
       "related_doc_ids": [
         "rbi-raai-guidance-2026"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/bis-fsi-insights-73-ai-data-2026.txt",
+      "pdf_size_bytes": 798433
     },
     {
       "id": "bcbs-global-banking-risks-nov-2026",
@@ -1823,8 +1907,10 @@
       ],
       "summary": "Assesses global banking liquidity risks, NBFI interconnections, sovereign-bank nexus, and ongoing Basel III implementation priorities.",
       "official_url": "https://www.bis.org/media-releases/20261118-basel-committee-discusses-risks-and-vulnerabilities-faced-global-banking-system",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/bcbs-global-banking-risks-nov-2026.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/bcbs-global-banking-risks-nov-2026.txt",
+      "pdf_size_bytes": 6378
     },
     {
       "id": "bis-speech-dora-third-party-risk-2026",
@@ -1840,11 +1926,13 @@
       ],
       "summary": "Reviews early supervisory lessons from the EU Digital Operational Resilience Act (DORA) on critical ICT third-party oversight, cloud concentration, and exit strategies.",
       "official_url": "https://www.bis.org/speeches/20261210-third-party-risk-digital-age-lessons-learned-dora-and-future-challenges",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/bis-speech-dora-third-party-risk-2026.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-dor-13012"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/bis-speech-dora-third-party-risk-2026.txt",
+      "pdf_size_bytes": 79616
     },
     {
       "id": "fatf-40-recommendations",
@@ -1860,11 +1948,13 @@
       ],
       "summary": "Global benchmark of 40 recommendations covering customer due diligence, beneficial ownership transparency, virtual assets, suspicious transaction reporting, and supervisory powers.",
       "official_url": "https://www.fatf-gafi.org/en/topics/fatf-recommendations.html",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/fatf-40-recommendations.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-dor-13014"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/fatf-40-recommendations.txt",
+      "pdf_size_bytes": 7251
     },
     {
       "id": "fatf-scam-compounds-2026",
@@ -1880,11 +1970,13 @@
       ],
       "summary": "Maps money mule networks, virtual asset laundering rails, and red-flag transaction indicators used by organized cyber-scam compounds.",
       "official_url": "https://www.fatf-gafi.org/en/news/combating-illicit-financial-flows-linked-to-scam-compounds.html",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/fatf-scam-compounds-2026.pdf",
       "brief_id": "fatf-scam-compounds-2026",
       "related_doc_ids": [
         "rbi-ucb-dor-13014"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/fatf-scam-compounds-2026.txt",
+      "pdf_size_bytes": 2092564
     },
     {
       "id": "fatf-7th-vasp-update-2026",
@@ -1901,11 +1993,13 @@
       ],
       "summary": "Tracks global Travel Rule adoption, stablecoin laundering risks, DeFi oversight gaps, and supervisory actions against unlicensed virtual asset service providers.",
       "official_url": "https://www.fatf-gafi.org/en/news/targeted-updated-va-vasps-2026.html",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/fatf-7th-vasp-update-2026.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-iamai-vs-rbi-2020"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/fatf-7th-vasp-update-2026.txt",
+      "pdf_size_bytes": 3467117
     },
     {
       "id": "imf-india-fsap-2025",
@@ -1922,8 +2016,10 @@
       ],
       "summary": "Comprehensive IMF stability assessment of India's financial system covering bank stress tests, co-operative bank supervision, NBFI linkages, cyber resilience, and deposit insurance.",
       "official_url": "https://www.imf.org/en/publications/cr/issues/2025/02/28/india-financial-sector-assessment-program-financial-system-stability-assessment-562815",
-      "mirror_pdf_url": null,
-      "brief_id": "imf-india-fsap-2025"
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/imf-india-fsap-2025.pdf",
+      "brief_id": "imf-india-fsap-2025",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/imf-india-fsap-2025.txt",
+      "pdf_size_bytes": 5539
     },
     {
       "id": "nist-pqc-fips-203-204-205-2024",
@@ -1939,11 +2035,13 @@
       ],
       "summary": "Finalized federal post-quantum cryptographic standards for key encapsulation and digital signatures that form the technical baseline for bank quantum migration roadmaps and QRAF.",
       "official_url": "https://csrc.nist.gov/news/2024/postquantum-cryptography-fips-approved",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/nist-pqc-fips-203-204-205-2024.pdf",
       "brief_id": "qraf-2026-niti-dst-dsci",
       "related_doc_ids": [
         "qraf-2026-niti-dst-dsci"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/nist-pqc-fips-203-204-205-2024.txt",
+      "pdf_size_bytes": 4913
     },
     {
       "id": "us-nsa-pqc-advisory-2026",
@@ -1959,8 +2057,10 @@
       ],
       "summary": "December 2026 advisory urging immediate cryptographic inventory and accelerated transition to standardized post-quantum algorithms to counter harvest-now-decrypt-later risks.",
       "official_url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-      "mirror_pdf_url": null,
-      "brief_id": "certin-ciad-2026-0063-ai-quantum"
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/us-nsa-pqc-advisory-2026.pdf",
+      "brief_id": "certin-ciad-2026-0063-ai-quantum",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/us-nsa-pqc-advisory-2026.txt",
+      "pdf_size_bytes": 5754
     },
     {
       "id": "uk-ncsc-pqc-statement-2026",
@@ -1976,8 +2076,10 @@
       ],
       "summary": "Assesses recent quantum cryptanalysis research and reinforces timelines for migrating critical infrastructure and financial systems to post-quantum cryptography.",
       "official_url": "https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research",
-      "mirror_pdf_url": null,
-      "brief_id": "certin-ciad-2026-0063-ai-quantum"
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/uk-ncsc-pqc-statement-2026.pdf",
+      "brief_id": "certin-ciad-2026-0063-ai-quantum",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/uk-ncsc-pqc-statement-2026.txt",
+      "pdf_size_bytes": 1517829
     },
     {
       "id": "npci-gff-2026-upi-tap-and-pay-myupi",
@@ -1994,8 +2096,10 @@
       ],
       "summary": "Official NPCI release detailing new UPI capabilities unveiled at GFF 2026, including AI-powered customer support via FiMI and seamless UPI Tap and Pay.",
       "official_url": "https://www.npci.org.in/uploads/NPCI_Press_Release_RBI_Governor_Unveils_New_UPI_Capabilities_at_GFF_2026_AI_Powered_Customer_Support_and_Seamless_Tap_and_Pay_Experience_bb763a7670.pdf",
-      "mirror_pdf_url": null,
-      "brief_id": "pm-fm-gff-2026-fintech-ai-priorities"
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/npci-gff-2026-upi-tap-and-pay-myupi.pdf",
+      "brief_id": "pm-fm-gff-2026-fintech-ai-priorities",
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/npci-gff-2026-upi-tap-and-pay-myupi.txt",
+      "pdf_size_bytes": 239452
     },
     {
       "id": "rbi-integrated-ombudsman-scheme-2026",
@@ -2013,12 +2117,14 @@
       ],
       "summary": "Revised Integrated Ombudsman Scheme replacing RB-IOS 2021 from July 1, 2026, strengthening alternate grievance redressal timelines, coverage, and award execution across regulated entities.",
       "official_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62052",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-integrated-ombudsman-scheme-2026.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ombudsman-annual-report-2025-26",
         "rbi-ucb-dor-13013"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-integrated-ombudsman-scheme-2026.txt",
+      "pdf_size_bytes": 3072
     },
     {
       "id": "rbi-ombudsman-annual-report-2025-26",
@@ -2034,11 +2140,13 @@
       ],
       "summary": "Covers customer complaints received and disposed under the Reserve Bank Integrated Ombudsman Scheme during FY 2025-26, highlighting top grievance categories, digital fraud disputes, and resolution turnaround.",
       "official_url": "https://m.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64104",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ombudsman-annual-report-2025-26.pdf",
       "brief_id": "rbi-ombudsman-annual-report-2025-26",
       "related_doc_ids": [
         "rbi-integrated-ombudsman-scheme-2026"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-ombudsman-annual-report-2025-26.txt",
+      "pdf_size_bytes": 2896
     },
     {
       "id": "dicgc-annual-report-2025-26",
@@ -2080,12 +2188,14 @@
       ],
       "summary": "Operational procedure for 90-day interim depositor payouts under Section 18A of the DICGC Act, including the 45-day claim list submission deadline, depositor willingness collection, and set-off rules.",
       "official_url": "https://www.dicgc.org.in/sites/default/files/2024-09/Claims%20FAQs_Banks_0.pdf",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/dicgc-section-18a-claims-settlement-faqs.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "sc-joseph-kuruvilla-vellukunnel-1962",
         "statute-dicgc-act-1961"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/dicgc-section-18a-claims-settlement-faqs.txt",
+      "pdf_size_bytes": 127549
     },
     {
       "id": "rbi-nucfdc-membership-direction-2026",
@@ -2101,11 +2211,13 @@
       ],
       "summary": "Exempts NUCFDC from the 200-person annual private placement cap so the Umbrella Organisation can expeditiously onboard all 1,400-plus Urban Co-operative Banks as shareholder members.",
       "official_url": "https://www.rbi.org.in/scripts/BS_CircularIndexDisplay.aspx?Id=13309",
-      "mirror_pdf_url": null,
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-nucfdc-membership-direction-2026.pdf",
       "brief_id": null,
       "related_doc_ids": [
         "rbi-ucb-vishwanathan-committee-2021"
-      ]
+      ],
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/rbi-nucfdc-membership-direction-2026.txt",
+      "pdf_size_bytes": 6020
     },
     {
       "id": "nucfdc-6th-annual-report-2025-26",
@@ -2142,8 +2254,10 @@
       ],
       "summary": "Apex federation resource hub covering Coop Banking publications, CBS initiatives, training programmes, and sector regulatory updates for Urban Co-operative Banks.",
       "official_url": "https://nafcub.org/media-and-publications.php",
-      "mirror_pdf_url": null,
-      "brief_id": null
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/nafcub-publications-regulatory-updates.pdf",
+      "brief_id": null,
+      "mirror_text_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/text/nafcub-publications-regulatory-updates.txt",
+      "pdf_size_bytes": 2843
     },
     {
       "id": "rbi-raai-guidance-2026-12-10",

@@ -1,0 +1,7 @@
+CERT-In Technical Guidelines on SBOM, QBOM & CBOM, AIBOM, and HBOM (Version 2.0)
+
+CISG-2024-02
+
+CERT-In (MeitY, Government of India)
+
+Defines exact formats for Software, Quantum, Cryptographic (CBOM), AI, and Hardware Bills of Materials referenced in CERT-In CIAD-2026-0063 and QRAF.

@@ -1,0 +1,21 @@
+Central Bank of India vs. Ravindra & Ors. (Capitalisation of Interest & Binding Force of RBI Circulars)
+
+SLP (Civil) 2421 of 1993 (5-Judge Bench, Oct 18, 2001)
+
+Supreme Court of India (Constitution Bench)
+
+Clarified rules on compounding of interest, prohibited capitalisation of penal interest, and reaffirmed that RBI directives issued under Sections 21 and 35A of the Banking Regulation Act carry statutory force binding on all banks.
+
+Banks may capitalise normal contractual interest as per RBI norms, but penal interest can never be capitalised, and RBI circulars under Sections 21 and 35A carry statutory force.
+
+Banks and borrowers litigated for decades over what counted as the 'principal sum adjudged' in recovery suits under Section 34 of the Code of Civil Procedure, and whether banks could charge compound interest on penal interest.
+
+Can banks capitalise unpaid contractual interest and penal interest into principal, and what is the legal standing of RBI interest-rate circulars?
+
+The 5-judge Bench ruled that contractual interest validly debited at agreed rests merges into principal for recovery suits, subject to RBI directives. However, penal interest is meant strictly as a deterrent for default and can never be capitalised (no interest on penal interest). Crucially, the Court reaffirmed that RBI circulars issued under Sections 21 and 35A of the Banking Regulation Act have statutory force and bind all banks.
+
+Directly underpins RBI's strict prohibition on compounding penal charges in the consolidated UCB Interest Rates on Advances and Responsible Business Conduct Master Directions.
+
+UCB CBS configurations must post penal charges to a separate non-interest-bearing head; any automated compounding of penal charges is illegal and triggers inspection findings and refunds.
+
+Reaffirms that RBI Master Directions are not optional guidelines; they carry statutory force enforceable by courts.
