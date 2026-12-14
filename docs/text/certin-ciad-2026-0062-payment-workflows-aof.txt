@@ -1,0 +1,53 @@
+CERT-In Critical Advisory CIAD-2026-0062: Abuse of Business Payment Workflows and AI-Driven Agentic Offensive Frameworks
+
+Source: CERT-In | Date: 2026-11-20
+
+URL: https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0062
+
+
+
+Advisory Overview
+
+Critical advisory documenting financially motivated manipulation of business payment records/approvals inside service-provider platforms and cross-sector intrusions using AI-driven Agentic Offensive Frameworks (AOFs), with 9 mandatory defense controls and 6-hour incident reporting.
+
+Why It Matters for Financial Institutions & Supervisors
+
+Securing payment APIs alone is no longer enough: if an attacker compromises a bank's technology service provider or alters beneficiary/approval records upstream, fraudulent payouts pass through legitimate payment rails undetected.
+
+Key Highlights
+
+headline
+
+points
+
+Key Metrics & Technical Indicators
+
+Severity rating: Critical (Issued 20 November 2026 by CERT-In (MeitY).)
+
+Threat categories: 2 Vectors (Business payment workflow abuse + AI Agentic Offensive Frameworks (AOFs).)
+
+Mandatory reporting: 6 Hours (To incident@cert-in.org.in under CERT-In Directions (28 Apr 2022).)
+
+Fraud helpline: 1930 (Plus cybercrime.gov.in for unauthorized financial transactions.)
+
+Section
+
+Section
+
+Section
+
+Supervisory & Bank Remediation Checklist
+
+Has the bank identified every TSP, CBS, and payout-platform account capable of modifying beneficiary masters, payment instructions, or approval matrices?: Action 1
+
+Are payment instructions and beneficiary master changes reconciled against an independent record that cannot be altered from inside the vendor's environment?: Actions 2-3
+
+Do TSP contracts guarantee strict multi-tenant isolation, rapid access to forensic logs, kill-switch suspension of payouts, and notification if another client is breached?: Actions 4-5
+
+Does the SOC correlate beneficiary/record modifications with privileged admin activity and subsequent fund transfers, and test readiness for 6-hour CERT-In reporting?: Actions 6, 9 & Reporting
+
+Implementation Risks & Gaps
+
+False comfort from clean API logs: When attackers modify upstream beneficiary records or approval tables, payment gateway logs show valid, properly authenticated transactions unless correlated with record-change audits.
+
+Speed of AI-driven agentic attacks: AOFs parallelize reconnaissance and adapt exploits automatically when blocked, shrinking defender response windows from days to minutes.
