@@ -1,0 +1,21 @@
+Internet and Mobile Association of India (IAMAI) vs. Reserve Bank of India (Proportionality & Virtual Currencies)
+
+Writ Petition (Civil) No. 528 of 2018 (SC, Mar 4, 2020)
+
+Supreme Court of India
+
+Upheld RBI's broad statutory mandate to regulate virtual currencies and payment systems, while setting aside the 2018 banking ban on the constitutional test of proportionality where less intrusive alternatives existed.
+
+RBI has wide statutory authority over virtual currencies and payment rails, but a total banking ban failed the constitutional test of proportionality.
+
+On April 6, 2018, RBI prohibited all regulated banks and payment entities from providing banking services to individuals or exchanges dealing in virtual currencies. Crypto exchanges and IAMAI challenged the circular on two grounds: that RBI lacked jurisdiction over virtual currencies, and that cutting off banking access was disproportionate.
+
+Does RBI have statutory power to regulate or ring-fence banks from virtual currencies, and did the April 2018 total banking prohibition satisfy Article 19(1)(g) proportionality?
+
+The Court upheld RBI's broad statutory jurisdiction under the RBI Act, Banking Regulation Act, and PSS Act, confirming RBI can act preemptively to protect payment systems and depositors. However, the Court struck down the 2018 circular on proportionality because RBI had not shown empirical harm to regulated banks during the preceding five years and had not tested less restrictive safeguards before imposing a complete cut-off.
+
+Sets the modern judicial benchmark for challenging or interpreting RBI circulars: courts defer to RBI's technical mandate, but expect documented empirical risk when sweeping prohibitions are imposed.
+
+Banks and UCBs cannot rely on the struck-down 2018 circular to refuse accounts; instead, any virtual-asset exposure must be managed through PMLA/FIU-IND KYC rules and RBI's active KYC Master Direction.
+
+Directly informs how RBI now structures risk-based guidance (such as RAAI and MRM) with empirical justification and stakeholder consultation.

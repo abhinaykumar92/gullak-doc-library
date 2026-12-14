@@ -1,0 +1,7 @@
+CERT-In Comprehensive Cyber Security Audit Policy Guidelines
+
+CISG-2025-02 (Jul 25, 2025)
+
+Indian Computer Emergency Response Team (CERT-In, MeitY)
+
+Standardizes cyber security audit scope, empanelled auditor independence, vulnerability assessment, and compliance reporting obligations across regulated Indian organizations.

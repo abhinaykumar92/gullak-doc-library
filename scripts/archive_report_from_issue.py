@@ -183,7 +183,8 @@ def main() -> None:
     pdf_rel = f"docs/pdf/{doc_id}.pdf"
     txt_rel = f"docs/text/{doc_id}.txt"
 
-    raw, content_type = download_bytes(fields["url"])
+    fetch_url = fields["url"].replace("://m.rbi.org.in/", "://www.rbi.org.in/")
+    raw, content_type = download_bytes(fetch_url)
     is_pdf = raw[:5] == b"%PDF-" or "application/pdf" in content_type.lower()
 
     if is_pdf:
@@ -261,6 +262,24 @@ def main() -> None:
             with open(ext_path, "w", encoding="utf-8") as f:
                 json.dump(ext, f, indent=2, ensure_ascii=False)
                 f.write("\n")
+
+    # Update search-index.json if present
+    idx_path = "search-index.json"
+    if os.path.exists(idx_path):
+        with open(idx_path, encoding="utf-8") as f:
+            idx = json.load(f)
+        cleaned_txt = re.sub(r"--- Page \d+ ---", " ", text_content)
+        cleaned_txt = re.sub(r"\s+", " ", cleaned_txt).strip()[:12000]
+        entries = idx.get("entries", [])
+        existing_idx = next((e for e in entries if e.get("id") == doc_id), None)
+        if existing_idx:
+            existing_idx["text"] = cleaned_txt
+        else:
+            entries.append({"id": doc_id, "text": cleaned_txt})
+        idx["count"] = len(entries)
+        idx["updated_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        with open(idx_path, "w", encoding="utf-8") as f:
+            json.dump(idx, f, ensure_ascii=False, separators=(",", ":"))
 
     gh_out = os.environ.get("GITHUB_OUTPUT")
     if gh_out:

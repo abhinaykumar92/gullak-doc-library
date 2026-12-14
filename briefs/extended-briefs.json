@@ -198,7 +198,8 @@
           "url": "https://m.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=52094",
           "note": "Official August 23, 2021 release"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-vishwanathan-committee-2021.pdf"
     },
     {
       "id": "rbi-ucb-gandhi-hpc-2015",
@@ -297,7 +298,8 @@
           "title": "RBI Publication Report ID 822: High Powered Committee on UCBs",
           "url": "https://m.rbi.org.in/scripts/PublicationReportDetails.aspx?UrlPage=&ID=822"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ucb-gandhi-hpc-2015.pdf"
     },
     {
       "id": "rbi-fsr-june-2026",
@@ -401,7 +403,8 @@
           "title": "RBI Financial Stability Reports Archive",
           "url": "https://www.rbi.org.in/Scripts/FsReports.aspx"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-fsr-june-2026.pdf"
     },
     {
       "id": "rbi-annual-report-2025-26",
@@ -486,7 +489,8 @@
           "title": "RBI Annual Report Portal",
           "url": "https://www.rbi.org.in/Scripts/AnnualReportMainDisplay.aspx"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-annual-report-2025-26.pdf"
     },
     {
       "id": "rbi-ombudsman-annual-report-2025-26",
@@ -579,7 +583,8 @@
           "title": "Reserve Bank - Integrated Ombudsman Scheme, 2026",
           "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62052"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/rbi-ombudsman-annual-report-2025-26.pdf"
     },
     {
       "id": "dicgc-annual-report-2025-26",
@@ -1064,7 +1069,8 @@
           "title": "BCBS Revised Core Principles (Apr 2024)",
           "url": "https://www.bis.org/publications/202404-standards-core-principles-effective-banking-supervision"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/bcbs-core-principles-2024.pdf"
     },
     {
       "id": "bcbs-operational-resilience-2021",
@@ -1142,7 +1148,8 @@
           "title": "BCBS Principles for Operational Resilience",
           "url": "https://www.bis.org/publications/202103-guidelines-principles-operational-resilience"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/bcbs-operational-resilience-2021.pdf"
     },
     {
       "id": "bis-fsi-insights-73-ai-data-2026",
@@ -1220,7 +1227,8 @@
           "title": "BIS FSI Insights No. 73 (Mar 26, 2026)",
           "url": "https://www.bis.org/publications/fsi-insight-73-data-we-trust-emerging-policy-and-supervisory-approaches-ai-data-use-financial-services"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/bis-fsi-insights-73-ai-data-2026.pdf"
     },
     {
       "id": "fatf-scam-compounds-2026",
@@ -1307,7 +1315,8 @@
           "title": "FATF Report: Scam Compounds (Nov 5, 2026)",
           "url": "https://www.fatf-gafi.org/en/news/combating-illicit-financial-flows-linked-to-scam-compounds.html"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/fatf-scam-compounds-2026.pdf"
     },
     {
       "id": "imf-india-fsap-2025",
@@ -1396,7 +1405,8 @@
           "title": "IMF India FSAP Country Report No. 2025/055",
           "url": "https://www.imf.org/en/publications/cr/issues/2025/02/28/india-financial-sector-assessment-program-financial-system-stability-assessment-562815"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/imf-india-fsap-2025.pdf"
     },
     {
       "id": "certin-digital-threat-report-2025-26",
@@ -1488,7 +1498,8 @@
           "title": "CERT-In Section 70B Directions (Apr 28, 2022)",
           "url": "https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/certin-digital-threat-report-2025-26.pdf"
     },
     {
       "id": "meity-india-ai-governance-guidelines-2025",
@@ -1571,7 +1582,8 @@
           "title": "The Digital Personal Data Protection Act, 2023 (PDF)",
           "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
         }
-      ]
+      ],
+      "mirror_pdf_url": "https://cdn.jsdelivr.net/gh/abhinaykumar92/gullak-doc-library@main/docs/pdf/meity-india-ai-governance-guidelines-2025.pdf"
     }
   ]
 }

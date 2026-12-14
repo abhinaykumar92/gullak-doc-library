@@ -1,0 +1,21 @@
+Justice K.S. Puttaswamy (Retd.) vs. Union of India (Fundamental Right to Privacy)
+
+Writ Petition (Civil) No. 494 of 2012 (9-Judge Bench, Aug 24, 2017)
+
+Supreme Court of India (9-Judge Bench)
+
+Nine-judge Constitution Bench ruling recognizing informational privacy as a fundamental right under Article 21, establishing the legality, legitimate aim, and proportionality test underpinning India's DPDP Act and Aadhaar e-KYC rules.
+
+Informational privacy is a fundamental right under Article 21; any intrusion into personal or financial data must satisfy legality, legitimate aim, and proportionality.
+
+Petitioners challenging the mandatory linking of Aadhaar to government services and bank accounts argued that the Constitution guarantees a fundamental right to privacy. The Union argued earlier 1954 and 1962 rulings had rejected privacy as a fundamental right.
+
+Is the right to privacy a fundamental right protected under the Constitution of India, and what test governs state and institutional collection of personal data?
+
+All nine judges unanimously affirmed that privacy, including informational privacy over personal and financial records, is a fundamental right under Article 21. Overruling M.P. Sharma and Kharak Singh, the Court established a three-fold test for any restriction on privacy: (1) existence of a valid law, (2) a legitimate state aim, and (3) proportionality ensuring minimal intrusion. In the 2018 Aadhaar follow-up, this test led the Court to strike down mandatory Aadhaar-bank account linking under PMLA rules.
+
+Forms the constitutional bedrock of the Digital Personal Data Protection Act, 2023 and DPDP Rules, 2025, which govern how UCBs collect consent, store customer KYC data, and report breaches.
+
+Aadhaar e-KYC for bank accounts must remain strictly voluntary with alternative Officially Valid Documents (OVDs) accepted under RBI's UCB KYC Master Direction.
+
+Directly shapes AI governance and data minimization expectations in RBI's RAAI Guidance, 2026 and BIS FSI Insights 73.

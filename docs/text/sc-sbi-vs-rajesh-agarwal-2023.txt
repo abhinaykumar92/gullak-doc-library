@@ -1,0 +1,23 @@
+State Bank of India & Ors. vs. Rajesh Agarwal & Ors. (Mandatory Hearing Before Fraud Classification)
+
+Civil Appeal No. 7300 of 2022 (SC, Mar 27, 2023)
+
+Supreme Court of India
+
+Held that classifying a borrower account as fraud carries severe civil consequences; banks must observe audi alteram partem by issuing prior notice, sharing the forensic audit report, and passing a reasoned order. Directly reshaped RBI's Fraud Risk Management Master Directions.
+
+A bank cannot tag a borrower account as fraud without first giving notice, sharing the forensic audit report, and passing a reasoned order.
+
+Banks classified borrower accounts as fraud under RBI's 2016 Master Directions on Frauds based on forensic audits without telling the borrowers first. Because a fraud tag triggers blacklisting from institutional credit for five years, debarment of promoters, and criminal reporting, borrowers challenged the directions for violating natural justice.
+
+Does the principle of audi alteram partem (right to be heard) apply before a bank classifies a borrower's loan account as fraud under RBI Master Directions?
+
+The Supreme Court held that fraud classification carries severe civil consequences akin to blacklisting. Even though the 2016 RBI directions did not mention a hearing, the requirement of natural justice must be read into them. Banks must issue a show-cause notice, supply the forensic audit report relied upon, give the borrower a fair opportunity to reply, and record a reasoned order. In a follow-up order on May 12, 2023, the Court clarified that a personal oral hearing is not mandatory as long as written representation is considered.
+
+RBI overhauled its Fraud Risk Management Master Directions (now consolidated for UCBs in DoS 2026 Directions) to build mandatory show-cause notice and reasoned-order steps into every fraud classification.
+
+A UCB Special Committee of the Board for Monitoring Frauds cannot pass a one-line resolution declaring an account fraudulent; the minutes must show the borrower's reply was examined.
+
+Skipping notice or withholding the forensic audit gives borrowers an immediate ground to get the fraud tag quashed in High Court writ petitions.
+
+Separate rules apply to filing an FIR with police or CBI: no prior notice to the borrower is needed before lodging a criminal complaint.
