@@ -1,0 +1,9 @@
+name: free-runner-test
+on:
+  push:
+    branches: [claude/project-thread-3467wj]
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok && date -u
